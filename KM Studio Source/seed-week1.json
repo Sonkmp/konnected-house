@@ -1,0 +1,475 @@
+{
+ "2026-11-10-tue": {
+  "title": "6 money truths from our most-watched episodes",
+  "date": "2026-11-10",
+  "day": "tue",
+  "status": "draft",
+  "label": "",
+  "theme": {},
+  "showCounter": false,
+  "photos": [],
+  "caption": "“If your salary is your only source of income, you are a step away from poverty.” 💸\n\nSix of our most-watched guests on money: @[Paul Mante], who manages over $1 billion, Hon. @[Kennedy Agyapong], @[Dr Baffour Jan] and Bishop @[Kakra Baiden].\n\nNot one of them said “work harder and wait.” They said: build more than one income, plan your own retirement, take smart risks, and never put money into what you don't understand.\n\nWhich one do you need to hear most this month?",
+  "slides": [
+   {
+    "headline": "6 money truths nobody taught you *at home*",
+    "id": "tue01",
+    "isCover": true,
+    "layout": "photo",
+    "img": {
+     "id": "0f305ccb4f26abbeada279944fa957f6"
+    },
+    "fx": 0.5,
+    "fy": 0.3,
+    "zoom": 1,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Paul Mante",
+     "title": "$1B fund manager"
+    },
+    "headline": "“If your salary is your only source of income, you are a step away from *poverty*.”",
+    "id": "tue02",
+    "layout": "photo",
+    "sub": "Start one more income stream, even a small one.",
+    "img": {
+     "id": "d03af1c67f49196ef4927f81905fa05a"
+    },
+    "fx": 0.5,
+    "fy": 0.3,
+    "zoom": 1,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Paul Mante",
+     "title": "$1B fund manager"
+    },
+    "headline": "“Don't make your children your *retirement plan*.”",
+    "id": "tue03",
+    "layout": "photo",
+    "sub": "Plan for your own old age. Let their help be a bonus.",
+    "img": {
+     "id": "d03af1c67f49196ef4927f81905fa05a"
+    },
+    "fx": 0.56,
+    "fy": 0.22,
+    "zoom": 1.35,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Hon. Kennedy Agyapong",
+     "title": "Employs 7,000+ people"
+    },
+    "headline": "“Those security seekers can never be *rich*.”",
+    "id": "tue04",
+    "layout": "photo",
+    "sub": "Real wealth comes to people who take smart risks.",
+    "img": {
+     "id": "988bdb0b055b594618734d791476ef06"
+    },
+    "fx": 0.5,
+    "fy": 0.3,
+    "zoom": 1,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Hon. Kennedy Agyapong",
+     "title": "Employs 7,000+ people"
+    },
+    "headline": "“Don't involve your brothers, sisters, family members in your *business*.”",
+    "id": "tue05",
+    "layout": "photo",
+    "sub": "Except maybe your wife or children, he says.",
+    "img": {
+     "id": "988bdb0b055b594618734d791476ef06"
+    },
+    "fx": 0.55,
+    "fy": 0.2,
+    "zoom": 1.3,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Dr Baffour Jan",
+     "title": "Spiritual teacher"
+    },
+    "headline": "“What you are capable of doing is limited to how you *identify* yourself.”",
+    "id": "tue06",
+    "layout": "photo",
+    "sub": "How you see yourself sets your limit.",
+    "img": {
+     "id": "17f479e13699ec810c7863356888f7d5"
+    },
+    "fx": 0.5,
+    "fy": 0.3,
+    "zoom": 1,
+    "textOnly": false
+   },
+   {
+    "chip": {
+     "name": "Bishop Kakra Baiden",
+     "title": "Pastor & author"
+    },
+    "headline": "“I don't invest in anything I don't understand, no matter how *glorious* it sounds.”",
+    "id": "tue07",
+    "layout": "photo",
+    "sub": "If you don't understand it, it's a gamble.",
+    "img": {
+     "id": "902a7f0f73c5d4e945b5f9a457ae019e"
+    },
+    "fx": 0.5,
+    "fy": 0.3,
+    "zoom": 1,
+    "textOnly": false
+   },
+   {
+    "headline": "Save this for *payday*.",
+    "id": "tue08",
+    "layout": "cta",
+    "sub": "Then send it to the friend who needs it most."
+   }
+  ]
+ },
+ "2026-11-11-wed": {
+  "title": "Start a wholesale business in Ghana with zero capital",
+  "date": "2026-11-11",
+  "day": "wed",
+  "status": "draft",
+  "label": "The Playbook · Start here",
+  "theme": {},
+  "showCounter": false,
+  "photos": [],
+  "caption": "“Money is in Ghana, but the youth today does not want to do the dirty job.” 🧺\n\n@[Kingsley] couldn't find a job after university. He had zero capital. So he got goods from a supplier on a one-week promise, sold to shop owners for cash, and kept his word every time.\n\nFrom June to December he sold goods worth ₵1.5 million, and he still pays himself only ₵1,500 a month.\n\nSave this, then comment PLAYBOOK for the full episode.",
+  "slides": [
+   {
+    "id": "wed01",
+    "layout": "photo",
+    "isCover": true,
+    "headline": "How to start a wholesale business in Ghana with *zero capital*",
+    "chip": {
+     "name": "Kingsley Opoku Simpeh",
+     "title": "Wholesale distributor"
+    },
+    "chipPos": "above"
+   },
+   {
+    "id": "wed02",
+    "layout": "step",
+    "tag": "Step",
+    "num": "1",
+    "headline": "Find a problem in your area. That's where the *money* is."
+   },
+   {
+    "id": "wed03",
+    "layout": "step",
+    "tag": "Step",
+    "num": "2",
+    "headline": "Find a supplier who makes or *imports* the product."
+   },
+   {
+    "id": "wed04",
+    "layout": "step",
+    "tag": "Step",
+    "num": "3",
+    "headline": "Go to the shop owners first. Offer them a *lower price*."
+   },
+   {
+    "id": "wed05",
+    "layout": "step",
+    "tag": "Step",
+    "num": "4",
+    "headline": "No money? Ask the supplier for *one week* to sell and pay back."
+   },
+   {
+    "id": "wed06",
+    "layout": "step",
+    "tag": "Step",
+    "num": "5",
+    "headline": "Sell for *cash*. Stop giving goods on credit."
+   },
+   {
+    "id": "wed07",
+    "layout": "step",
+    "tag": "Step",
+    "num": "6",
+    "headline": "Stay *honest*. His supplier moved him from 1 week to 2 weeks."
+   },
+   {
+    "id": "wed08",
+    "layout": "step",
+    "tag": "Step",
+    "num": "7",
+    "headline": "Keep three accounts: emergency, *reinvestment* and personal."
+   },
+   {
+    "id": "wed09",
+    "layout": "photo",
+    "tag": "His secret",
+    "headline": "“I only pay myself *1,500* a month.”",
+    "sub": "₵1.5 million in sales, and the profit goes back into the business.",
+    "chip": {
+     "name": "Kingsley Opoku Simpeh",
+     "title": "Wholesale distributor"
+    }
+   },
+   {
+    "id": "wed10",
+    "layout": "cta",
+    "headline": "Comment *PLAYBOOK* for the full episode",
+    "sub": "We'll send it straight to your DMs."
+   }
+  ]
+ },
+ "2026-11-12-thu": {
+  "title": "Scanty: born dead, lost his dad at 10",
+  "date": "2026-11-12",
+  "day": "thu",
+  "status": "draft",
+  "label": "",
+  "theme": {},
+  "showCounter": false,
+  "photos": [],
+  "caption": "“When my mom gave birth to me, I was dead.” 🕊️\n\n@[Scanty] was named by the doctor who saw his hand move. At 10 he lost his dad. His family went from comfort to struggling for water money. He fought for food at school and dodged fee collectors.\n\nThen one guest spot on KSS changed everything.\n\nHis secret? “I just kept going.”\n\nWho in your life kept going when it was hardest? Tag them.",
+  "slides": [
+   {
+    "id": "thu01",
+    "layout": "photo",
+    "isCover": true,
+    "headline": "He was declared *dead* at birth…"
+   },
+   {
+    "id": "thu02",
+    "layout": "photo",
+    "tag": "Where it started",
+    "headline": "“When my mom gave birth to me… I was *dead*.”",
+    "sub": "On the way to the morgue, his left hand moved."
+   },
+   {
+    "id": "thu03",
+    "layout": "photo",
+    "tag": "The name",
+    "headline": "“Your *redeemer* is alive.”",
+    "sub": "The doctor's words. That's how he got his name, Redeemer."
+   },
+   {
+    "id": "thu04",
+    "layout": "photo",
+    "tag": "The loss",
+    "headline": "“My dad touched the TV antenna… he was *gone*.”",
+    "sub": "He was 10. It was his sister's birthday."
+   },
+   {
+    "id": "thu05",
+    "layout": "split",
+    "tag": "2008",
+    "headline": "“I used to wash my face with *Coca-Cola*…”",
+    "tag2": "2012",
+    "text2": "“…we struggled to afford *Coca-Cola*.”"
+   },
+   {
+    "id": "thu06",
+    "layout": "photo",
+    "tag": "The lowest point",
+    "headline": "“I saw a poster outside… it was my *elder sister*.”",
+    "sub": "Sent home for school fees, he found out from a funeral poster."
+   },
+   {
+    "id": "thu07",
+    "layout": "photo",
+    "tag": "The turning point",
+    "headline": "“Everyone in the comment section was like, ‘This guy is *fun*.’”",
+    "sub": "One guest spot on KSS changed everything."
+   },
+   {
+    "id": "thu08",
+    "layout": "photo",
+    "tag": "The first win",
+    "headline": "“I was *employed* before I finished school.”",
+    "sub": "Kwadwo Sheldon signed him while he was still at university."
+   },
+   {
+    "id": "thu09",
+    "layout": "photo",
+    "tag": "Today",
+    "headline": "“I had *10,000* subscribers in 24 hours.”",
+    "sub": "Scanty Explores launched before he posted a single video."
+   },
+   {
+    "id": "thu10",
+    "layout": "photo",
+    "tag": "The lesson",
+    "headline": "“I am the one meant to *save my family*.”",
+    "chip": {
+     "name": "Scanty",
+     "title": "Creator, Scanty Explores"
+    }
+   },
+   {
+    "id": "thu11",
+    "layout": "cta",
+    "headline": "Send this to someone who needs to *keep going*.",
+    "sub": ""
+   }
+  ]
+ },
+ "2026-11-13-fri": {
+  "title": "Dr Charles Apoki: 40 years married",
+  "date": "2026-11-13",
+  "day": "fri",
+  "status": "draft",
+  "label": "",
+  "theme": {},
+  "showCounter": false,
+  "photos": [],
+  "caption": "“It takes finance for romance to be enjoyable.” 💍\n\nDr @[Charles Apoki] has been married for 40 years. He started with nothing, and he and his wife built their future together.\n\nHis view: stop spending to impress each other. Start building something together. Marry for character, not just looks.\n\nDo you and your partner talk about money openly? Be honest 👇",
+  "slides": [
+   {
+    "id": "fri01",
+    "layout": "photo",
+    "isCover": true,
+    "headline": "40 years married. Here's what he *knows* about money.",
+    "chip": {
+     "name": "Dr Charles Apoki",
+     "title": "40 years married"
+    }
+   },
+   {
+    "id": "fri02",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "“55% of divorces were initiated by the women… *why?*”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“They go for the curves. They don't go for the *character*.”"
+   },
+   {
+    "id": "fri03",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "“Why is finance very important in *marriage*?”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“It takes finance for *romance* to be enjoyable.”"
+   },
+   {
+    "id": "fri04",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "Consumptive or contributory: “*what's the difference?*”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“You are always giving to her… you are not building a *future* with her.”"
+   },
+   {
+    "id": "fri05",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "“What should we do as men to support the *wives*?”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“Have a picture of your wife… put it as a *screen guard*.”"
+   },
+   {
+    "id": "fri06",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "“Are marriages lasting longer now… compared to *your time*?”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“The emphasis was on *family*, and not marriage.”"
+   },
+   {
+    "id": "fri07",
+    "layout": "split",
+    "tag": "Derrick",
+    "headline": "“What really is the value of a man without *money* in marriage?”",
+    "tag2": "Dr Charles Apoki",
+    "text2": "“Even your children will not *respect* you.”"
+   },
+   {
+    "id": "fri08",
+    "layout": "cta",
+    "headline": "Send this to the person you're *building with*.",
+    "sub": ""
+   }
+  ]
+ },
+ "2026-11-14-sat": {
+  "title": "Weekend watchlist: start a business in Ghana",
+  "date": "2026-11-14",
+  "day": "sat",
+  "status": "draft",
+  "label": "",
+  "theme": {},
+  "showCounter": false,
+  "photos": [],
+  "caption": "Your weekend watchlist for starting a business in Ghana 🇬🇭\n\nNo capital, no loans, no excuses. Five of our guests show you how they started with little and built something real: @[Aisha Bengai], @[Obeng Darko], @[McDan], @[Ama Burland] and @[Kingsley].\n\nPick one tonight. Watch it with a notebook.\n\nWhich one are you starting with? 1 to 5 👇",
+  "slides": [
+   {
+    "id": "sat01",
+    "layout": "photo",
+    "isCover": true,
+    "headline": "Your weekend watchlist: *start a business* in Ghana"
+   },
+   {
+    "id": "sat02",
+    "layout": "split",
+    "headline": "Want to import goods with *zero capital*?",
+    "tag2": "Watch this",
+    "text2": "“Business can never collapse, it's you who *collapse*.”",
+    "chip": {
+     "name": "Aisha Bengai",
+     "title": "Importation expert"
+    }
+   },
+   {
+    "id": "sat03",
+    "layout": "split",
+    "headline": "Want to grow without a *bank loan*?",
+    "tag2": "Watch this",
+    "text2": "“You want financial freedom, you must solve business *problems*.”",
+    "chip": {
+     "name": "Obeng Darko",
+     "title": "Engineer & entrepreneur"
+    }
+   },
+   {
+    "id": "sat04",
+    "layout": "split",
+    "headline": "Want to build from nothing with *discipline*?",
+    "tag2": "Watch this",
+    "text2": "“Your principle must be above your *desire*.”",
+    "chip": {
+     "name": "Dr Daniel McKorley",
+     "title": "McDan"
+    }
+   },
+   {
+    "id": "sat05",
+    "layout": "split",
+    "headline": "Want to turn your social media into a *business*?",
+    "tag2": "Watch this",
+    "text2": "“Don't think any opportunity is too *small* for you.”",
+    "chip": {
+     "name": "Ama Burland",
+     "title": "Creator & founder"
+    }
+   },
+   {
+    "id": "sat06",
+    "layout": "split",
+    "headline": "Want to start wholesale with *no money*?",
+    "tag2": "Watch this",
+    "text2": "“If you want to make money, you need to solve a *problem*.”",
+    "chip": {
+     "name": "Kingsley Opoku Simpeh",
+     "title": "Wholesale distributor"
+    }
+   },
+   {
+    "id": "sat07",
+    "layout": "cta",
+    "headline": "Save this for the *weekend*.",
+    "sub": "All five episodes are on our YouTube. Link in bio."
+   }
+  ]
+ }
+}

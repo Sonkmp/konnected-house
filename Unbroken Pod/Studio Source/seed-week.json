@@ -1,0 +1,137 @@
+{
+ "2026-11-12-thu": {
+  "title": "A Father's Presence Does More Than Provide",
+  "format": "carousel",
+  "date": "2026-11-12",
+  "day": "thu",
+  "status": "draft",
+  "caption": "Her father called her every morning at 7 AM.\n\nIn school. After school. Even after she got married.\n\nWhen she was sick, he was the one sitting by her bed.\n\nThat is what presence looks like. Not just money for school fees. Not just a roof. Showing up.\n\nFathers, your child should never have to guess if you care.\n\nCall. Check in. Be there when things go wrong.\n\nWhat is one thing your father did that made you feel safe?\n\nWatch the full conversation on Unbroken Podcast.",
+  "slides": [
+   {
+    "tpl": "pill",
+    "frame": true,
+    "hideLabel": true,
+    "isCover": true,
+    "coverArrow": false,
+    "font": "round",
+    "weight": "700",
+    "fade": 1.2,
+    "fadeH": 0.72,
+    "topFade": 0,
+    "shadow": 0.3,
+    "align": "center",
+    "textPos": "bottom",
+    "headline": "Presence",
+    "sub": "Does more than ==provide=="
+   },
+   {
+    "headline": "Her father called her every morning at ==7 AM==.",
+    "tag": "Every morning"
+   },
+   {
+    "headline": "In school. After school. ==Even after== she got married."
+   },
+   {
+    "headline": "When she was sick, he was the one ==sitting by her bed==."
+   },
+   {
+    "headline": "That is what ==presence== looks like.",
+    "sub": "Not just money for school fees. Not just a roof."
+   },
+   {
+    "headline": "Fathers, your child should never have to ==guess== if you care."
+   },
+   {
+    "headline": "Call. Check in. ==Be there== when things go wrong."
+   },
+   {
+    "headline": "What is one thing your father did that made you feel ==safe==?",
+    "tag": "Your turn"
+   },
+   {
+    "layout": "cta",
+    "headline": "Watch the full conversation on ==Unbroken Podcast==",
+    "sub": ""
+   }
+  ]
+ },
+ "2026-11-14-sat": {
+  "title": "The Cost of Marrying the Person You Love",
+  "format": "carousel",
+  "date": "2026-11-14",
+  "day": "sat",
+  "status": "draft",
+  "caption": "You paid her school fees.\nYou helped with her rent.\nYou showed up every time her family called.\n\nThen you go to ask for her hand, and the list makes you feel like you have done nothing.\n\nLove should not come with a price tag that two people can't carry.\n\nFamilies, are we helping our children start their marriage, or are we making it harder?\n\nTell us what you think in the comments.\n\nWatch the full conversation on Unbroken Podcast.",
+  "slides": [
+   {
+    "tpl": "pill",
+    "frame": true,
+    "hideLabel": true,
+    "isCover": true,
+    "coverArrow": false,
+    "font": "round",
+    "weight": "700",
+    "fade": 1.2,
+    "fadeH": 0.72,
+    "topFade": 0,
+    "shadow": 0.3,
+    "align": "center",
+    "textPos": "bottom",
+    "headline": "The Cost",
+    "sub": "Of marrying the person ==you love=="
+   },
+   {
+    "headline": "You paid her school fees. You helped with her ==rent==."
+   },
+   {
+    "headline": "You showed up every time ==her family called==."
+   },
+   {
+    "headline": "Then you go to ask for ==her hand==."
+   },
+   {
+    "headline": "And ==the list== makes you feel like you have done nothing."
+   },
+   {
+    "headline": "Love should not come with a ==price tag== that two people can't carry."
+   },
+   {
+    "headline": "Families, are we helping our children start their marriage, or are we making it ==harder==?",
+    "tag": "Your turn",
+    "sub": "Tell us what you think in the comments."
+   },
+   {
+    "layout": "cta",
+    "headline": "Watch the full conversation on ==Unbroken Podcast==",
+    "sub": ""
+   }
+  ]
+ },
+ "2026-11-13-fri": {
+  "title": "Reel cover · Love is not enough (sample)",
+  "format": "reel",
+  "date": "2026-11-13",
+  "day": "fri",
+  "status": "draft",
+  "caption": "",
+  "slides": [
+   {
+    "tpl": "pill",
+    "frame": true,
+    "hideLabel": true,
+    "isCover": true,
+    "coverArrow": false,
+    "font": "round",
+    "weight": "700",
+    "fade": 1.2,
+    "fadeH": 0.72,
+    "topFade": 0,
+    "shadow": 0.3,
+    "align": "center",
+    "textPos": "bottom",
+    "headline": "Love",
+    "sub": "Is ==not== enough"
+   }
+  ]
+ }
+}

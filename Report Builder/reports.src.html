@@ -1,0 +1,1286 @@
+<title>Konnected House Reports</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one question at a time on a quiet desk; answers compile into a white A4 letterhead sheet */
+:root{
+  --navy:#002B5B; --green:#46C001; --green-ink:#2F7D00;
+  --bg:#F2F4F7; --surface:#FFFFFF; --fg:#0E1A2B; --muted:#566275; --line:#D9E0E9; --soft:#E7EDF5;
+  --accent:#002B5B; --accent-fg:#FFFFFF; --accent-soft:#E3EBF5; --ok:#2F7D00; --warn:#9A5B00; --bad:#A12A1F;
+  --desk:#E4E8EE; --shadow:0 1px 2px rgba(0,27,60,.08), 0 12px 32px rgba(0,27,60,.10);
+  --logo-light:inline-block; --logo-dark:none;
+  /* the report itself is always printed paper, in both themes */
+  --paper:#FFFFFF; --ink:#1A2433; --ink-2:#3A4658; --ink-3:#5A6678; --rule:#DCE2EA;
+  --f-display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08121F; --surface:#0F1B2C; --fg:#E6ECF4; --muted:#9BA9BB; --line:#24344B; --soft:#15243A;
+  --accent:#8DB8EC; --accent-fg:#051327; --accent-soft:#16304F; --ok:#7CD64A; --warn:#F0B35A; --bad:#F08A80;
+  --desk:#050C16; --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 40px rgba(0,0,0,.45);
+  --logo-light:none; --logo-dark:inline-block; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#08121F; --surface:#0F1B2C; --fg:#E6ECF4; --muted:#9BA9BB; --line:#24344B; --soft:#15243A;
+  --accent:#8DB8EC; --accent-fg:#051327; --accent-soft:#16304F; --ok:#7CD64A; --warn:#F0B35A; --bad:#F08A80;
+  --desk:#050C16; --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 40px rgba(0,0,0,.45);
+  --logo-light:none; --logo-dark:inline-block; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-display);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0}
+.brand img{height:30px;width:auto}
+.brand .l-light{display:var(--logo-light)} .brand .l-dark{display:var(--logo-dark);height:26px}
+.brand span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.bar .grow{flex:1}
+.crumb{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--fg);border-color:var(--line)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none}
+kbd{font-family:var(--f-display);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted)}
+
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;padding-block:48px 64px;align-items:start}
+.home h1{font-size:clamp(28px,4vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--fg);text-wrap:balance}
+.home h1 em{font-style:normal;color:var(--ok)}
+.lede{font-family:var(--f-body);font-size:18px;line-height:1.55;color:var(--muted);max-width:52ch;margin:0 0 32px}
+.picks{display:grid;gap:14px}
+.pick{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:border-color .15s, transform .15s}
+.pick:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pick .cal{width:52px;height:56px;border-radius:8px;border:1.5px solid var(--accent);display:grid;grid-template-rows:16px 1fr;overflow:hidden;text-align:center}
+.pick .cal b{background:var(--accent);color:var(--accent-fg);font-size:9px;letter-spacing:.1em;line-height:16px}
+.pick .cal i{font-style:normal;font-weight:800;font-size:20px;line-height:38px;color:var(--fg)}
+.pick h3{margin:0 0 2px;font-size:17px;font-weight:700}
+.pick p{margin:0;color:var(--muted);font-size:13px}
+.pick .go{color:var(--accent);font-weight:700;font-size:13px}
+.draft{font-size:12px;font-weight:600;color:var(--ok);margin-top:4px}
+.howto{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:22px}
+.howto div{font-size:13px;color:var(--muted)}
+.howto b{display:block;color:var(--fg);font-size:13px;margin-bottom:2px}
+.howto .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--fg);font-size:11px;font-weight:700;margin-bottom:8px}
+.preview{position:relative}
+.preview .cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--fg)}
+.preview-btn{display:block;width:100%;border:0;padding:0;background:transparent;text-align:left}
+.preview .paper-frame{border-radius:4px;box-shadow:var(--shadow);max-height:560px;overflow:hidden;position:relative}
+.preview .paper-frame::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg))}
+
+/* question flow */
+.flow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:36px 64px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.rail h4{margin:0 0 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;font-size:13px;color:var(--muted)}
+.rail button:hover{background:var(--soft);color:var(--fg)}
+.rail button.on{background:var(--accent-soft);color:var(--fg);font-weight:600}
+.rail .dot{width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:700}
+.rail .ok .dot{background:var(--green);border-color:var(--green);color:#fff}
+.rail .on .dot{border-color:var(--accent)}
+.q{max-width:680px;min-width:0}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .3s}
+.q .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:10px}
+.q h2{font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.q .hint{font-family:var(--f-body);font-size:16px;color:var(--muted);margin:0 0 22px}
+.field textarea{display:block;width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 18px;font-family:var(--f-body);font-size:18px;line-height:1.6}
+.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field textarea::placeholder{color:var(--muted);opacity:.65}
+.under{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lbl{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.lbl input,.lbl select{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;font-size:16px;font-weight:500;color:var(--fg);min-width:0;width:100%}
+.lbl input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lbl small{font-weight:500}
+.rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rate{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px 6px 12px;display:grid;gap:4px;justify-items:center}
+.rate b{font-size:24px;font-weight:800}
+.rate span{font-size:12px;color:var(--muted)}
+.rate:hover{border-color:var(--accent)}
+.rate.on{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface));box-shadow:inset 0 0 0 1px var(--green)}
+.err{color:var(--bad);font-size:13px;font-weight:600;margin-top:10px}
+.nav{display:flex;gap:10px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.nav .grow{flex:1}
+.parsed{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.parsed span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--surface)}
+.parsed span b{color:var(--fg);font-weight:600}
+
+/* document view */
+.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.tools .grow{flex:1}
+.notice{max-width:794px;margin:16px auto 0;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:20px}
+.notice b{color:var(--fg)}
+.notice.warn{color:var(--warn)}
+.confirm{max-width:794px;margin:12px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.confirm .grow{flex:1;min-width:180px}
+.desk{padding-block:20px 72px}
+.doc-frame{max-width:794px;margin:0 auto;box-shadow:var(--shadow);border-radius:2px;overflow:hidden}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
+
+/* ---------- the paper (A4 at 96dpi: 794 × 1123) ---------- */
+.paper-frame{width:100%;overflow:hidden;background:var(--paper)}
+.paper{width:794px;transform-origin:0 0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.6;padding:52px 64px 56px}
+.paper *{box-sizing:border-box}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.lh img{height:52px;width:auto;display:block}
+.lh-r{text-align:right;font-family:var(--f-display);font-size:10px;line-height:1.7;color:var(--ink-3);letter-spacing:.06em}
+.lh-r b{color:var(--navy);font-weight:700;letter-spacing:.14em}
+.lh-rule{display:flex;height:4px;margin-top:16px}
+.lh-rule i{background:var(--green);width:110px}
+.lh-rule u{background:var(--navy);flex:1}
+.tb{margin-top:34px}
+.tb .eb{font-family:var(--f-display);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-ink)}
+.tb h1{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.015em;color:var(--navy);margin:6px 0 6px}
+.tb .per{font-size:16px;color:var(--ink-2)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border-top:1.5px solid var(--navy);border-bottom:1px solid var(--rule)}
+.meta div{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);min-width:0}
+.meta div:nth-last-child(-n+3){border-bottom:0}
+.meta dt{font-family:var(--f-display);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.meta dd{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.dots i.f{background:var(--green)}
+.sec h2{display:flex;gap:12px;align-items:baseline;font-family:var(--f-display);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.sec h2 .n{color:var(--green-ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+.prose{white-space:pre-wrap;margin:0}
+.prose.lead{font-size:16px;line-height:1.6;color:var(--ink)}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{position:relative;padding-left:20px;margin:0 0 7px}
+.dl li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;background:var(--green);border-radius:1px}
+.dl li.g{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.chip{flex:none;font-family:var(--f-display);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:0;line-height:1.6}
+.chip.done{background:#E2F4D5;color:#2B6F00}
+.chip.partly{background:#FFF0D4;color:#7F5200}
+.chip.notyet{background:#FBE2DF;color:#9A271C}
+.chip.none{background:#EEF1F5;color:#6A7587}
+.mt{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink);font-family:var(--f-body)}
+.mt td{color:var(--ink)}
+.mt th{background:var(--navy);color:#fff;font-family:var(--f-display);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:7px 12px}
+.mt th:last-child,.mt td:last-child{text-align:right}
+.mt td{padding:8px 12px;border-bottom:1px solid var(--rule)}
+.mt td:last-child{font-family:var(--f-display);font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt tr:nth-child(even) td{background:#F6F8FB}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:52px}
+.sign div{border-top:1px solid var(--ink);padding-top:6px;font-family:var(--f-display);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.sign div span{display:block;font-family:var(--f-body);font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:2px}
+.pfoot{margin-top:40px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-family:var(--f-display);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)}
+/* edit mode on the paper */
+.paper.editing [data-k]{border-radius:3px;outline:1px dashed transparent;outline-offset:3px;transition:outline-color .15s}
+.paper.editing [data-k]:hover{outline-color:#9DB7D6}
+.paper.editing [data-k]:focus{outline:2px solid var(--green);outline-offset:3px}
+.paper.editing [data-ph]:empty::before{content:attr(data-ph);color:#9AA6B6;font-style:italic}
+.paper.editing .chip{cursor:pointer}
+.paper.editing .dots{cursor:pointer}
+.paper.editing .dots i{width:12px;height:12px}
+.sec.empty{opacity:.6}
+
+/* table questions and routing */
+.route{display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+.route svg{width:16px;height:16px;flex:none;color:var(--ok)}
+.guide{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.nonebox{display:inline-flex;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;font-weight:600;cursor:pointer}
+.nonebox input{width:18px;height:18px;accent-color:var(--green)}
+.trows{display:grid;gap:10px}
+.trows.off{opacity:.45}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 36px;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.trow .ti{font-weight:800;font-size:15px;color:var(--muted);padding-top:26px;font-variant-numeric:tabular-nums}
+.tfields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tfields .lbl input{font-size:15px;padding:10px 12px}
+.trow .rm{padding:8px;margin-top:22px}
+.under .btn{font-size:13px}
+.mt.tt{font-size:13px;table-layout:fixed}
+.mt.tt th,.mt.tt td{text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.mt.tt td,.mt.tt td:last-child{font-family:var(--f-body);font-weight:400;color:var(--ink);font-size:13px}
+.mt.tt td:first-child{font-weight:600}
+.mt.tt.c3 th:nth-child(1){width:30%} .mt.tt.c3 th:nth-child(2){width:38%}
+.mt.tt td a{color:var(--navy);text-decoration:underline}
+.dl.num{counter-reset:n}
+.dl.num li{counter-increment:n;padding-left:24px}
+.dl.num li::before{content:counter(n) ".";background:none;width:auto;height:auto;top:0;left:0;border-radius:0;font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--green-ink)}
+.sec.glance{margin-top:26px;background:#F3F6FA;border-left:3px solid var(--green);padding:12px 16px}
+.sec.glance h2{margin:0 0 4px;padding:0;border:0;font-size:10px;letter-spacing:.14em;color:var(--ink-3)}
+.sec.glance .prose.lead{font-size:15.5px}
+.meta dd small{display:block;font-family:var(--f-display);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3);margin-top:1px}
+.muted-ink{color:var(--ink-3);font-style:italic;font-size:13px;margin:0 0 8px}
+
+/* submitting, my reports, team inbox */
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;font-weight:700}
+.st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.wait{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.st.rev{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st.upd{background:var(--accent-soft);color:var(--fg)}
+.mine{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.mine h2,.ibx h1{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.mine ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.row:hover{border-color:var(--accent)}
+.row b{display:block;font-size:14px}
+.row small{color:var(--muted);font-size:12px}
+.row .fb{grid-column:1/-1;font-family:var(--f-body);font-size:14px;color:var(--fg);border-left:3px solid var(--green);padding-left:10px}
+.muted{color:var(--muted);font-size:13px}
+.ibx{padding-block:32px 64px}
+.ibx-head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.ibx-head h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin:0}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.stats div{font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:24px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-fg)}
+.filters input,.filters select{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 12px;font-size:13px;min-width:0}
+.filters input{flex:1;min-width:160px;max-width:280px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.itbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.itbl th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
+.itbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.itbl tr:last-child td{border-bottom:0}
+.itbl tbody tr{cursor:pointer}
+.itbl tbody tr:hover td{background:var(--soft)}
+.itbl td small{display:block;color:var(--muted);font-size:12px}
+.itbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty-state{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+.empty-state b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}
+.fbox{max-width:794px;margin:12px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.fbox label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fbox textarea{width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font-family:var(--f-body);font-size:15px}
+.fbox p{margin:0;font-family:var(--f-body);font-size:15px;white-space:pre-wrap}
+.fbox .acts{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .home{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 48px}
+  .flow{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 48px}
+  .rail{display:none}
+}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .tfields{grid-template-columns:1fr}
+  .trow{grid-template-columns:minmax(0,1fr) 36px}
+  .trow .ti{display:none}
+  .rates{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .rate span{font-size:10px}
+  .howto{grid-template-columns:1fr}
+  .brand span{display:none}
+  .tools .lbl-txt{display:none}
+  .field textarea{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="bar"><div class="wrap">
+  <button class="brand" id="home-link" aria-label="Konnected House Reports, home">
+    <img class="l-light" src="__KH_LOGO__" alt="Konnected House">
+    <img class="l-dark" src="__KH_LOGO_WHITE__" alt="Konnected House">
+    <span>Reports</span>
+  </button>
+  <div class="grow"></div>
+  <div class="crumb" id="crumb"></div>
+  <button class="btn" id="inbox-link" hidden>Team inbox <span class="badge" id="inbox-count" hidden></span></button>
+</div></header>
+
+<main id="home" class="wrap"></main>
+<main id="inbox" class="wrap" hidden></main>
+<main id="flow" class="wrap" hidden></main>
+<main id="doc" hidden></main>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const LOGO = "__KH_LOGO__";
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DEPTS = ["Content","Growth","Outreach & Research"];
+const LEADS = {"Content":"Harrison", "Growth":"Asiamah", "Outreach & Research":"Hayford"};
+const CC = "Bentuma";
+const leadOf = d => LEADS[d?.dept] || String(d?.lead || "").trim();
+const RATING = ["Tough","Below par","Steady","Good","Excellent"];
+const STATUS = {
+  done:   {label:"Done",    re:/^(done|achieved|complete|completed|met|yes)$/i},
+  partly: {label:"Partly",  re:/^(partly|partial|partially|in progress|ongoing|halfway)$/i},
+  notyet: {label:"Not yet", re:/^(not yet|missed|not done|no|pending)$/i}
+};
+const ORDER = ["done","partly","notyet",""];
+
+const COMPLETED = [{k:"task", h:"Task or project", ph:"Unbroken quote cards"}, {k:"done", h:"What was completed", ph:"Designed and posted 7 cards"}, {k:"out", h:"Outcome or link", ph:"Most saved Unbroken post so far"}];
+const BLOCKERS = [{k:"issue", h:"Challenge", ph:"Episode photos arrived late"}, {k:"need", h:"Support or decision needed", ph:"Photos from each episode by Monday"}, {k:"who", h:"From whom?", ph:"Video team"}];
+const DETAILS = {k:"details", type:"details", short:"Your details", q:"First, who is this report from?", hint:"This fills in the top of your report and decides which team lead it goes to."};
+const T = {
+  weekly: {
+    id:"weekly", v:2, period:"week", name:"Weekly report", title:"Weekly Team Report", code:"WR", mins:"About 10 minutes",
+    steps:[
+      DETAILS,
+      {k:"summary", type:"text", lead:true, h:"Summary", short:"Week in one line", q:"Sum up your week in one sentence.", hint:"Optional, but it helps your team lead see the week at a glance.", ph:"Every KMP and Unbroken post went out on time, and the new quote cards were our most saved posts."},
+      {k:"completed", type:"table", req:true, h:"Work completed this week", q:"What work did you complete this week?", hint:"One row per task or project. Say what you finished and what came of it. Paste a link if there is one.", cols:COMPLETED, add:"Add another task"},
+      {k:"wip", type:"table", h:"Work in progress", q:"What are you still working on?", hint:"One row per task. Say where it stands and when you expect to finish.", cols:[{k:"task", h:"Task or project", ph:"December content calendar"}, {k:"status", h:"Current status", ph:"About 60% done"}, {k:"due", h:"Expected completion", ph:"Fri 21 Nov"}], add:"Add another task"},
+      {k:"results", type:"list", h:"Results or updates", q:"What results or updates can you share?", hint:"Numbers work best: posts published, views, followers, edits delivered. Or a short progress update. One per line.", ph:"Posts published: 20\nInstagram reach (KMP): 48,200, up 12% on last week"},
+      {k:"blockers", type:"table", req:true, none:true, h:"Challenges and support needed", q:"Did anything slow you down, or do you need support or a decision?", hint:"Say what the challenge is, what you need and who from. If there was nothing, tick None.", cols:BLOCKERS, add:"Add another challenge"},
+      {k:"next", type:"list", numbered:true, req:true, h:"Priorities for next week", q:"What are your priorities for next week?", hint:"Your top three, most important first. One per line.", ph:"Share the December calendar for approval\nTest two new reel cover styles\nStart a weekly round-up of top posts"},
+      {k:"notes", type:"text", h:"Other notes", q:"Anything else your team lead should know?", hint:"Wins, ideas or a shout-out to a teammate. Optional.", ph:"Shout-out to the design team for turning the quote cards around in one day."}
+    ]
+  },
+  monthly: {
+    id:"monthly", v:2, period:"month", name:"Monthly report", title:"Monthly Team Report", code:"MR", mins:"About 20 minutes",
+    steps:[
+      DETAILS,
+      {k:"summary", type:"text", req:true, lead:true, h:"Summary of the month", short:"Month in brief", q:"How did the month go, in a few sentences?", hint:"The big picture: what went well, what didn't, and what changed.", ph:"November was our busiest month yet. Both shows moved to a daily posting plan and kept it going for four weeks."},
+      {k:"goals", type:"goals", h:"Goals and status", q:"What were your goals for the month, and did you reach them?", hint:"One goal per line. End each one with Done, Partly or Not yet.", ph:"Post every day on KMP and Unbroken: Done\nGrow Unbroken to 5,000 followers: Partly"},
+      {k:"completed", type:"table", req:true, h:"Work completed this month", q:"What were the main pieces of work you completed this month?", hint:"One row per task or project. Say what you finished and what came of it. Paste a link if there is one.", cols:COMPLETED, add:"Add another task"},
+      {k:"results", type:"list", h:"Results or updates", q:"What numbers or results show how the month went?", hint:"One per line. Compare with last month where you can.", ph:"Posts published: 84\nTotal reach: 412,000, up 18% on October"},
+      {k:"blockers", type:"table", req:true, none:true, h:"Challenges and support needed", q:"What challenges did you face, and what support or decisions do you need?", hint:"Say what the challenge is, what you need and who from. If there was nothing, tick None.", cols:BLOCKERS, add:"Add another challenge"},
+      {k:"lessons", type:"list", h:"Lessons and growth", q:"What did you learn or get better at?", hint:"Skills, tools or ways of working. Optional.", ph:"Writing hooks that work in the first slide"},
+      {k:"ideas", type:"list", h:"Ideas and suggestions", q:"Do you have ideas or suggestions for the company?", hint:"Anything that would help the team or the shows. Optional.", ph:"A monthly live Q&A with Unbroken guests"},
+      {k:"next", type:"list", numbered:true, req:true, h:"Priorities for next month", q:"What are your priorities for next month?", hint:"Your top three to five, most important first. Make them measurable where you can.", ph:"Reach 5,000 Unbroken followers\nPlan the January calendar by 20 December"}
+    ]
+  },
+  /* the first weekly template, kept so reports sent with it still open */
+  weekly1: {
+    id:"weekly1", legacy:true, period:"week", name:"Weekly report", title:"Weekly Report", code:"WR", mins:"",
+    steps:[
+      {k:"details", type:"details", short:"Your details"},
+      {k:"summary", type:"text", h:"Summary"},
+      {k:"goals", type:"list", h:"Goals for the week"},
+      {k:"done", type:"list", h:"Key accomplishments"},
+      {k:"numbers", type:"metrics", h:"Results in numbers"},
+      {k:"progress", type:"list", h:"Work in progress"},
+      {k:"challenges", type:"list", h:"Challenges and blockers"},
+      {k:"support", type:"list", h:"Support needed"},
+      {k:"next", type:"list", h:"Priorities for next week"},
+      {k:"notes", type:"text", h:"Other notes"},
+      {k:"rating", type:"rating", short:"Overall rating"}
+    ]
+  }
+};
+const isWeek = id => T[id]?.period === "week";
+const stepOf = k => T[S.tpl].steps.find(s => s.k === k);
+
+const EXAMPLE = {
+  weekly:{
+    details:{name:"Ama Mensah", role:"Social Media Manager", dept:"Growth", period:""},
+    summary:"Every KMP and Unbroken post went out on time, and the new Unbroken quote cards were our most saved posts.",
+    completed:[
+      {task:"KMP carousels", done:"Designed and posted all 7 for the week", out:"Average of 86 saves per post"},
+      {task:"Unbroken quote cards", done:"Launched the format and posted 7 cards", out:"Most saved Unbroken post so far"},
+      {task:"Community replies", done:"Answered every comment and DM within 24 hours", out:"No open messages at the end of the week"}
+    ],
+    wip:[
+      {task:"December content calendar", status:"About 60% done, both shows drafted to 14 Dec", due:"Fri 21 Nov"},
+      {task:"Caption templates for guest quote cards", status:"First draft written", due:"Wed 26 Nov"}
+    ],
+    results:"Posts published: 20\nInstagram reach (KMP): 48,200, up 12% on last week\nNew followers (Unbroken): 312",
+    blockers:[{issue:"Episode photos arrived late on Wednesday, so that carousel went out 2 hours late", need:"Episode photos by Monday each week", who:"Video team"}],
+    next:"Share the December calendar for approval\nTest two new reel cover styles for Unbroken\nStart a weekly round-up of our top posts",
+    notes:"Shout-out to the design team for turning the quote cards around in one day."
+  },
+  monthly:{
+    details:{name:"Ama Mensah", role:"Social Media Manager", dept:"Growth", period:""},
+    summary:"November was our busiest month yet. Both shows moved to a daily posting plan and kept it going for all four weeks. Reach is up and the team now works a week ahead.",
+    goals:"Post every day on KMP and Unbroken: Done\nGrow Unbroken to 5,000 followers: Partly\nLaunch the design studio for the team: Done\nStart a weekly performance report: Not yet",
+    completed:[
+      {task:"Daily posting plan", done:"Posted every day on both shows for 30 days", out:"84 posts published"},
+      {task:"Unbroken quote cards", done:"Launched the format and made it a daily post", out:"Now our most saved format"},
+      {task:"Konnected House Design Studio", done:"Moved the team's carousel work onto the new site", out:"Live for the whole team"}
+    ],
+    results:"Posts published: 84\nTotal reach: 412,000, up 18% on October\nNew followers (KMP): 1,140\nNew followers (Unbroken): 960",
+    blockers:[{issue:"Late episode photos held up two carousels", need:"A fixed Monday photo handover", who:"Video team"}, {issue:"Scheduling posts by hand takes about 3 hours a week", need:"Approval for a paid scheduling tool", who:"Bentuma"}],
+    lessons:"Writing hooks that work in the first slide\nPlanning content a full week ahead",
+    ideas:"A monthly live Q&A with Unbroken guests\nA shared folder of approved guest photos",
+    next:"Reach 5,000 Unbroken followers\nPlan the January content calendar by 20 December\nStart the weekly performance report"
+  }
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
+const monday = d => { const r = new Date(d); r.setDate(r.getDate() - (r.getDay()+6)%7); return r; };
+const longDate = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  return {week: Math.ceil(((t - y0)/864e5 + 1)/7), year: t.getUTCFullYear()};
+}
+function defaultPeriod(id){
+  const now = new Date();
+  if (isWeek(id)){ const m = monday(now); if ((now.getDay()+6)%7 <= 2) m.setDate(m.getDate()-7); return ymd(m); }
+  const d = new Date(now.getFullYear(), now.getMonth() - (now.getDate() <= 10 ? 1 : 0), 1);
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+}
+function periodInfo(id, p){
+  if (isWeek(id)){
+    const s = monday(parseYmd(p) || parseYmd(defaultPeriod(id)));
+    const e = new Date(s); e.setDate(s.getDate()+6);
+    const {week, year} = isoWeek(s);
+    let range;
+    if (s.getFullYear() !== e.getFullYear()) range = `Monday ${longDate(s)} – Sunday ${longDate(e)}`;
+    else if (s.getMonth() !== e.getMonth()) range = `Monday ${s.getDate()} ${MONTHS[s.getMonth()]} – Sunday ${longDate(e)}`;
+    else range = `Monday ${s.getDate()} – Sunday ${longDate(e)}`;
+    return {label:`Week ${week}`, range, ref:`${year}-W${pad(week)}`, file:`Week ${week} ${year}`};
+  }
+  let m = /^(\d{4})-(\d{2})$/.exec(p||"") || /^(\d{4})-(\d{2})$/.exec(defaultPeriod(id));
+  const y = +m[1], mo = +m[2], last = new Date(y, mo, 0).getDate();
+  return {label:`${MONTHS[mo-1]} ${y}`, range:`1 – ${last} ${MONTHS[mo-1]} ${y}`, ref:`${y}-${pad(mo)}`, file:`${MONTHS[mo-1]} ${y}`};
+}
+const initials = n => (String(n||"").trim().split(/\s+/).filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0,3)) || "XX";
+const refOf = (id, a) => `KH-${T[id].code}-${periodInfo(id, a.details?.period).ref}-${initials(a.details?.name)}`;
+const lines = s => String(s||"").split(/\n/).map(l => l.replace(/^\s*(?:[-*•–·]|\d+[.)])\s+/, "").trim()).filter(Boolean);
+const metrics = s => lines(s).map(l => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0,i).trim(), l.slice(i+1).trim()] : [l, ""]; });
+function goalOf(l){
+  const m = /^(.*?)\s*[:\-–—|]\s*([A-Za-z ]{2,12})\.?$/.exec(l);
+  if (m) for (const k in STATUS) if (STATUS[k].re.test(m[2].trim())) return {text:m[1].trim(), st:k};
+  return {text:l, st:""};
+}
+const goalLine = (text, st) => st ? `${text}: ${STATUS[st].label}` : text;
+const tableRows = (st, v) => Array.isArray(v) ? v.filter(r => r && st.cols.some(c => String(r[c.k] || "").trim())) : [];
+function has(step, v, a){
+  if (step.type === "rating") return !!v;
+  if (step.type === "details") return !!(v && v.name && v.role);
+  if (step.type === "text") return !!String(v||"").trim();
+  if (step.type === "table") return tableRows(step, v).length > 0 || !!(step.none && a && a[step.k + "_none"]);
+  return lines(v).length > 0;
+}
+function today(){ return longDate(new Date()); }
+function subDate(){ return S.ro ? longDate(new Date(S.ro.item.submittedAt)) : today(); }
+const shortDate = ts => { const d = new Date(ts); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}, ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const pure = a => { const o = {}; for (const k in a) if (!k.startsWith("__")) o[k] = a[k]; return clone(o); };
+const sig = a => JSON.stringify(pure(a));
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 3200); }
+function store(k, v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function recall(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------- state ---------- */
+const S = {view:"home", tpl:null, i:0, a:null, example:false, ro:null, stash:null, edit:false, prev:null, busy:"", confirm:false, err:"", inf:{st:"wait", tpl:"all", q:""}};
+function save(){ if (S.example || S.ro || !S.tpl) return; store("khr2."+S.tpl, {i:S.i, a:S.a, view:S.view, at:Date.now()});
+  const d = S.a.details; if (d && d.name) store("khr.me", {name:d.name, role:d.role, dept:d.dept, lead:d.lead||""}); }
+function blank(id){
+  const me = recall("khr.me") || {};
+  return {details:{name:me.name||"", role:me.role||"", dept:me.dept||"", lead:me.lead||"", period:defaultPeriod(id)}};
+}
+/* the example and submitted reports borrow S.tpl/S.a; keep the draft aside meanwhile */
+function stash(){ if (!S.example && !S.ro && S.tpl && S.a) S.stash = {tpl:S.tpl, a:S.a, i:S.i}; }
+function unstash(){ if (S.stash){ Object.assign(S, S.stash); S.stash = null; } else if (S.example || S.ro){ S.tpl = null; S.a = null; } S.example = false; S.ro = null; S.edit = false; S.prev = null; S.confirm = false; }
+
+/* ---------- capabilities ---------- */
+const use = n => (window.claude && typeof claude.use === "function") ? claude.use(n).catch(() => null) : Promise.resolve(null);
+const CAP = {sample:undefined, downloads:undefined};
+use("sample").then(s => { CAP.sample = s; if (S.view === "doc") renderDoc(); });
+use("downloads").then(d => { CAP.downloads = d; if (S.view === "doc") renderDoc(); });
+
+/* ---------- the paper ---------- */
+const edAttr = (k, ph, type) => ` data-k="${k}"${type?` data-type="${type}"`:""} contenteditable="${type==="list"?"true":"plaintext-only"}" spellcheck="true" data-ph="${esc(ph)}"`;
+const isUrl = s => /^https?:\/\/\S+$/i.test(String(s).trim());
+function paperHTML(id, a, edit){
+  const t = T[id], d = a.details || {}, P = periodInfo(id, d.period), ref = refOf(id, a);
+  const ed = (k, ph, type) => edit ? edAttr(k, ph, type) : "";
+  let meta;
+  if (t.legacy){
+    const r = +a.rating || 0;
+    const dots = `<span class="dots">${[1,2,3,4,5].map(i => `<i class="${i<=r?"f":""}" data-v="${i}"></i>`).join("")}</span>`;
+    meta = `<div><dt>Prepared by</dt><dd>${esc(d.name)}</dd></div><div><dt>Role</dt><dd>${esc(d.role)}</dd></div><div><dt>Department</dt><dd>${esc(d.dept)}</dd></div>
+      <div><dt>Submitted to</dt><dd>General Manager</dd></div><div><dt>Date submitted</dt><dd>${subDate()}</dd></div>
+      <div><dt>Week rating</dt><dd>${r ? dots + `${r}/5 · ${RATING[r-1]}` : "Not rated"}</dd></div>`;
+  } else {
+    const fixed = d.dept in LEADS;
+    meta = `<div><dt>Prepared by</dt><dd${ed("details.name","Your name")}>${esc(d.name)}</dd></div>
+      <div><dt>Role</dt><dd${ed("details.role","Your role")}>${esc(d.role)}</dd></div>
+      <div><dt>Department</dt><dd>${esc(d.dept)}</dd></div>
+      <div><dt>Submitted to</dt><dd>${fixed ? `${esc(LEADS[d.dept])}<small>${esc(d.dept)} team lead</small>` : `<span${ed("details.lead","Team lead")}>${esc(d.lead)}</span><small>Team lead</small>`}</dd></div>
+      <div><dt>Copied</dt><dd>${CC}</dd></div>
+      <div><dt>Date submitted</dt><dd>${subDate()}</dd></div>`;
+  }
+  let h = `
+  <div class="lh">
+    <img src="${LOGO}" alt="Konnected House">
+    <div class="lh-r"><b>INTERNAL REPORT</b><br>konnectedhouse.com<br>Ref. ${esc(ref)}</div>
+  </div>
+  <div class="lh-rule"><i></i><u></u></div>
+  <div class="tb blk">
+    <div class="eb">${esc(isWeek(id) ? "Reporting week" : "Reporting month")} · ${esc(P.label)}</div>
+    <h1>${esc(t.title)}</h1>
+    <div class="per">${esc(P.range)}</div>
+  </div>
+  <dl class="meta blk">${meta}</dl>`;
+  let n = 0;
+  for (const st of t.steps){
+    if (!st.h) continue;
+    const v = a[st.k], filled = has(st, v, a);
+    if (!filled && !edit) continue;
+    if (st.lead && !t.legacy){
+      h += `<section class="sec glance${filled?"":" empty"}" data-sec="${st.k}"><h2 class="blk keep">${esc(st.h)}</h2>${sectionBody(st, v, edit, ed, a)}</section>`;
+      continue;
+    }
+    n++;
+    h += `<section class="sec${filled?"":" empty"}" data-sec="${st.k}"><h2 class="blk keep"><span class="n">${t.legacy ? pad(n) : n}</span>${esc(st.h)}</h2>${sectionBody(st, v, edit, ed, a)}</section>`;
+  }
+  h += `<div class="sign blk">
+    <div>Prepared by<span>${esc(d.name) || "&nbsp;"}</span></div>
+    <div>${t.legacy ? "Reviewed by, General Manager" : `Reviewed by${leadOf(d) ? ", " + esc(leadOf(d)) : ""}`}<span>Date:</span></div>
+  </div>
+  <div class="pfoot screen"><span>Konnected House · ${esc(t.title)} · ${esc(P.label)}</span><span>${esc(ref)}</span></div>`;
+  return h;
+}
+function sectionBody(st, v, edit, ed, a){
+  if (st.type === "text") return `<p class="prose blk${st.lead || st.k==="summary" ? " lead" : ""}"${ed(st.k, "Write here", "text")}>${esc(String(v||"").trim())}</p>`;
+  if (st.type === "list"){
+    const items = lines(v), tag = st.numbered ? "ol" : "ul";
+    return `<${tag} class="dl${st.numbered?" num":""}"${ed(st.k, "", "list")}>${(items.length ? items : (edit ? [""] : [])).map(x => `<li class="blk">${esc(x)}</li>`).join("")}</${tag}>`;
+  }
+  if (st.type === "goals"){
+    const items = lines(v).map(goalOf); if (edit) items.push({text:"", st:""});
+    return `<ul class="dl" data-goals="${st.k}">${items.map(g => `<li class="g blk" data-st="${g.st}"><span class="gt"${edit?` data-k="${st.k}" data-type="goal" contenteditable="plaintext-only" data-ph="Add a goal"`:""}>${esc(g.text)}</span>${
+      g.st || edit ? `<button type="button" class="chip ${g.st||"none"}"${edit?' data-chip="1" title="Click to change"':' tabindex="-1"'}>${g.st ? STATUS[g.st].label : "Set status"}</button>` : ""}</li>`).join("")}</ul>`;
+  }
+  if (st.type === "metrics"){
+    const rows = metrics(v); if (edit) rows.push(["",""]);
+    const cell = (x, ph) => `<td${edit?` data-k="${st.k}" data-type="cell" contenteditable="plaintext-only" data-ph="${ph}"`:""}>${esc(x)}</td>`;
+    return `<table class="mt blk"><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody>${rows.map(([l,val]) => `<tr class="blk">${cell(l,"Add a measure")}${cell(val,"Value")}</tr>`).join("")}</tbody></table>`;
+  }
+  if (st.type === "table"){
+    const rows = tableRows(st, v), none = st.none && a && a[st.k + "_none"];
+    if (!rows.length && none && !edit) return `<p class="prose blk">None reported.</p>`;
+    if (edit) rows.push({});
+    const cell = (r, c) => {
+      const x = String(r[c.k] || "");
+      if (edit) return `<td data-k="${st.k}" data-type="tcell" data-c="${c.k}" contenteditable="plaintext-only" data-ph="${esc(c.h)}">${esc(x)}</td>`;
+      return `<td>${isUrl(x) ? `<a href="${esc(x.trim())}" target="_blank" rel="noopener">${esc(x)}</a>` : esc(x)}</td>`;
+    };
+    return `${none && edit ? `<p class="prose muted-ink">Marked as none. Type in the row below to add one.</p>` : ""}<table class="mt tt c${st.cols.length} blk"><thead><tr>${st.cols.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr class="blk">${st.cols.map(c => cell(r, c)).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  return "";
+}
+
+/* read edits on the paper back into the answers */
+function readBack(el){
+  const k = el.dataset.k, type = el.dataset.type;
+  if (k.startsWith("details.")) { S.a.details[k.slice(8)] = el.innerText.replace(/\s+/g," ").trim(); return; }
+  if (type === "text") S.a[k] = el.innerText.replace(/\n{3,}/g,"\n\n").trim();
+  else if (type === "list"){
+    const lis = el.querySelectorAll("li");
+    S.a[k] = (lis.length ? [...lis].map(li => li.innerText.replace(/\s+/g," ").trim()) : lines(el.innerText)).filter(Boolean).join("\n");
+  } else if (type === "cell"){
+    const tb = el.closest("tbody");
+    S.a[k] = [...tb.rows].map(tr => { const l = tr.cells[0].innerText.trim(), val = tr.cells[1].innerText.trim(); return l && val ? `${l}: ${val}` : (l || (val ? `Result: ${val}` : "")); }).filter(Boolean).join("\n");
+  } else if (type === "tcell"){
+    const st = stepOf(k), tb = el.closest("tbody");
+    S.a[k] = [...tb.rows].map(tr => { const o = {}; [...tr.cells].forEach((td, i) => { if (st.cols[i]) o[st.cols[i].k] = td.innerText.replace(/\s+/g," ").trim(); }); return o; }).filter(o => Object.values(o).some(Boolean));
+    if (S.a[k].length) S.a[k + "_none"] = false;
+  } else if (type === "goal"){
+    const ul = el.closest("ul");
+    S.a[k] = [...ul.querySelectorAll("li")].map(li => { const tx = li.querySelector(".gt").innerText.replace(/\s+/g," ").trim(); return tx ? goalLine(tx, li.dataset.st) : ""; }).filter(Boolean).join("\n");
+  }
+}
+function refreshSection(k){
+  const sec = document.querySelector(`#paper [data-sec="${k}"]`); if (!sec) return;
+  const st = stepOf(k);
+  const head = sec.querySelector("h2").outerHTML;
+  sec.innerHTML = head + sectionBody(st, S.a[k], true, edAttr, S.a);
+  sec.classList.toggle("empty", !has(st, S.a[k], S.a));
+}
+
+/* ---------- views ---------- */
+function show(view){
+  S.view = view;
+  for (const v of ["home","flow","doc","inbox"]) $("#"+v).hidden = v !== view;
+  const t = S.tpl && T[S.tpl];
+  $("#crumb").textContent = view === "home" ? "" : view === "inbox" ? "" : (S.example ? `${t.name} · example` : t ? `${S.ro ? (S.a.details.name || "Report") + " · " : ""}${t.name} · ${periodInfo(S.tpl, S.a.details.period).label}` : "");
+  $("#inbox-link").classList.toggle("on", view === "inbox");
+  if (view === "home") renderHome(); else if (view === "flow") renderFlow(); else if (view === "inbox") renderInbox(true); else renderDoc();
+  save();
+  window.scrollTo({top:0});
+}
+
+function renderHome(){
+  const card = id => {
+    const t = T[id], dr = recall("khr2."+id);
+    const draftTxt = dr && dr.a ? (dr.a.__built ? "Your last report is ready to open" : `Draft saved at question ${dr.i+1} of ${t.steps.length}`) : "";
+    return `<button class="pick" data-start="${id}">
+      <span class="cal" aria-hidden="true"><b>${id==="weekly"?"WEEK":"MONTH"}</b><i>${id==="weekly"?periodInfo("weekly",defaultPeriod("weekly")).label.replace("Week ",""):MONTHS[new Date().getMonth()].slice(0,3)}</i></span>
+      <span><h3>${t.name}</h3><p>${t.steps.length} questions · ${t.mins}</p>${draftTxt?`<div class="draft">${draftTxt}</div>`:""}</span>
+      <span class="go">${dr && dr.a ? "Continue" : "Start"} →</span>
+    </button>`;
+  };
+  $("#home").innerHTML = `<div class="home">
+    <div>
+      <h1>Write your report, <em>one question at a time.</em></h1>
+      <p class="lede">Answer a few short questions about your week or month. Your answers become a Konnected House report on letterhead, ready to check, edit, download and submit to your team lead.</p>
+      <div class="picks">${card("weekly")}${card("monthly")}</div>
+      <div class="howto">
+        <div><span class="n">1</span><b>Answer</b>One question per screen. Skip the optional ones.</div>
+        <div><span class="n">2</span><b>Review</b>See your report laid out. Click any line to change it.</div>
+        <div><span class="n">3</span><b>Submit</b>Submit it to your team lead, copied to Bentuma, or download it as PDF or Word.</div>
+      </div>
+      ${mineHTML()}
+    </div>
+    <div class="preview">
+      <div class="cap"><span class="tag">Example</span><span>What a finished weekly report looks like</span></div>
+      <button class="preview-btn" data-example="weekly" aria-label="Open the example weekly report">
+        <div class="paper-frame" data-fit><div class="paper">${paperHTML("weekly", exampleAnswers("weekly"), false)}</div></div>
+      </button>
+      <div class="cap" style="margin-top:12px"><span></span><span><button class="btn ghost" data-example="weekly">Open weekly example</button> <button class="btn ghost" data-example="monthly">Monthly example</button></span></div>
+    </div>
+  </div>`;
+  fitAll();
+}
+function entryStatus(e){ return e.reviewedAt ? `<span class="st rev">Reviewed</span>` : e.sends > 1 ? `<span class="st upd">Updated</span>` : `<span class="st wait">Waiting</span>`; }
+function mineHTML(){
+  if (!DB.db || !DB.uid) return "";
+  if (DB.mine === null) return `<section class="mine"><h2>Reports you've submitted</h2><p class="muted">${DB.mineSlow ? "Can't reach your sent reports right now." : "Loading…"}</p></section>`;
+  const list = Object.entries(DB.mine.index || {}).sort((x, y) => y[1].at - x[1].at);
+  return `<section class="mine"><h2>Reports you've submitted</h2>${list.length ? `<ul>${list.slice(0, 12).map(([rid, e]) => `<li><button class="row" data-open="${esc(DB.uid)}|${esc(rid)}|home">
+      <span><b>${esc(T[e.tpl]?.name || "Report")} · ${esc(e.label)}</b><small>Submitted ${shortDate(e.at)}${e.reviewedAt ? ` · reviewed ${shortDate(e.reviewedAt)}` : ""}</small></span>
+      ${entryStatus(e)}<span class="go muted">Open →</span>
+      ${e.feedback ? `<span class="fb">Feedback: ${esc(e.feedback)}</span>` : ""}
+    </button></li>`).join("")}</ul>` : `<p class="muted">Nothing sent yet. When you finish a report, press Submit report and it shows up here with its review status.</p>`}</section>`;
+}
+function exampleAnswers(id){ const a = clone(EXAMPLE[id]); a.details.period = defaultPeriod(id); return a; }
+
+function start(id){
+  if (S.example || S.ro) unstash();
+  if (S.tpl === id && S.a){ S.confirm = false; S.err = ""; show(S.a.__built ? "doc" : "flow"); return; }
+  const dr = recall("khr2."+id);
+  S.tpl = id; S.example = false; S.edit = false; S.prev = null; S.confirm = false; S.err = "";
+  if (dr && dr.a){ S.a = dr.a; S.i = Math.min(dr.i||0, T[id].steps.length-1); show(dr.a.__built ? "doc" : "flow"); }
+  else { S.a = blank(id); S.i = 0; show("flow"); }
+}
+function openExample(id){ if (S.ro) unstash(); stash(); S.tpl = id; S.example = true; S.edit = false; S.prev = null; S.confirm = false; S.a = exampleAnswers(id); show("doc"); }
+
+/* ---------- question flow ---------- */
+function renderFlow(){
+  const t = T[S.tpl], st = t.steps[S.i], N = t.steps.length, v = S.a[st.k];
+  const done = t.steps.filter(s => has(s, S.a[s.k], S.a)).length;
+  let field = "";
+  if (st.type === "details"){
+    const d = S.a.details, fixed = d.dept in LEADS, other = !!d.dept && !fixed, lead = leadOf(d);
+    field = `<div class="grid2">
+      <label class="lbl">Full name<input id="f-name" autocomplete="name" value="${esc(d.name)}" placeholder="e.g. Ama Mensah"></label>
+      <label class="lbl">Job title<input id="f-role" autocomplete="organization-title" value="${esc(d.role)}" placeholder="e.g. Social Media Manager"></label>
+      <label class="lbl">Department<select id="f-dept"><option value="">Choose your department</option>${DEPTS.map(x => `<option value="${esc(x)}" ${d.dept===x?"selected":""}>${esc(x)}</option>`).join("")}<option value="Other" ${other?"selected":""}>Another department</option></select></label>
+      ${isWeek(S.tpl)
+        ? `<label class="lbl">Reporting week (pick any day in it)<input id="f-period" type="date" value="${esc(d.period)}"><small id="f-period-txt">${esc(periodInfo(S.tpl, d.period).range)}</small></label>`
+        : `<label class="lbl">Reporting month<input id="f-period" type="month" value="${esc(d.period)}"><small id="f-period-txt">${esc(periodInfo(S.tpl, d.period).label)}</small></label>`}
+      ${other ? `<label class="lbl">Your department<input id="f-dept2" value="${esc(d.dept === "Other" ? "" : d.dept)}" placeholder="e.g. Design"></label>
+      <label class="lbl">Your team lead<input id="f-lead" value="${esc(d.lead||"")}" placeholder="Who you report to"></label>` : ""}
+    </div>
+    <div class="route" id="route">${routeHTML(d)}</div>
+    <p class="guide">Content → Harrison · Growth → Asiamah · Outreach &amp; Research → Hayford · every report is copied to ${CC}</p>`;
+  } else if (st.type === "rating"){
+    field = `<div class="rates" role="radiogroup" aria-label="${esc(st.q)}">${RATING.map((l,i) => `<button type="button" role="radio" aria-checked="${+v===i+1}" class="rate${+v===i+1?" on":""}" data-rate-v="${i+1}"><b>${i+1}</b><span>${l}</span></button>`).join("")}</div>`;
+  } else if (st.type === "table"){
+    if (!Array.isArray(S.a[st.k]) || !S.a[st.k].length) S.a[st.k] = [{}];
+    const rows = S.a[st.k], none = !!(st.none && S.a[st.k + "_none"]);
+    field = `${st.none ? `<label class="nonebox"><input type="checkbox" id="f-none" ${none?"checked":""}> None this ${t.period}</label>` : ""}
+      <div class="trows${none?" off":""}">${rows.map((r, i) => `<div class="trow">
+        <span class="ti">${i+1}</span>
+        <div class="tfields">${st.cols.map(c => `<label class="lbl">${esc(c.h)}<input data-r="${i}" data-c="${c.k}" value="${esc(r[c.k]||"")}" placeholder="${i === 0 ? esc(c.ph) : ""}" ${none?"disabled":""}></label>`).join("")}</div>
+        ${rows.length > 1 ? `<button type="button" class="btn ghost rm" data-rm="${i}" aria-label="Remove row ${i+1}" ${none?"disabled":""}>✕</button>` : "<span></span>"}
+      </div>`).join("")}</div>
+      <div class="under"><button type="button" class="btn" id="addrow" ${none?"disabled":""}>+ ${esc(st.add)}</button><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> for the next question</span></div>`;
+  } else {
+    field = `<div class="field"><textarea id="f-ans" aria-label="${esc(st.q)}" placeholder="${esc(st.ph||"")}">${esc(v||"")}</textarea>
+      <div class="under"><span>${st.type==="text" ? "Write freely. Line breaks are kept." : st.type==="metrics" ? "One per line · Label: value" : "One item per line"}</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> for the next question</span></div>
+      <div class="parsed" id="parsed"></div></div>`;
+  }
+  const last = S.i === N-1;
+  $("#flow").innerHTML = `<div class="flow">
+    <aside class="rail"><h4>${t.name}</h4><ol>${t.steps.map((s,j) => { const ok = has(s, S.a[s.k], S.a); return `<li><button data-go="${j}" class="${j===S.i?"on":""} ${ok?"ok":""}"><span class="dot">${ok?"✓":j+1}</span>${esc(s.short||s.h)}</button></li>`; }).join("")}</ol></aside>
+    <section class="q">
+      <div class="prog"><span>Question ${S.i+1} of ${N}</span><span class="track"><i style="width:${Math.round(done/N*100)}%"></i></span><span>${done} answered</span></div>
+      <div class="eyebrow">${esc(st.short||st.h)}${st.req || st.type==="details" ? "" : " · optional"}</div>
+      <h2>${esc(st.q)}</h2>
+      <p class="hint">${esc(st.hint)}</p>
+      ${field}
+      <div class="err" id="err" ${S.err?"":"hidden"}>${esc(S.err)}</div>
+      <div class="nav">
+        <button class="btn" id="back">${S.i ? "← Back" : "← All reports"}</button>
+        <span class="grow"></span>
+        ${!st.req && st.type!=="details" && !last ? `<button class="btn ghost" id="skip">Skip</button>` : ""}
+        <button class="btn primary" id="next">${last ? "Build my report →" : "Next →"}</button>
+      </div>
+    </section></div>`;
+  S.err = "";
+  showParsed();
+  const f = $("#f-ans") || $("#f-name") || $("#flow input[data-r]:not([disabled])");
+  if (f && !matchMedia("(max-width:560px)").matches) { f.focus(); if (f.tagName === "TEXTAREA") f.setSelectionRange(f.value.length, f.value.length); }
+  $("#crumb").textContent = `${t.name} · ${periodInfo(S.tpl, S.a.details.period).label}`;
+}
+function showParsed(){
+  const box = $("#parsed"); if (!box) return;
+  const st = T[S.tpl].steps[S.i], v = S.a[st.k];
+  if (st.type === "metrics") box.innerHTML = metrics(v).map(([l,x]) => `<span>${esc(l)}${x?`: <b>${esc(x)}</b>`:""}</span>`).join("");
+  else if (st.type === "goals") box.innerHTML = lines(v).map(goalOf).map(g => `<span>${g.st ? `<b>${STATUS[g.st].label}</b> · ` : ""}${esc(g.text.slice(0,40))}${g.text.length>40?"…":""}</span>`).join("");
+  else if (st.type === "list"){ const n = lines(v).length; box.innerHTML = n ? `<span><b>${n}</b> item${n>1?"s":""}</span>${st.numbered && n > 5 ? `<span>Tip: keep it to your top 3 to 5</span>` : ""}` : ""; }
+  else box.innerHTML = "";
+}
+function validate(){
+  const st = T[S.tpl].steps[S.i], v = S.a[st.k];
+  if (st.type === "details"){
+    if (!String(v.name||"").trim()) return "Add your name so the report shows who it's from.";
+    if (!String(v.role||"").trim()) return "Add your job title.";
+    if (!v.dept) return "Pick your department so the report reaches the right team lead.";
+    if (!(v.dept in LEADS) && (v.dept === "Other" || !String(v.dept).trim())) return "Type the name of your department.";
+    if (!leadOf(v)) return "Add the name of your team lead.";
+    return "";
+  }
+  if (st.req && !has(st, v, S.a)){
+    if (st.type === "table") return st.none ? "Fill in at least one row, or tick None." : "Fill in at least one row. This part of the report is required.";
+    return st.type === "text" ? "Write at least one sentence here. This part of the report is required." : "Add at least one line here. This part of the report is required.";
+  }
+  return "";
+}
+function routeHTML(d){
+  const lead = leadOf(d), fixed = d.dept in LEADS;
+  return lead ? `${ICON.send}<span>Your report goes to <b>${esc(lead)}</b>${fixed ? ` (${esc(d.dept)} lead)` : ""}, copied to <b>${CC}</b>.</span>` : `<span>Pick your department${d.dept && !fixed ? " and add your team lead" : ""} to see who your report goes to.</span>`;
+}
+function next(){
+  const e = validate();
+  if (e){ const box = $("#err"); box.textContent = e; box.hidden = false; return; }
+  if (S.i === T[S.tpl].steps.length-1){ S.edit = false; S.a.__built = true; show("doc"); return; }
+  S.i++; save(); renderFlow(); window.scrollTo({top:0});
+}
+function back(){ if (S.i === 0){ save(); show("home"); return; } S.i--; save(); renderFlow(); }
+
+/* ---------- document view ---------- */
+const ICON = {
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg>'
+};
+function renderDoc(){
+  const t = T[S.tpl], ai = CAP.sample, dl = CAP.downloads, busy = S.busy, ro = S.ro;
+  const canSend = !S.example && !ro && DB.db && DB.uid;
+  const sent = S.a.__sent, changed = sent && sent.sig !== sig(S.a);
+  let notice = "";
+  if (S.example) notice = `<span class="tag">Example</span><span>This is a sample report with made-up figures.</span><button class="btn primary" data-start="${S.tpl}">Start my ${t.name.toLowerCase()} →</button>`;
+  else if (busy === "polish") notice = `<span class="spinner"></span><span><b>Claude is polishing your wording.</b> This can take up to a minute.</span><button class="btn ghost" id="stop">Stop</button>`;
+  else if (busy === "send") notice = `<span class="spinner"></span><span>Submitting your report…</span>`;
+  else if (busy === "review") notice = `<span class="spinner"></span><span>Saving…</span>`;
+  else if (busy) notice = `<span class="spinner"></span><span>Preparing your ${busy === "pdf" ? "PDF" : "Word file"}…</span>`;
+  else if (ro) notice = `<span><b>${esc(ro.item.name || "Someone")}</b> sent this on ${shortDate(ro.item.submittedAt)}${ro.item.sends > 1 ? ` (updated ${ro.item.sends - 1}×)` : ""}.</span>${entryStatus(ro.item)}`;
+  else if (S.edit) notice = `<span><b>Editing.</b> Click any text in the report to change it. Click a status or the rating dots to change them. Changes save as you type.</span>`;
+  else if (S.prev) notice = `<span><b>Wording polished.</b> Check it reads the way you mean it.</span><button class="btn ghost" id="undo">${ICON.undo}Undo polish</button>`;
+  else if (sent && changed) notice = `<span><b>You've changed this since you submitted it.</b> Submit again to update the copy your team lead sees.</span>`;
+  else if (sent) notice = `<span class="st rev">Submitted</span><span>Sent to ${esc(leadOf(S.a.details) || "your team lead")} on ${shortDate(sent.at)}, copied to ${CC}.</span>`;
+  else if (canSend) notice = `<span>Check your report, then press <b>Submit report</b>. It goes to <b>${esc(leadOf(S.a.details) || "your team lead")}</b>, copied to ${CC}. You can still change it and submit again.</span>`;
+  else if (dl === null) notice = `<span>Downloads work when this page is open in Claude.</span>`;
+  const confirm = S.confirm ? `<div class="confirm"><span class="grow">Start a new ${t.name.toLowerCase()}? This clears the answers in this one${sent ? "" : ", and it hasn't been sent"}. Download it first if you need a copy.</span><button class="btn" id="c-no">Keep this one</button><button class="btn primary" id="c-yes">Clear and start</button></div>` : "";
+  let fbox = "";
+  if (ro && DB.admin && ro.from === "inbox") fbox = `<div class="fbox"><label for="fb">Feedback for ${esc(ro.item.name || "this person")}</label><textarea id="fb" placeholder="Optional. They see this next to the report in their list.">${esc(ro.item.feedback || "")}</textarea><div class="acts"><span class="muted" id="fb-note"></span><button class="btn" id="fb-save" ${busy ? "disabled" : ""}>Save feedback</button></div></div>`;
+  else if (ro && ro.item.feedback) fbox = `<div class="fbox"><label>Feedback on this report</label><p>${esc(ro.item.feedback)}</p></div>`;
+  const backBtn = ro ? `<button class="btn" id="d-close">${ICON.back}<span class="lbl-txt">${ro.from === "inbox" ? "Inbox" : "All reports"}</span></button>`
+    : S.example ? `<button class="btn" id="d-home">${ICON.back}<span class="lbl-txt">All reports</span></button>`
+    : `<button class="btn" id="d-back">${ICON.back}<span class="lbl-txt">Edit answers</span></button>`;
+  const own = !S.example && !ro;
+  $("#doc").innerHTML = `
+  <div class="tools"><div class="wrap">
+    ${backBtn}
+    ${own ? `<button class="btn ${S.edit?"on":""}" id="d-edit" aria-pressed="${S.edit}">${ICON.pen}${S.edit ? "Done editing" : "Edit document"}</button>` : ""}
+    ${own && ai ? `<button class="btn" id="d-ai" ${busy?"disabled":""}>${ICON.spark}<span class="lbl-txt">Polish with AI</span></button>` : ""}
+    <span class="grow"></span>
+    ${ro && DB.admin && ro.from === "inbox" ? `<button class="btn ${ro.item.reviewedAt ? "on" : "primary"}" id="d-review" ${busy?"disabled":""}>${ro.item.reviewedAt ? "Reviewed ✓" : "Mark as reviewed"}</button>` : ""}
+    <button class="btn" id="d-pdf" ${busy||dl===null?"disabled":""}>${ICON.dl}PDF</button>
+    <button class="btn" id="d-docx" ${busy||dl===null?"disabled":""}>${ICON.dl}Word</button>
+    ${canSend ? `<button class="btn primary" id="d-send" ${busy || (sent && !changed) ? "disabled" : ""}>${ICON.send}${sent ? (changed ? "Submit again" : "Submitted") : "Submit report"}</button>` : ""}
+    ${own ? `<button class="btn ghost" id="d-new">New report</button>` : ""}
+  </div></div>
+  <div class="wrap">
+    <div class="notice" id="notice">${notice}</div>
+    ${confirm}${fbox}
+    <div class="desk"><div class="doc-frame"><div class="paper-frame" data-fit><div class="paper${S.edit?" editing":""}" id="paper">${paperHTML(S.tpl, S.a, S.edit)}</div></div></div></div>
+  </div>`;
+  fitAll();
+}
+
+/* ---------- team inbox ---------- */
+function inboxRows(){
+  const rows = [];
+  for (const p of DB.people || []) for (const [rid, e] of Object.entries(p.index || {})) rows.push({uid:p.id, rid, role:p.role, ...e, dept:e.dept || p.dept, name:e.name || p.name});
+  return rows.sort((x, y) => y.at - x.at);
+}
+function renderInbox(full){
+  const box = $("#inbox");
+  if (full || !box.querySelector(".ibx")){
+    box.innerHTML = `<div class="ibx">
+      <div class="ibx-head"><div><h1>Team inbox</h1><p class="muted" style="margin:4px 0 0">Every report the team has submitted. Pick a department to see one team. Open a report to read, download or mark it reviewed.</p></div><div class="stats" id="ibx-stats"></div></div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Status">${[["wait","Waiting"],["rev","Reviewed"],["all","All"]].map(([k,l]) => `<button data-inf-st="${k}" class="${S.inf.st===k?"on":""}">${l}</button>`).join("")}</div>
+        <select id="inf-tpl" aria-label="Report type"><option value="all">All reports</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+        <select id="inf-dept" aria-label="Department"><option value="all">All departments</option>${DEPTS.map(x => `<option value="${esc(x)}">${esc(x)} · ${LEADS[x]}</option>`).join("")}<option value="other">Other departments</option></select>
+        <input id="inf-q" type="search" placeholder="Search by name, role or week" value="${esc(S.inf.q)}">
+      </div>
+      <div id="ibx-list"></div>
+    </div>`;
+    $("#inf-tpl").value = S.inf.tpl; $("#inf-dept").value = S.inf.dept || "all";
+  }
+  const stats = $("#ibx-stats"), list = $("#ibx-list");
+  if (DB.inboxErr){ list.innerHTML = `<div class="tbl-wrap"><div class="empty-state"><b>The inbox can't load.</b>Reload the page to try again.</div></div>`; stats.innerHTML = ""; return; }
+  if (DB.people === null){ list.innerHTML = `<div class="tbl-wrap"><div class="empty-state">${DB.inboxSlow ? "<b>Can't reach the inbox yet.</b>It will fill in as soon as the connection comes back." : "Loading reports…"}</div></div>`; return; }
+  const all = inboxRows(), waiting = all.filter(r => !r.reviewedAt).length;
+  const weekAgo = Date.now() - 7*864e5;
+  stats.innerHTML = `<div><b>${waiting}</b>waiting</div><div><b>${all.filter(r => r.at > weekAgo).length}</b>sent this week</div><div><b>${(DB.people||[]).length}</b>people</div>`;
+  const q = S.inf.q.trim().toLowerCase();
+  const rows = all.filter(r => (S.inf.st === "all" || (S.inf.st === "wait" ? !r.reviewedAt : !!r.reviewedAt)) && (S.inf.tpl === "all" || r.tpl === S.inf.tpl) && (!S.inf.dept || S.inf.dept === "all" || (S.inf.dept === "other" ? !(r.dept in LEADS) : r.dept === S.inf.dept)) && (!q || `${r.name} ${r.role} ${r.dept} ${r.lead} ${r.label} ${r.ref}`.toLowerCase().includes(q)));
+  if (!all.length){ list.innerHTML = `<div class="tbl-wrap"><div class="empty-state"><b>No reports yet.</b>When someone presses Submit report, it shows up here.</div></div>`; return; }
+  if (!rows.length){ list.innerHTML = `<div class="tbl-wrap"><div class="empty-state"><b>Nothing matches.</b>${S.inf.st === "wait" ? "Every report here has been reviewed." : "Try another filter or search."}</div></div>`; return; }
+  list.innerHTML = `<div class="tbl-wrap"><table class="itbl"><thead><tr><th>From</th><th>Report</th><th>To</th><th>Submitted</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr data-open="${esc(r.uid)}|${esc(r.rid)}|inbox" tabindex="0">
+    <td><b>${esc(r.name || "Someone")}</b><small>${esc([r.role, r.dept].filter(Boolean).join(" · "))}</small></td>
+    <td>${esc(T[r.tpl]?.name || "Report")}<small>${esc(r.label)}</small></td>
+    <td>${esc(r.lead || "General Manager")}<small>cc ${CC}</small></td>
+    <td class="num">${shortDate(r.at)}</td>
+    <td>${entryStatus(r)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function updateInboxBadge(){
+  $("#inbox-link").hidden = !DB.admin;
+  const n = DB.people ? inboxRows().filter(r => !r.reviewedAt).length : 0, b = $("#inbox-count");
+  b.textContent = n; b.hidden = !n;
+}
+
+/* ---------- shared store ---------- */
+const DB = {db:null, uid:null, admin:false, mine:null, mineSlow:false, people:null, inboxSlow:false, inboxErr:""};
+function onData(){
+  updateInboxBadge();
+  if (S.view === "home") renderHome();
+  else if (S.view === "inbox") renderInbox(false);
+}
+Promise.all([use("db"), use("user")]).then(async ([db, user]) => {
+  if (!db || !user) return;
+  DB.db = db;
+  DB.uid = await user.id();
+  DB.admin = await user.canEdit();
+  if (DB.uid){
+    const tm = setTimeout(() => { if (DB.mine === null){ DB.mineSlow = true; onData(); } }, 10000);
+    db.doc(`reports/${DB.uid}`).onSnapshot(s => { if (!s.metadata.fromCache) clearTimeout(tm); DB.mine = s.exists ? s.data() : {index:{}}; DB.mineSlow = false; onData(); },
+      () => { clearTimeout(tm); DB.mine = {index:{}}; onData(); });
+  }
+  if (DB.admin){
+    const tm = setTimeout(() => { if (DB.people === null){ DB.inboxSlow = true; onData(); } }, 10000);
+    db.collection("reports").onSnapshot(s => { if (!s.metadata.fromCache) clearTimeout(tm); DB.people = s.docs.map(d => ({id:d.id, ...d.data()})); DB.inboxSlow = false; onData(); },
+      e => { clearTimeout(tm); DB.inboxErr = e.code || "error"; onData(); });
+  }
+  onData();
+  if (S.view === "doc" && !S.example) renderDoc();
+});
+
+async function send(){
+  if (!DB.db || !DB.uid || S.busy) return;
+  S.busy = "send"; S.edit = false; renderDoc();
+  try {
+    if (!S.a.__rid) S.a.__rid = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const rid = S.a.__rid, answers = pure(S.a), d = answers.details, P = periodInfo(S.tpl, d.period), now = Date.now(), ref = refOf(S.tpl, answers);
+    const iref = DB.db.doc(`reports/${DB.uid}/items/${rid}`);
+    const old = await iref.get(), prev = old.exists ? old.data() : null, sends = (prev?.sends || 0) + 1;
+    await iref.set({tpl:S.tpl, v:T[S.tpl].v || 1, answers, ref, label:P.label, name:d.name, role:d.role, dept:d.dept, lead:leadOf(d), cc:CC, uid:DB.uid, submittedAt:now, sends, reviewedAt:null, feedback:prev?.feedback || ""});
+    const pref = DB.db.doc(`reports/${DB.uid}`), head = {name:d.name, role:d.role, dept:d.dept, updatedAt:now};
+    const entry = {tpl:S.tpl, v:T[S.tpl].v || 1, label:P.label, ref, name:d.name, dept:d.dept, lead:leadOf(d), at:now, sends, reviewedAt:null};
+    if ((await pref.get()).exists) await pref.update({...head, index:{[rid]:entry}});
+    else await pref.set({...head, index:{[rid]:entry}});
+    S.a.__sent = {at:now, sig:sig(S.a)}; save();
+    toast(sends > 1 ? `Updated copy sent to ${leadOf(d)}` : `Submitted to ${leadOf(d)}, copied to ${CC}`);
+  } catch (e) {
+    const c = e && e.code;
+    toast(c === "invalid_argument" || c === "not_granted" ? "This page won't let you send yet. Ask whoever shared it to make you a Contributor." : c === "quota_exceeded" ? "The inbox is full. Ask Bentuma to clear out old reports." : "Couldn't send the report. Check your connection and try again.");
+  } finally { S.busy = ""; renderDoc(); }
+}
+async function openReport(uid, rid, from){
+  if (!DB.db) return;
+  try {
+    const snap = await DB.db.doc(`reports/${uid}/items/${rid}`).get();
+    if (!snap.exists){ toast("That report can't be found. It may have been removed."); return; }
+    const item = clone(snap.data());
+    if (!S.ro) stash();
+    S.example = false; S.ro = {uid, rid, item, from}; S.tpl = item.tpl === "weekly" && !item.v ? "weekly1" : item.tpl; S.a = clone(item.answers); S.edit = false; S.prev = null; S.confirm = false;
+    show("doc");
+  } catch { toast("Couldn't open that report. Try again."); }
+}
+async function reviewSave(patch){
+  const {uid, rid, item} = S.ro;
+  S.busy = "review"; renderDoc();
+  try {
+    await DB.db.doc(`reports/${uid}/items/${rid}`).update(patch);
+    await DB.db.doc(`reports/${uid}`).update({index:{[rid]:patch}});
+    Object.assign(item, patch);
+    toast("reviewedAt" in patch ? (patch.reviewedAt ? "Marked as reviewed" : "Moved back to waiting") : "Feedback saved");
+  } catch (e) { toast(e && e.code === "invalid_argument" ? "Only team leads and editors can change this." : "Couldn't save. Try again."); }
+  finally { S.busy = ""; renderDoc(); }
+}
+
+/* scale the 794px sheet to fit its column */
+function fitAll(){
+  document.querySelectorAll("[data-fit]").forEach(fr => {
+    const p = fr.firstElementChild; if (!p) return;
+    const s = Math.min(1, fr.clientWidth / 794);
+    p.style.transform = s < 1 ? `scale(${s})` : "";
+    fr.style.height = Math.ceil(p.offsetHeight * s) + "px";
+  });
+}
+addEventListener("resize", fitAll);
+const ro = new ResizeObserver(() => fitAll());
+new MutationObserver(() => { document.querySelectorAll("[data-fit] > .paper").forEach(p => ro.observe(p)); }).observe(document.body, {childList:true, subtree:true});
+
+/* ---------- AI polish ---------- */
+let aiCtl = null;
+async function polish(){
+  const t = T[S.tpl], fields = {}, kinds = {};
+  for (const st of t.steps){
+    if (!st.h || !has(st, S.a[st.k], S.a) || (st.type === "table" && !tableRows(st, S.a[st.k]).length)) continue;
+    const v = S.a[st.k];
+    kinds[st.k] = st.type;
+    fields[st.k] = st.type === "text" ? v : st.type === "table" ? tableRows(st, v) : st.type === "metrics" ? metrics(v).map(([label,value]) => ({label, value})) : lines(v);
+  }
+  const prompt = `You are tidying up a staff ${t.name.toLowerCase()} for Konnected House, a Ghanaian media company that produces podcasts (Konnected Minds, Unbroken) and their social content. The report goes to their team lead and the General Manager.
+
+Rewrite each answer below so it reads clearly and professionally. Rules:
+- Keep every fact, name, number, date and show name exactly as given. Never add facts, numbers or claims that are not in the answers.
+- Fix spelling, grammar and punctuation. Use plain, simple English and short sentences. Keep the writer's voice (first person is fine).
+- Do not use em dashes.
+- Text fields stay a string of one or two short paragraphs. List fields stay an array of short items, one idea each. Do not merge or drop items.
+- Table fields stay an array of objects with exactly the same keys and the same number of rows, in the same order. Keep links and dates exactly as written.
+- For "goals", keep any ending of ": Done", ": Partly" or ": Not yet" exactly as it is.
+- For "numbers", keep each value exactly as given; you may only tidy the label wording.
+- Return ONLY a JSON object with exactly the same keys and value types as the input.
+
+Field types: ${JSON.stringify(kinds)}
+
+Answers:
+${JSON.stringify(fields, null, 1)}`;
+  aiCtl = new AbortController();
+  S.busy = "polish"; renderDoc();
+  try {
+    const out = await CAP.sample.json(prompt, {signal: aiCtl.signal, cache:false});
+    if (!out || typeof out !== "object") throw {code:"bad_output"};
+    const before = clone(S.a);
+    for (const k in fields){
+      const o = out[k]; if (o == null) continue;
+      if (kinds[k] === "text" && typeof o === "string") S.a[k] = o.replace(/\s*—\s*/g, ", ").trim();
+      else if (kinds[k] === "table" && Array.isArray(o)) S.a[k] = o.filter(r => r && typeof r === "object").map(r => Object.fromEntries(stepOf(k).cols.map(c => [c.k, String(r[c.k] ?? "").replace(/\s*—\s*/g, ", ").trim()])));
+      else if (kinds[k] === "metrics" && Array.isArray(o)) S.a[k] = o.map(m => m && typeof m === "object" ? (m.value ? `${m.label}: ${m.value}` : String(m.label||"")) : String(m)).filter(Boolean).join("\n");
+      else if (Array.isArray(o)) S.a[k] = o.map(x => String(x).replace(/\s*—\s*/g, ", ").trim()).filter(Boolean).join("\n");
+    }
+    S.prev = before; S.edit = false;
+    toast("Wording polished");
+  } catch (e) {
+    const c = e && e.code;
+    if (c !== "cancelled") toast(c === "not_granted" ? "Claude wasn't allowed on this page, so your wording stays as written." : c === "rate_limited" ? "Too many requests right now. Try again in a minute." : "Polishing didn't work this time. Your report is unchanged.");
+  } finally { S.busy = ""; aiCtl = null; save(); renderDoc(); }
+}
+
+/* ---------- exports ---------- */
+const LIBS = {
+  h2c:"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+  pdf:"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  zip:"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+};
+const loaded = {};
+function lib(k){ return loaded[k] ||= new Promise((res, rej) => { const s = document.createElement("script"); s.src = LIBS[k]; s.onload = res; s.onerror = () => { delete loaded[k]; rej(new Error("load")); }; document.head.appendChild(s); }); }
+function fileBase(){ const t = T[S.tpl], d = S.a.details; return `KH ${t.title} ${periodInfo(S.tpl, d.period).file} - ${(d.name||"Staff").replace(/[\\/:*?"<>|]/g,"")}`; }
+
+async function makePdf(){
+  await Promise.all([lib("h2c"), lib("pdf")]);
+  await document.fonts.ready;
+  const host = document.createElement("div");
+  host.style.cssText = "position:absolute;left:-10000px;top:0;width:794px;background:#fff";
+  host.innerHTML = `<div class="paper">${paperHTML(S.tpl, S.a, false)}</div>`;
+  host.querySelector(".screen")?.remove();
+  document.body.appendChild(host);
+  try {
+    const node = host.firstElementChild, base = node.getBoundingClientRect().top, H = node.offsetHeight;
+    const blks = [...node.querySelectorAll(".blk")].map(e => { const r = e.getBoundingClientRect(); return {t:r.top-base, b:r.bottom-base, keep:e.classList.contains("keep")}; });
+    for (let i = 0; i < blks.length; i++) if (blks[i].keep && blks[i+1]) blks[i].b = Math.max(blks[i].b, blks[i+1].b);
+    const PAGE = 1123, TOP2 = 64, BOT = 60;
+    const cuts = [0]; let y = 0, first = true;
+    while (H - y > PAGE - BOT - (first ? 0 : TOP2)){
+      const limit = y + PAGE - BOT - (first ? 0 : TOP2);
+      const cands = blks.flatMap(k => [k.t - 2, k.b + 2]).filter(c => c > y + 200 && c <= limit && !blks.some(k => k.t < c && c < k.b));
+      const c = cands.length ? Math.max(...cands) : limit;
+      cuts.push(c); y = c; first = false;
+    }
+    cuts.push(H);
+    const SC = 2;
+    const canvas = await html2canvas(node, {scale:SC, backgroundColor:"#ffffff", logging:false, useCORS:true, windowWidth:1200});
+    const {jsPDF} = window.jspdf;
+    const pdf = new jsPDF({unit:"pt", format:"a4", compress:true});
+    const PW = pdf.internal.pageSize.getWidth(), PH = pdf.internal.pageSize.getHeight(), k = PW / 794;
+    const t = T[S.tpl], ref = refOf(S.tpl, S.a), N = cuts.length - 1;
+    for (let i = 0; i < N; i++){
+      if (i) pdf.addPage();
+      const y0 = cuts[i], h = cuts[i+1] - cuts[i];
+      const pc = document.createElement("canvas"); pc.width = canvas.width; pc.height = Math.ceil(h*SC);
+      const cx = pc.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0,0,pc.width,pc.height);
+      cx.drawImage(canvas, 0, Math.floor(y0*SC), canvas.width, Math.ceil(h*SC), 0, 0, pc.width, Math.ceil(h*SC));
+      const top = i ? TOP2 : 0;
+      pdf.addImage(pc.toDataURL("image/jpeg", 0.92), "JPEG", 0, top*k, PW, h*k);
+      if (i){
+        pdf.setFillColor(70,192,1); pdf.rect(64*k, 30*k, 60*k, 2.5*k, "F");
+        pdf.setFillColor(0,43,91); pdf.rect(124*k, 30*k, (794-188)*k, 2.5*k, "F");
+        pdf.setFont("helvetica","bold"); pdf.setFontSize(7.5); pdf.setTextColor(0,43,91);
+        pdf.text("KONNECTED HOUSE", 64*k, 24*k);
+        pdf.setFont("helvetica","normal"); pdf.setTextColor(90,102,120);
+        pdf.text(`${t.title} · ${periodInfo(S.tpl, S.a.details.period).label}`, (794-64)*k, 24*k, {align:"right"});
+      }
+      pdf.setDrawColor(220,226,234); pdf.setLineWidth(0.6); pdf.line(64*k, PH - 40*k, (794-64)*k, PH - 40*k);
+      pdf.setFont("helvetica","normal"); pdf.setFontSize(7.5); pdf.setTextColor(90,102,120);
+      pdf.text(`Konnected House · ${t.title} · ${ref}`, 64*k, PH - 26*k);
+      pdf.text(`Page ${i+1} of ${N}`, (794-64)*k, PH - 26*k, {align:"right"});
+    }
+    pdf.setProperties({title:`${t.title} · ${S.a.details.name}`, author:S.a.details.name, creator:"Konnected House Reports"});
+    return {blob: pdf.output("blob"), pages: N};
+  } finally { host.remove(); }
+}
+
+function xml(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
+async function makeDocx(){
+  await lib("zip");
+  const id = S.tpl, t = T[id], a = S.a, d = a.details, P = periodInfo(id, d.period), ref = refOf(id, a);
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const DR = 'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  const MF = "Montserrat";
+  const run = (text, o={}) => {
+    let p = "";
+    if (o.font) p += `<w:rFonts w:ascii="${o.font}" w:hAnsi="${o.font}" w:cs="Arial"/>`;
+    if (o.b) p += "<w:b/>"; if (o.caps) p += "<w:caps/>";
+    if (o.color) p += `<w:color w:val="${o.color}"/>`;
+    if (o.sp) p += `<w:spacing w:val="${o.sp}"/>`;
+    if (o.size) p += `<w:sz w:val="${o.size}"/><w:szCs w:val="${o.size}"/>`;
+    return `<w:r>${p?`<w:rPr>${p}</w:rPr>`:""}<w:t xml:space="preserve">${xml(text)}</w:t></w:r>`;
+  };
+  const para = (runs, o={}) => {
+    let p = "";
+    if (o.style) p += `<w:pStyle w:val="${o.style}"/>`;
+    if (o.keep) p += "<w:keepNext/>";
+    if (o.bdr) p += `<w:pBdr>${o.bdr}</w:pBdr>`;
+    if (o.tab) p += `<w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>`;
+    if (o.spc) p += `<w:spacing ${o.spc}/>`;
+    if (o.jc) p += `<w:jc w:val="${o.jc}"/>`;
+    return `<w:p>${p?`<w:pPr>${p}</w:pPr>`:""}${Array.isArray(runs)?runs.join(""):runs}</w:p>`;
+  };
+  const LBL = {font:MF, b:true, caps:true, color:"5A6678", size:15, sp:16};
+  const cell = (w, inner, o={}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}<w:vAlign w:val="center"/></w:tcPr>${inner}</w:tc>`;
+  const B = (c="DCE2EA", sz=4) => `w:val="single" w:sz="${sz}" w:space="0" w:color="${c}"`;
+  const table = (cols, rows, o={}) => `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders><w:top ${o.top||B()}/><w:left w:val="nil"/><w:bottom ${B()}/><w:right w:val="nil"/><w:insideH ${B()}/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cols.map(c => `<w:gridCol w:w="${c}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`;
+  const tight = 'w:before="0" w:after="0"';
+
+  let body = "";
+  body += para([run(`${t.title.toUpperCase()}  ·  ${P.label.toUpperCase()}`, {font:MF, b:true, color:"2F7D00", size:16, sp:24})], {spc:'w:before="0" w:after="40"'});
+  body += para([run(t.title)], {style:"Title"});
+  body += para([run(P.range, {color:"3A4658", size:24})], {spc:'w:before="0" w:after="240"'});
+  const r = +a.rating || 0;
+  const meta = t.legacy
+    ? [["Prepared by", d.name], ["Role", d.role], ["Department", d.dept], ["Submitted to", "General Manager"], ["Date submitted", subDate()], ["Reference", ref], ["Week rating", r ? `${r} out of 5 · ${RATING[r-1]}` : "Not rated"]]
+    : [["Reporting " + (isWeek(id) ? "week" : "month"), P.range], ["Prepared by", d.name], ["Role", d.role], ["Department", d.dept], ["Submitted to", `${leadOf(d)}${d.dept in LEADS ? ` (${d.dept} team lead)` : " (team lead)"}`], ["Copied", CC], ["Date submitted", subDate()], ["Reference", ref]];
+  body += table([2600, 7038], meta.map(([l, v]) => `<w:tr>${cell(2600, para([run(l, LBL)], {spc:tight}), {fill:"F3F5F8"})}${cell(7038, para([run(v||"")], {spc:tight}))}</w:tr>`), {top:B("002B5B", 12)});
+
+  let n = 0;
+  for (const st of t.steps){
+    if (!st.h || !has(st, a[st.k], a)) continue;
+    if (st.lead && !t.legacy) body += para([run(st.h.toUpperCase())], {style:"Heading1"});
+    else { n++; body += para([run(`${t.legacy ? pad(n) : n}   `, {color:"2F7D00"}), run(st.h.toUpperCase())], {style:"Heading1"}); }
+    const v = a[st.k];
+    if (st.type === "text") body += String(v).trim().split(/\n+/).map(x => para([run(x, st.k==="summary" ? {size:24} : {})])).join("");
+    else if (st.type === "list") body += lines(v).map(x => para([run(x)], {style: st.numbered ? "ListNumber" : "ListBullet"})).join("");
+    else if (st.type === "table"){
+      const rows = tableRows(st, v);
+      if (!rows.length) body += para([run("None reported.")]);
+      else {
+        const W = st.cols.length === 3 ? [2900, 3700, 3038] : st.cols.map(() => Math.floor(9638 / st.cols.length));
+        const head = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${st.cols.map((c, j) => cell(W[j], para([run(c.h.toUpperCase(), {font:MF, b:true, color:"FFFFFF", size:15, sp:16})], {spc:tight}), {fill:"002B5B"})).join("")}</w:tr>`;
+        body += table(W, [head, ...rows.map((rw, i) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${st.cols.map((c, j) => cell(W[j], para([run(String(rw[c.k] || ""), j === 0 ? {b:true} : {})], {spc:tight}), i%2 ? {fill:"F6F8FB"} : {})).join("")}</w:tr>`)]);
+        body += para("", {spc:tight});
+      }
+    }
+    else if (st.type === "goals") body += lines(v).map(goalOf).map(g => para([run(g.text), g.st ? run(`   ${STATUS[g.st].label.toUpperCase()}`, {font:MF, b:true, size:15, sp:16, color: g.st==="done"?"2B6F00":g.st==="partly"?"7F5200":"9A271C"}) : ""], {style:"ListBullet"})).join("");
+    else if (st.type === "metrics"){
+      const head = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${cell(6838, para([run("MEASURE", {font:MF, b:true, color:"FFFFFF", size:15, sp:20})], {spc:tight}), {fill:"002B5B"})}${cell(2800, para([run("RESULT", {font:MF, b:true, color:"FFFFFF", size:15, sp:20})], {spc:tight, jc:"right"}), {fill:"002B5B"})}</w:tr>`;
+      body += table([6838, 2800], [head, ...metrics(v).map(([l, x], i) => `<w:tr>${cell(6838, para([run(l)], {spc:tight}), i%2 ? {fill:"F6F8FB"} : {})}${cell(2800, para([run(x, {font:MF, b:true, color:"002B5B"})], {spc:tight, jc:"right"}), i%2 ? {fill:"F6F8FB"} : {})}</w:tr>`)]);
+      body += para("", {spc:tight});
+    }
+  }
+  const sigTop = `<w:top ${B("1A2433", 6).replace('w:space="0"','w:space="4"')}/>`;
+  const sig = (l, v) => cell(4619, para("", {spc:'w:before="720" w:after="0"'}) + para([run(l, LBL)], {bdr:sigTop, spc:tight}) + para([run(v)], {spc:tight}));
+  body += `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="4619"/><w:gridCol w:w="400"/><w:gridCol w:w="4619"/></w:tblGrid><w:tr>${sig("Prepared by", d.name||"")}${cell(400, para("", {spc:tight}))}${sig(t.legacy ? "Reviewed by, General Manager" : `Reviewed by${leadOf(d) ? ", " + leadOf(d) : ""}`, "Date:")}</w:tr></w:tbl>`;
+
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:headerReference w:type="default" r:id="rIdH"/><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1900" w:right="1134" w:bottom="1300" w:left="1134" w:header="600" w:footer="560" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const cx = 1600200, cy = Math.round(cx * 457 / 1572);
+  const logoRun = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Konnected House logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  const hdr = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${NS} ${DR}>${para([logoRun, "<w:r><w:tab/></w:r>", run("INTERNAL REPORT", {font:MF, b:true, color:"002B5B", size:14, sp:30})], {tab:true, spc:tight})}${para([run("konnectedhouse.com", {font:MF, color:"5A6678", size:14})], {tab:true, jc:"right", spc:tight})}${para([run(" ", {size:4})], {bdr:`<w:bottom w:val="single" w:sz="24" w:space="1" w:color="002B5B"/>`, spc:'w:before="120" w:after="0"'})}</w:hdr>`;
+  const fld = instr => `<w:fldSimple w:instr=" ${instr} "><w:r><w:rPr><w:rFonts w:ascii="${MF}" w:hAnsi="${MF}" w:cs="Arial"/><w:color w:val="5A6678"/><w:sz w:val="15"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>`;
+  const FT = {font:MF, color:"5A6678", size:15};
+  const ftr = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}>${para([run(`Konnected House  ·  ${t.title}  ·  ${ref}`, FT), "<w:r><w:tab/></w:r>", run("Page ", FT), fld("PAGE"), run(" of ", FT), fld("NUMPAGES")], {tab:true, bdr:`<w:top w:val="single" w:sz="4" w:space="6" w:color="DCE2EA"/>`, spc:tight})}</w:ftr>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/><w:color w:val="1A2433"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:before="0" w:after="60"/></w:pPr><w:rPr><w:rFonts w:ascii="${MF}" w:hAnsi="${MF}" w:cs="Arial"/><w:b/><w:color w:val="002B5B"/><w:sz w:val="56"/><w:szCs w:val="56"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="DCE2EA"/></w:pBdr><w:spacing w:before="400" w:after="140"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="${MF}" w:hAnsi="${MF}" w:cs="Arial"/><w:b/><w:color w:val="002B5B"/><w:spacing w:val="16"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="ListNumber"><w:name w:val="List Number"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:numId w:val="2"/></w:numPr><w:spacing w:after="80"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr><w:spacing w:after="80"/></w:pPr></w:style>
+<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+  const numbering = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${NS}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="■"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="280"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:color w:val="46C001"/><w:sz w:val="12"/></w:rPr></w:lvl></w:abstractNum><w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="300"/></w:pPr><w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat"/><w:b/><w:color w:val="2F7D00"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>`;
+  const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const zip = new JSZip(), add = (p, c, o={}) => zip.file(p, c, {createFolders:false, ...o});
+  add("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+  add("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
+  add("docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xml(`${t.title} · ${P.label}`)}</dc:title><dc:creator>${xml(d.name)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created></cp:coreProperties>`);
+  add("word/document.xml", doc);
+  add("word/styles.xml", styles);
+  add("word/numbering.xml", numbering);
+  add("word/header1.xml", hdr);
+  add("word/footer1.xml", ftr);
+  add("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="${REL}/styles" Target="styles.xml"/><Relationship Id="rIdN" Type="${REL}/numbering" Target="numbering.xml"/><Relationship Id="rIdH" Type="${REL}/header" Target="header1.xml"/><Relationship Id="rIdF" Type="${REL}/footer" Target="footer1.xml"/></Relationships>`);
+  add("word/_rels/header1.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="${REL}/image" Target="media/logo.png"/></Relationships>`);
+  add("word/media/logo.png", LOGO.split(",")[1], {base64:true});
+  return zip.generateAsync({type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+async function download(kind){
+  if (!CAP.downloads) { toast("Downloads work when this page is open in Claude."); return; }
+  S.busy = kind; S.edit = false; renderDoc();
+  try {
+    const blob = kind === "pdf" ? (await makePdf()).blob : await makeDocx();
+    S.busy = ""; renderDoc();
+    await CAP.downloads.save({filename: `${fileBase()}.${kind}`, data: blob});
+    toast(kind === "pdf" ? "PDF saved" : "Word file saved");
+  } catch (e) {
+    const c = e && e.code;
+    if (c === "declined") {}
+    else if (c === "rate_limited") toast("A save is already waiting for you. Finish that one first.");
+    else if (e && e.message === "load") toast("Couldn't load the file tools. Check your connection and try again.");
+    else toast(`Couldn't make the ${kind === "pdf" ? "PDF" : "Word file"}. Try again.`);
+  } finally { if (S.busy){ S.busy = ""; renderDoc(); } }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "home-link"){ if (S.view === "doc" && S.edit) S.edit = false; save(); unstash(); show("home"); return; }
+  if (b.id === "inbox-link"){ save(); unstash(); show("inbox"); return; }
+  if (b.dataset.open){ const [u, r, f] = b.dataset.open.split("|"); openReport(u, r, f); return; }
+  if (b.dataset.infSt){ S.inf.st = b.dataset.infSt; b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderInbox(false); return; }
+  if (b.dataset.start){ start(b.dataset.start); return; }
+  if (b.dataset.example){ openExample(b.dataset.example); return; }
+  if (b.dataset.go){ S.i = +b.dataset.go; S.err = ""; save(); renderFlow(); return; }
+  if (b.id === "addrow"){ const st = T[S.tpl].steps[S.i]; S.a[st.k].push({}); save(); renderFlow(); document.querySelector("#flow .trow:last-child input")?.focus(); return; }
+  if (b.dataset.rm){ const st = T[S.tpl].steps[S.i]; S.a[st.k].splice(+b.dataset.rm, 1); save(); renderFlow(); return; }
+  if (b.dataset.rateV){ S.a.rating = +b.dataset.rateV; save(); renderFlow(); return; }
+  if (b.dataset.chip){
+    const li = b.closest("li"), cur = li.dataset.st || "";
+    const nx = ORDER[(ORDER.indexOf(cur)+1) % ORDER.length];
+    li.dataset.st = nx; b.className = `chip ${nx||"none"}`; b.textContent = nx ? STATUS[nx].label : "Set status";
+    const gt = li.querySelector(".gt"); readBack(gt); save(); return;
+  }
+  switch (b.id){
+    case "next": next(); break;
+    case "back": back(); break;
+    case "skip": S.i++; save(); renderFlow(); break;
+    case "d-back": S.edit = false; S.i = 0; show("flow"); break;
+    case "d-home": unstash(); show("home"); break;
+    case "d-close": { const f = S.ro.from; unstash(); show(f === "inbox" ? "inbox" : "home"); break; }
+    case "d-send": send(); break;
+    case "d-review": reviewSave({reviewedAt: S.ro.item.reviewedAt ? null : Date.now()}); break;
+    case "fb-save": reviewSave({feedback: $("#fb").value.trim()}); break;
+    case "d-edit": S.edit = !S.edit; S.confirm = false; renderDoc(); if (S.edit) document.querySelector("#paper [data-k]")?.focus(); break;
+    case "d-ai": polish(); break;
+    case "stop": aiCtl?.abort(); break;
+    case "undo": if (S.prev){ S.a = S.prev; S.prev = null; save(); renderDoc(); toast("Back to your original wording"); } break;
+    case "d-pdf": download("pdf"); break;
+    case "d-docx": download("docx"); break;
+    case "d-new": S.confirm = true; renderDoc(); break;
+    case "c-no": S.confirm = false; renderDoc(); break;
+    case "c-yes": store("khr2."+S.tpl, null); S.confirm = false; S.prev = null; S.a = blank(S.tpl); S.i = 0; show("flow"); break;
+  }
+});
+/* inbox rows open on click or Enter */
+document.addEventListener("click", e => { const tr = e.target.closest("tr[data-open]"); if (tr){ const [u, r, f] = tr.dataset.open.split("|"); openReport(u, r, f); } });
+document.addEventListener("keydown", e => { const tr = e.target.closest && e.target.closest("tr[data-open]"); if (tr && e.key === "Enter"){ const [u, r, f] = tr.dataset.open.split("|"); openReport(u, r, f); } });
+document.addEventListener("input", e => { if (e.target.id === "inf-q"){ S.inf.q = e.target.value; renderInbox(false); } });
+document.addEventListener("change", e => { if (e.target.id === "inf-tpl"){ S.inf.tpl = e.target.value; renderInbox(false); } if (e.target.id === "inf-dept"){ S.inf.dept = e.target.value; renderInbox(false); } });
+/* rating dots on the paper */
+document.addEventListener("click", e => {
+  const i = e.target.closest("#paper.editing .dots i"); if (!i) return;
+  S.a.rating = +i.dataset.v; save();
+  const dd = i.closest("dd"); dd.innerHTML = dd.querySelector(".dots").outerHTML + `${S.a.rating}/5 · ${RATING[S.a.rating-1]}`;
+  dd.querySelectorAll(".dots i").forEach(x => x.classList.toggle("f", +x.dataset.v <= S.a.rating));
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.closest && el.closest("#paper")){ const k = el.closest("[data-k]"); if (k){ readBack(k); S.prev = null; save(); } return; }
+  if (S.view !== "flow") return;
+  const st = T[S.tpl].steps[S.i];
+  if (el.id === "f-ans"){ S.a[st.k] = el.value; showParsed(); }
+  else if (el.id === "f-name") S.a.details.name = el.value;
+  else if (el.id === "f-role") S.a.details.role = el.value;
+  else if (el.id === "f-dept"){ S.a.details.dept = el.value; save(); renderFlow(); $("#f-dept").focus(); return; }
+  else if (el.id === "f-dept2"){ S.a.details.dept = el.value.trim() || "Other"; $("#route").innerHTML = routeHTML(S.a.details); }
+  else if (el.id === "f-lead"){ S.a.details.lead = el.value; $("#route").innerHTML = routeHTML(S.a.details); }
+  else if (el.dataset && el.dataset.r != null && st.type === "table"){ (S.a[st.k][+el.dataset.r] ||= {})[el.dataset.c] = el.value; }
+  else if (el.id === "f-period"){
+    if (isWeek(S.tpl)){ const dt = parseYmd(el.value); if (dt){ S.a.details.period = ymd(monday(dt)); $("#f-period-txt").textContent = periodInfo(S.tpl, S.a.details.period).range; } }
+    else if (el.value){ S.a.details.period = el.value; $("#f-period-txt").textContent = periodInfo(S.tpl, el.value).label; }
+    $("#crumb").textContent = `${T[S.tpl].name} · ${periodInfo(S.tpl, S.a.details.period).label}`;
+  }
+  $("#err") && ($("#err").hidden = true);
+  save();
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "f-period" && isWeek(S.tpl)) e.target.value = S.a.details.period;
+  if (e.target.id === "f-none"){ const st = T[S.tpl].steps[S.i]; S.a[st.k + "_none"] = e.target.checked; save(); renderFlow(); }
+});
+document.addEventListener("keydown", e => {
+  if (S.view === "flow" && e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); next(); return; }
+  if (S.view === "flow" && e.key === "Enter" && e.target.dataset && e.target.dataset.r != null){
+    e.preventDefault();
+    const ins = [...document.querySelectorAll("#flow input[data-r]")], i = ins.indexOf(e.target);
+    if (i < ins.length - 1) ins[i+1].focus(); else $("#addrow")?.click();
+    return;
+  }
+  if (S.view === "flow" && e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox"){ e.preventDefault(); next(); return; }
+  const k = e.target.closest && e.target.closest("#paper [data-k]");
+  if (k && e.key === "Enter"){
+    const type = k.dataset.type;
+    if (!type || type === "cell" || type === "tcell" || type === "goal"){
+      e.preventDefault();
+      if (type === "goal" || type === "cell" || type === "tcell"){ refreshSection(k.dataset.k); const sec = document.querySelector(`#paper [data-sec="${k.dataset.k}"]`); const all = sec.querySelectorAll("[data-k]"); (type === "goal" ? all[all.length-1] : sec.querySelector("tbody tr:last-child [data-k]"))?.focus(); }
+      else k.blur();
+    }
+  }
+});
+/* tidy a section once focus leaves it */
+document.addEventListener("focusout", e => {
+  const k = e.target.closest && e.target.closest("#paper [data-k]"); if (!k || !k.dataset.type || k.dataset.type === "text") return;
+  const sec = k.closest("[data-sec]");
+  if (e.relatedTarget && sec.contains(e.relatedTarget)) return;
+  setTimeout(() => { if (!sec.contains(document.activeElement)) refreshSection(sec.dataset.sec); }, 0);
+});
+/* paste as plain text in lists */
+document.addEventListener("paste", e => {
+  const k = e.target.closest && e.target.closest('#paper [data-type="list"]'); if (!k) return;
+  e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+});
+
+show("home");
+window.__khr = {makePdf, makeDocx, S, DB, openExample, renderInbox, onData};
+</script>

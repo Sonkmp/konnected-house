@@ -1,0 +1,15 @@
+# Never back these up
+.secrets/
+*.key
+*.pem
+firebase-admin*.json
+
+# The website has its own repo (github.com/Sonkmp/konnected-house-studio)
+konnected-house-studio/
+
+# Local machine files
+.DS_Store
+node_modules/
+.agent-cache/
+.claude/launch.json
+~$*
