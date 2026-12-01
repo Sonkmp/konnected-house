@@ -1,0 +1,17 @@
+- [Write in Ghanaian English](write-in-ghanaian-english.md) — slide/caption copy should sound like natural Ghanaian talk, not stiff paraphrase
+- [Carousel story flow](carousel-story-flow.md) — one story per carousel, slides flow logically; writer agent + separate QA agent loop until it passes
+- [KM Carousel Studio](km-carousel-studio.md) — the artifact where carousels are built; photos go in as assets, posts as db docs
+- [Konnected Minds content sources](konnected-minds-content-sources.md) — Weekly Carousel Plan (the KMP plan) + DOAC audit (reference only) + "Konnected Minds Vault" NotebookLM notebook drive all KM carousel content
+- [Konnected House Studio site](konnected-house-studio-site.md) — planned standalone website (Firebase + Vercel, roles, Claude Code content sync) replacing the artifacts
+- [Unbroken content sources](unbroken-content-sources.md) — "Unbroken Vault" NotebookLM notebook + `Unbroken Pod/Weekly Carousel Plan (Unbroken).md` (7 confirmed pillars, calendar to 13 Dec)
+- [Unbroken Studio](unbroken-studio.md) — Unbroken Podcast carousel + reel cover artifact, forked from KM studio; handle @the.unbroken_podcast; pillars updated to the confirmed 7 on 2026-11-13
+- [Konnected House Reports](kh-report-builder.md) — weekly/monthly staff report builder artifact; source in Report Builder/
+- [KH Letterhead](kh-letterhead.md) — Classic design is the house standard; template + build source in Letterhead/
+- [KMP Guest Index](kmp-guest-index.md) — correct names, chip titles, links and descriptions for all 171 KM episodes; use for every guest name
+- [Exact YouTube titles](exact-youtube-titles.md) — watchlist slides name each episode by its exact YouTube title so people can search it
+- [Monday NEW EPISODE pill](monday-new-episode-pill.md) — KMP Monday carousel covers carry the pill NEW EPISODE (cover only)
+- [Paraphrase quotes OK](paraphrase-quotes-ok.md) — quotes may be reworded keeping the meaning: as short, simple and punchy as possible; quote cards 1–2 lines (replaces word-for-word)
+- [Guest credibility line](guest-credibility-line.md) — lesser-known guests get a "why listen" title from real episode facts (no invented figures)
+- [Unbroken Media Kit](unbroken-media-kit.md) — 2026 sponsor deck redesign; build.js generator, wording must stay word-for-word
+- [Carousel archive & fresh start](carousel-archive-and-fresh-start.md) — since 30 Nov Joseph sends copy, I push it as given; old carousels in studios/{s}/archive
+- [Derrick Abaitey (DA)](derrick-abaitey-da.md) — DA voice/brand bible + interview transcripts in KONNECTED HOUSE/DA; NotebookLM "Derrick Abaitey"

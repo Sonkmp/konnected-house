@@ -1,0 +1,79 @@
+{
+ "2026-12-01-tue": {
+  "title": "6 dating expectations setting you up for disappointment",
+  "format": "carousel",
+  "date": "2026-12-01",
+  "day": "tue",
+  "status": "draft",
+  "label": "Before You Say I Do",
+  "guest": "",
+  "theme": {},
+  "showCounter": false,
+  "caption": "",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "isCover": true,
+    "hideLabel": true,
+    "font": "round",
+    "headline": "6 dating expectations that are setting you up for ==disappointment==…",
+    "id": "7c7e88e5"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“If they're the one, it'll be effortless.”",
+    "tag2": "TRUTH",
+    "text2": "Good relationships take effort. Effort isn't a red flag.",
+    "id": "79464a4b"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“Chemistry means compatibility.”",
+    "tag2": "TRUTH",
+    "text2": "Chemistry gets you started. Values keep you together.",
+    "id": "fd8de631"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“They should know what I want.”",
+    "tag2": "TRUTH",
+    "text2": "Say it. Nobody can read your mind.",
+    "id": "5cbca907"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“Spending big means they're serious.”",
+    "tag2": "TRUTH",
+    "text2": "Consistency shows commitment. A bill doesn't.",
+    "id": "9ed332c3"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“Being chosen fast means being valued.”",
+    "tag2": "TRUTH",
+    "text2": "Speed isn't depth.",
+    "id": "da0be802"
+   },
+   {
+    "layout": "split",
+    "font": "round",
+    "tag": "MYTH",
+    "headline": "“We'll fix the differences after the wedding.”",
+    "tag2": "TRUTH",
+    "text2": "What you ignore now grows later.",
+    "id": "70413af0"
+   }
+  ]
+ }
+}

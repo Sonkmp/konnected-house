@@ -1,0 +1,81 @@
+{
+ "2026-12-01-tue": {
+  "title": "5 founders who lost millions and bounced back",
+  "format": "carousel",
+  "date": "2026-12-01",
+  "day": "tue",
+  "status": "draft",
+  "label": "Money Truths",
+  "guest": "",
+  "theme": {},
+  "showCounter": false,
+  "caption": "Losing money is part of business. Losing the lesson is the real failure. Which story hit you hardest?",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "isCover": true,
+    "font": "tall",
+    "headline": "5 founders who lost millions and bounced *back*…",
+    "id": "f5ac9f70"
+   },
+   {
+    "layout": "photo",
+    "font": "sans",
+    "headline": "“I lost €25 million in the 2008 crash and ended up €7 million in debt.”",
+    "chip": {
+     "name": "Aldis Ozols",
+     "title": "Founder, A1 Diesel Africa / Zefix"
+    },
+    "id": "9f6f906f"
+   },
+   {
+    "layout": "photo",
+    "font": "sans",
+    "headline": "“I lost over $1 million in three months when buyers took my rice shipments and never paid.”",
+    "chip": {
+     "name": "Christian Zen Amoh",
+     "title": "Founder, CH Rider Group"
+    },
+    "id": "2a24edaa"
+   },
+   {
+    "layout": "photo",
+    "font": "sans",
+    "headline": "“At 22, I lost my first $1 million when heavy rain washed away a warehouse of uninsured coffee.”",
+    "chip": {
+     "name": "Dr. Daniel McKorley (McDan)",
+     "title": "Founder, McDan Group"
+    },
+    "id": "ff675617"
+   },
+   {
+    "layout": "photo",
+    "font": "sans",
+    "headline": "“I lost £400,000 in a single day when a major UK show collapsed just before it was due to happen.”",
+    "chip": {
+     "name": "Dennis Tawiah",
+     "title": "Founder, Akwaaba UK"
+    },
+    "id": "1d65d013"
+   },
+   {
+    "layout": "photo",
+    "font": "sans",
+    "headline": "“I fell $100,000 into debt in my first business after promising investors returns before making sure their money was safe.”",
+    "chip": {
+     "name": "Adnan Saani Dangote",
+     "title": "Airbnb Host"
+    },
+    "id": "6847e0a1"
+   },
+   {
+    "layout": "cta",
+    "font": "sans",
+    "headline": "Every one of them bounced *back*.",
+    "sub": "Send this to someone who's going through a loss right now.",
+    "id": "5cee903f"
+   }
+  ]
+ }
+}
