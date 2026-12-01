@@ -174,6 +174,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Sammy Adjei** (IG @_sammyadjei), Founder, GigMann Medicals: [How a 17-Year-Old Made Over GHS 1 Million During COVID and Never Went Broke Again](https://www.youtube.com/watch?v=mqEYHOuacS4) (2026-06-06)
 - **Samuel Agyapong**, Founder, Banana Bread GH: [He Started A Business With 600 Cedis After University & Now Has 2 Bakeries](https://www.youtube.com/watch?v=BWx02DoukEc) (2026-04-03)
 - **Seth Boakye-Dankwah**, Agribusiness investor: [27 Years In Corporate, $2M Invested - Why This Ghanaian Left It All For Farming](https://www.youtube.com/watch?v=ktpYxAy90hc) (2026-03-20)
+- **Seyram Aku Ofori-Atta Ndinya** (IG @investment_friend, the business account), Co-founder, Investment Friend: [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) (2026-11-20)
 - **Shalimar Abbiusi**, Former spokesperson, The New Force: ["I Was NEVER Paid For That Video" - Shalimar Abbiusi FINALLY Speaks On Her Arrest and Deportation](https://www.youtube.com/watch?v=jJArgu846o0) (2026-05-15)
 - **Shaunn Armah**, Entrepreneur: [The REAL Reason Young Ghanaians Are Struggling - Money, Girls & Internet Scams Exposed](https://www.youtube.com/watch?v=HqasId1U_Jk) (2026-01-16)
 - **Stephanie Adu** (IG @stephanieadumudikongo), Founder, Colourbox: [This conversation will shift your mindset about business and success  - Stephanie Adu](https://www.youtube.com/watch?v=oLmN0Dnbsc8) (2024-09-13)
@@ -190,6 +191,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 
 | Date | Episode | Guest (chip title) | Length |
 | --- | --- | --- | --- |
+| 2026-11-20 | [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) | Seyram Aku Ofori-Atta Ndinya (Co-founder, Investment Friend) @investment_friend | |
 | 2026-11-13 | [How to Turn $40,000 Into Consistent Income with Smart Greenhouse Farming IN AFRICA](https://www.youtube.com/watch?v=Fjg5b1858_o) | Dr. Daniel Fahene Acquaye (Founder, Agri-Impact Group) | 1h45 |
 | 2026-11-06 | [I Made MORE Money Selling BREAD Than Making MUSIC \| Hammer's Success Story](https://www.youtube.com/watch?v=EOBCeBjjJuM) | Edward Nana Poku Osei (Music producer (Hammer of The Last Two)) | 58m |
 | 2026-10-30 | [From Farm Accountant to Building a $5 MILLION Gym Business \| The Story of i-Fitness CEO](https://www.youtube.com/watch?v=Nv8v9XSn_Lo) | Folusho Ogunmola (Founder, i-Fitness) | 1h05 |

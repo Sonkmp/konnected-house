@@ -13,3 +13,8 @@ node_modules/
 .agent-cache/
 .claude/launch.json
 ~$*
+
+# DA media is too big for GitHub (keep the voice files, transcripts and logos)
+DA/Photos/
+DA/Quote Graphics/
+DA/Video/

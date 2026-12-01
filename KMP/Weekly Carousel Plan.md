@@ -40,6 +40,8 @@ Life stories rank lower by count, but each one pulls a lot of views, and almost 
 
 There's one pillar per day, all seven days, and the same pillar runs on the same day every week. Followers learn the rhythm ("Wednesday is playbook day"), and you always know what to make next. **Sunday and Monday always come from Friday's new episode.** The other days pull from Friday's episode when it has a moment that fits, and from the vault when it doesn't.
 
+**Monday covers (Joseph, 23 Nov):** the pill on the cover of every Monday carousel reads **NEW EPISODE**. Only the cover; the other slides keep their own labels.
+
 | Day | Pillar | What it is | Source | Main goal |
 | --- | --- | --- | --- | --- |
 | Mon | **The Hot Reel** | Reel carousel: a designed cover slide, then the strongest 45–90 s clip from Friday's episode | Friday's new episode, always | Reach and views of the new episode |
@@ -117,7 +119,7 @@ Each pillar has one template, a few hook formulas, and one CTA. The example line
 
 ## NotebookLM prompts for the Konnected Minds Vault
 
-Copy, fill the \[brackets\], and paste into the vault. Every prompt ends with the same style rule: **simple, easy English anyone can understand, and no em dashes.** Quotes stay word for word, so slide text stays true to what the guest said; the style rule covers headlines, summaries and step sentences.
+Copy, fill the \[brackets\], and paste into the vault. Every prompt ends with the same style rule: **simple, easy English anyone can understand, and no em dashes.** Ask the vault for the exact words so we know what the guest really said; on the slide or card we may paraphrase for clarity as long as the meaning stays theirs (Joseph, 23 Nov); the style rule covers headlines, summaries and step sentences.
 
 **Getting the exact timestamp:** NotebookLM's citation shows you the transcript passage, but its timestamps can be approximate or missing. To get the exact cut point, open the episode on YouTube → ⋯ → Show transcript → search 3–4 words of the quote → click the line to jump there. Note the start and end times, then clip.
 

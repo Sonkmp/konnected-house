@@ -89,8 +89,8 @@ rep('function normSlide(s){ const n = S(s); n.textOnly = false;',
     'function normSlide(s){ const n = S(s); n.textOnly = false; if (n.handle === "@unbrokenpodcast") n.handle = "@the.unbroken_podcast";')
 rep('font: "sans", lh: 1, track: 0,', 'font: "round", lh: 1, track: 0,')
 rep('bgImg: null, bgDim: null, weight: "", caps: false, textColor: null, hiScale: 1, tpl: null',
-    'bgImg: null, bgDim: null, weight: "", caps: false, textColor: null, hiScale: 1, tpl: null,\n    frame: false, frameColor: null')
-rep('"numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2"];', '"numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2","frame","frameColor"];')
+    'bgImg: null, bgDim: null, weight: "", caps: false, textColor: null, hiScale: 1, tpl: null, headFont: null,\n    frame: false, frameColor: null')
+rep('"numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2"];', '"numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2","frame","frameColor","headFont"];')
 
 # ---------- templates ----------
 rep('const REEL_BASE = {weight:"", caps:false,', 'const REEL_BASE = {frame:false, weight:"", caps:false,')
@@ -163,6 +163,8 @@ function fitRich(ctx, text, fam, weight, spec, s){
 }
 function drawUbText(ctx, p, s, t, img){
   const bar = s.tpl === "bar", fam = s.font || "round";
+  // the headline font: the Unbroken serif unless the slide picks another (Joseph, 2026-11-30)
+  const hf = FAMS[s.headFont] ? s.headFont : "serif";
   const align = s.align === "left" ? "left" : "center";
   const left = s.frame ? FRAME_L + M : M;
   const x0 = align === "left" ? left : s.frame ? (FRAME_L + W) / 2 : W / 2;
@@ -171,8 +173,8 @@ function drawUbText(ctx, p, s, t, img){
   const color = s.textColor || "#FFFFFF", items = [];
   if (s.badge && (s.badgePos || "above") === "above") items.push({k:"badge", text:s.badge, fill:s.badgeColor || t.accent, gap:0});
   if (hasChip(s) && s.chipPos === "above") items.push({k:"chip", chip:s.chip, gap:22});
-  if (s.headline) items.push({k:"rich", text:s.headline, size:fitRich(ctx, s.headline, "serif", 700, hSpec, s), weight:700, maxW:1e5,
-    lh:hSpec.lh / FAMS.serif.lh * (s.lh || 1), fam:"serif", track:s.track, upper:!!s.caps, color, bar:bar ? (s.boxColor || t.box) : null, gap:28});
+  if (s.headline) items.push({k:"rich", text:s.headline, size:fitRich(ctx, s.headline, hf, 700, hSpec, s), weight:700, maxW:1e5,
+    lh:hSpec.lh / FAMS[hf].lh * (s.lh || 1), fam:hf, track:s.track, upper:!!s.caps, color, bar:bar ? (s.boxColor || t.box) : null, gap:28});
   if (s.sub) items.push({k:"rich", text:s.sub, size:fitRich(ctx, s.sub, fam, +s.weight || 700, sSpec, s), weight:+s.weight || 700, maxW:sSpec.maxW,
     lh:sSpec.lh / (FAMS[fam] || FAMS.sans).lh * (s.lh || 1), fam, track:s.track, upper:!!s.caps, color, gap: bar ? 30 : s.headline ? -6 : 0});
   if (!items.length) return;
@@ -256,7 +258,8 @@ rep("""  } else if (L === "cta"){
     txt.push(field("Handle", "handle", s.handle, {ph:"@the.unbroken_podcast"}));
   } else if (isUb(s)){""")
 rep('txt.push(field("Top label", "tag", s.tag, {ph:"e.g. Derrick"}));', 'txt.push(field("Top label", "tag", s.tag, {ph:"e.g. Host"}));')
-rep("""    <div><span class="help">Font</span> ${seg("font", """, """    <div><span class="help">${isUb(s) ? "Subline font (the headline stays in the Unbroken serif)" : "Font"}</span> ${seg("font", """)
+rep("""    <div><span class="help">Font</span> ${seg("font", """, """    ${isUb(s) ? `<div><span class="help">Headline font</span> ${seg("headFont", Object.entries(FAMS).map(([k, F]) => [k, F.name]), FAMS[s.headFont] ? s.headFont : "serif")}</div>` : ""}
+    <div><span class="help">${isUb(s) ? "Subline font" : "Font"}</span> ${seg("font", """)
 frame_ui = """<label class="toggle"><input type="checkbox" data-k="frame" ${s.frame ? "checked" : ""}> Unbroken frame (red border and speech-bubble tail)</label>
       ${s.frame ? `<div class="swatches"><span class="help">Frame colour</span>
         ${BRAND.map(b => `<button type="button" class="sw${(s.frameColor || UB_RED).toUpperCase() === b.c ? " on" : ""}" style="--c:${b.c}" data-act="set-color" data-key="frameColor" data-c="${b.c === UB_RED ? "" : b.c}" aria-label="${b.n}" title="${b.n}"></button>`).join("")}

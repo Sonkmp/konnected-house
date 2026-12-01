@@ -439,7 +439,7 @@ function S(o){
     arrow: null, arrowColor: null, coverArrow: true, boxColor: null,
     shadowColor: null, fadeColor: null, textPos: null, numAlpha: .22, numScale: 1,
     topFade: .55, hlStyle: "same", badge: "", badgeColor: null, badgePos: "above",
-    bgImg: null, bgDim: null, weight: "", caps: false, textColor: null, hiScale: 1, tpl: null,
+    bgImg: null, bgDim: null, weight: "", caps: false, textColor: null, hiScale: 1, tpl: null, headFont: null,
     frame: false, frameColor: null, reelLabel: false
   }, o || {});
 }
@@ -453,7 +453,7 @@ function normPost(id, p){
   n.slides = (n.slides||[]).map(normSlide);
   return n;
 }
-const LOOK_KEYS = ["logoX","logoY","logoK","labelX","labelY","labelK","tpl","qTheme","footMode","reelLabel","hiScale","font","hlStyle","hlLast","weight","caps","textColor","scale","lh","track","boxColor","fade","fadeH","topFade","shadow","shadowColor","fadeColor","arrowColor","bw","align","textPos","numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2","frame","frameColor"];
+const LOOK_KEYS = ["logoX","logoY","logoK","labelX","labelY","labelK","tpl","qTheme","footMode","reelLabel","hiScale","font","hlStyle","hlLast","weight","caps","textColor","scale","lh","track","boxColor","fade","fadeH","topFade","shadow","shadowColor","fadeColor","arrowColor","bw","align","textPos","numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2","frame","frameColor","headFont"];
 // "Copy this slide's style to the middle slides" also copies the logo and arrow choices. Never the
 // layout, photos, their framing, the words or the guest chip: each slide keeps its own (Joseph, 2026-11-16).
 const FRAME_KEYS = ["showLogo", "arrow"];
@@ -884,7 +884,7 @@ function textItems(s, t, big){
   if (s.tag) items.push({k:"tag", text:s.tag, gap:26});
   if (s.headline) items.push(headItem(s, s.headline, (big ? (IS_REEL ? 108 : 86) : 64)*sc, big ? 800 : 700, W - 2*M, s.tag ? 18 : 30));
   if (s.sub) items.push({k:"rich", text:s.sub, size:30*sc, weight:500, maxW: left ? W-2*M : W - 2*M - 60, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:24});
-  if (s.isCover && !left && s.coverArrow !== false) items.push({k:"arrow", gap:36});
+  if (s.isCover && s.coverArrow !== false) items.push({k:"arrow", gap:36});   // left-aligned covers get it too, under the text at the left margin
   if (items.length) items[0].gap = 0;
   return items;
 }
@@ -909,6 +909,8 @@ function fitRich(ctx, text, fam, weight, spec, s){
 }
 function drawUbText(ctx, p, s, t, img){
   const bar = s.tpl === "bar", fam = s.font || "round";
+  // the headline font: the Unbroken serif unless the slide picks another (Joseph, 2026-11-30)
+  const hf = FAMS[s.headFont] ? s.headFont : "serif";
   const align = s.align === "left" ? "left" : "center";
   const left = s.frame ? FRAME_L + M : M;
   const x0 = align === "left" ? left : s.frame ? (FRAME_L + W) / 2 : W / 2;
@@ -917,8 +919,8 @@ function drawUbText(ctx, p, s, t, img){
   const color = s.textColor || "#FFFFFF", items = [];
   if (s.badge && (s.badgePos || "above") === "above") items.push({k:"badge", text:s.badge, fill:s.badgeColor || t.accent, gap:0});
   if (hasChip(s) && s.chipPos === "above") items.push({k:"chip", chip:s.chip, gap:22});
-  if (s.headline) items.push({k:"rich", text:s.headline, size:fitRich(ctx, s.headline, "serif", 700, hSpec, s), weight:700, maxW:1e5,
-    lh:hSpec.lh / FAMS.serif.lh * (s.lh || 1), fam:"serif", track:s.track, upper:!!s.caps, color, bar:bar ? (s.boxColor || t.box) : null, gap:28});
+  if (s.headline) items.push({k:"rich", text:s.headline, size:fitRich(ctx, s.headline, hf, 700, hSpec, s), weight:700, maxW:1e5,
+    lh:hSpec.lh / FAMS[hf].lh * (s.lh || 1), fam:hf, track:s.track, upper:!!s.caps, color, bar:bar ? (s.boxColor || t.box) : null, gap:28});
   if (s.sub) items.push({k:"rich", text:s.sub, size:fitRich(ctx, s.sub, fam, +s.weight || 700, sSpec, s), weight:+s.weight || 700, maxW:sSpec.maxW,
     lh:sSpec.lh / (FAMS[fam] || FAMS.sans).lh * (s.lh || 1), fam, track:s.track, upper:!!s.caps, color, gap: bar ? 30 : s.headline ? -6 : 0});
   if (!items.length) return;
@@ -1256,20 +1258,27 @@ function drawQuoteCard(ctx, p, s, t){
     const lh = 88, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight;
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 22; ctx.drawImage(LOGO, x0 + 36, y0 + 32, lw, lh); ctx.restore();
   }
+  // who said it, on the photo: "- Mama Cathy, married 34 years" becomes the name and the line under it
+  const who = (s.chip && String(s.chip.name || "").trim()) ? s.chip : khSplitWho(s.sub), onPhoto = !s.nameBelow && who.name;
+  if (onPhoto) khQuoteChip(ctx, s, t, x0, x1, y1, {chip: who, left: true, gap: 30});
   // the guest's words, then who said it, centred in the white space
   const left = s.align === "left", maxW = x1 - x0 - (left ? 20 : 40), items = [];
   const q = (s.headline || "").trim();
   if (q){ const it = headItem(s, /^["“'‘]/.test(q) ? q : `“${q}”`, 62 * sc, 700, maxW, 0); it.color = s.textColor || T.ink; items.push(it); }
   // "who said it" in a light weight (drawn plainly: the quote fonts force a bold minimum)
-  const subTxt = (s.sub || "").trim().replace(/[*=]/g, ""), subSize = 34 * sc, subFont = `400 ${subSize}px Poppins, system-ui, sans-serif`;
+  const subTxt = onPhoto ? "" : (s.sub || "").trim().replace(/[*=]/g, ""), subSize = 34 * sc, subFont = `400 ${subSize}px Poppins, system-ui, sans-serif`;
   ctx.font = subFont; const subLines = subTxt ? wrapPlain(ctx, subTxt, maxW) : [];
   const quoteH = items.length ? stackHeight(ctx, items) : 0, gap = 68, subH = subLines.length ? (quoteH ? gap : 0) + subLines.length * subSize * 1.25 : 0;
   if (quoteH || subH){
     const top = y1 + 54, room = footTop - 60 - top, total = quoteH + subH, ty = total < room ? top + (room - total)/2 : top, tx = left ? x0 + 20 : W/2;
-    if (quoteH) drawStack(ctx, items, ty, left ? "left" : "center", tx, t, false);
-    ctx.font = subFont; ctx.fillStyle = T.sub; ctx.textAlign = left ? "left" : "center";
-    subLines.forEach((ln, k) => ctx.fillText(ln, tx, ty + quoteH + (quoteH ? gap : 0) + subSize * (.9 + k * 1.25)));
-    ctx.textAlign = "left";
+    const bx = left ? tx : tx - maxW/2;   // both blocks can be dragged to move them
+    if (quoteH){ khPush(ctx, s, "text", {x: bx, y: ty, w: maxW, h: quoteH}); drawStack(ctx, items, ty, left ? "left" : "center", tx, t, false); ctx.restore(); }
+    if (subLines.length){
+      khPush(ctx, s, "chipB", {x: bx, y: ty + quoteH + (quoteH ? gap : 0), w: maxW, h: subLines.length * subSize * 1.25});
+      ctx.font = subFont; ctx.fillStyle = T.sub; ctx.textAlign = left ? "left" : "center";
+      subLines.forEach((ln, k) => ctx.fillText(ln, tx, ty + quoteH + (quoteH ? gap : 0) + subSize * (.9 + k * 1.25)));
+      ctx.textAlign = "left"; ctx.restore();
+    }
   }
   // footer: the listen-on bar, or the episode line
   if ((s.footMode || "cta") === "cta"){ ubListenBar(ctx, footTop + 116, foot, pad); return; }
@@ -1328,10 +1337,15 @@ function inspQuote(p, s){
     <section class="grp"><h3>Quote card</h3>
       <p class="help">Write the guest's exact words. Quote marks are added for you. Select words and click Colour to highlight them.</p>
       ${field("The quote", "headline", s.headline, {area:true, rows:4, fmt:true})}
-      ${field("Who said it", "sub", s.sub, {ph:"- Guest name or @handle"})}
+      ${field("Who said it", "sub", s.sub, {ph:"- Guest name, what they're known for"})}
+      <label class="toggle"><input type="checkbox" data-k="nameBelow" ${s.nameBelow ? "checked" : ""}> Put it under the quote (off: on the photo, as name + line)</label>
       ${field("Episode pill", "badge", s.badge, {ph:"e.g. EP 12 or S01/E13"})}
       <div><span class="help">Footer</span> ${seg("footMode", [["cta", "Listen-on bar"], ["episode", "Episode line"]], s.footMode || "cta")}</div>
       ${(s.footMode || "cta") === "episode" ? field("Footer line", "tag", s.tag, {ph:"e.g. EP 12 · Before you say I do with ..."}) : ""}
+    </section>
+    <section class="grp"><h3>Move</h3>
+      <p class="help">Drag the quote or the name on the card to move it.</p>
+      <div class="slide-actions"><button type="button" class="btn sm" data-act="place-reset">Reset positions</button></div>
     </section>
     <section class="grp"><h3>Photo</h3>
       ${picker(p, s, "img", "Guest photo")}
@@ -1391,6 +1405,48 @@ function kmpIcons(ctx, x, cy, ink){
   ctx.restore();
   return cx + 17 - x;
 }
+// The guest's name on the quote card photo: the verified mark, the name, and under it the line that says
+// why to listen ("$1B fund manager"). Two lines so long credibility titles still fit. Draggable ("chipA").
+function khQuoteChip(ctx, s, t, x0, x1, pb, o = {}){
+  const c = o.chip || s.chip || {}, name = String(c.name || "").trim(), title = String(c.title || "").trim(); if (!name) return;
+  const F = "Poppins", maxW = x1 - x0 - 64, mark = 22, pad = 18, gap = 12;
+  let ns = 26, ts = 19;
+  const fit = () => { ctx.font = `700 ${ns}px ${F}, system-ui, sans-serif`; const nw = ctx.measureText(name).width;
+    ctx.font = `500 ${ts}px ${F}, system-ui, sans-serif`; const tw = title ? ctx.measureText(title).width : 0; return Math.max(nw, tw); };
+  let tw = fit(); while (pad + mark + gap + tw + pad > maxW && ts > 15){ ns -= 1; ts -= 1; tw = fit(); }
+  const w = Math.min(maxW, pad + mark + gap + tw + pad + 4), h = title ? 80 : 56, r = 18;
+  const x = o.left ? x0 + 30 : x1 - 30 - w, y = pb - (o.gap ?? 44) - h;
+  khPush(ctx, s, "chipA", {x, y, w, h});
+  shadowOn(ctx, false);
+  // frosted glass: the photo behind the chip, blurred (shrunk and scaled back up, which works in every browser)
+  try {
+    const m = ctx.getTransform(), k = Math.hypot(m.a, m.b), M = 24;
+    const dx = Math.round(m.a * (x - M) + m.e), dy = Math.round(m.d * (y - M) + m.f), dw = Math.round((w + 2*M) * k), dh = Math.round((h + 2*M) * k);
+    const small = document.createElement("canvas"); small.width = Math.max(1, Math.round(dw / 14)); small.height = Math.max(1, Math.round(dh / 14));
+    const sx = small.getContext("2d"); sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = "high";
+    sx.drawImage(ctx.canvas, dx, dy, dw, dh, 0, 0, small.width, small.height);
+    ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(small, x - M, y - M, w + 2*M, h + 2*M); ctx.restore();
+  } catch(e){ /* the plain tint below still reads */ }
+  rr(ctx, x, y, w, h, r);
+  const g = ctx.createLinearGradient(x, y, x, y + h); g.addColorStop(0, "rgba(255,255,255,.14)"); g.addColorStop(1, "rgba(255,255,255,.04)");
+  ctx.fillStyle = "rgba(8,11,28,.52)"; ctx.fill(); ctx.fillStyle = g; ctx.fill();   // darker glass for contrast
+  ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1.4; ctx.stroke();
+  const cx = x + pad + mark/2, cy = y + (title ? 29 : h/2);
+  ctx.beginPath(); ctx.arc(cx, cy, mark/2, 0, Math.PI*2); ctx.fillStyle = t.box || t.accent; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx-5, cy+0.5); ctx.lineTo(cx-1.5, cy+4); ctx.lineTo(cx+5.5, cy-3.5);
+  ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke();
+  const tx = cx + mark/2 + gap;
+  ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 6;
+  ctx.textAlign = "left"; ctx.fillStyle = "#FFFFFF"; ctx.font = `700 ${ns}px ${F}, system-ui, sans-serif`; ctx.fillText(name, tx, cy + ns*0.35);
+  if (title){ ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.font = `500 ${ts}px ${F}, system-ui, sans-serif`; ctx.fillText(title, tx, y + h - 19); }
+  ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+  ctx.restore();
+}
+function khSplitWho(sub){
+  const raw = String(sub || "").replace(/[*=]/g, "").trim().replace(/^[-–—]\s*/, ""); if (!raw) return {name: "", title: ""};
+  const m = raw.match(/^(.+?)(?:,\s+| [-–] )(.+)$/); return m ? {name: m[1].trim(), title: m[2].trim()} : {name: raw, title: ""};
+}
 function drawQuoteKmp(ctx, p, s, t){
   const T = kmpTpl(s), bg = s.fadeColor || T.frame, accent = s.boxColor || T.accent, sc = s.scale || 1;
   t.hi = accent; t.box = accent;
@@ -1424,25 +1480,30 @@ function drawQuoteKmp(ctx, p, s, t){
   }
   // words: quote mark, quote (shrinks to fit), rule, name and title
   const left = s.align !== "center", tx = left ? x0 + 70 : W/2, maxW = x1 - x0 - 140;
-  const markTop = pb + 54, textTop = markInCircle ? pb + 112 : markTop + 104, nameH = (s.chip && s.chip.name ? 44 : 0) + (s.chip && s.chip.title ? 38 : 0);
+  const onPhoto = !s.nameBelow && s.chip && String(s.chip.name || "").trim();   // the name sits on the photo unless asked otherwise
+  const markTop = pb + 54, textTop = markInCircle ? pb + 112 : markTop + 104, nameH = onPhoto ? 0 : (s.chip && s.chip.name ? 44 : 0) + (s.chip && s.chip.title ? 38 : 0);
   const room = y1 - 60 - textTop - (nameH ? 48 + 5 + 34 + nameH : 0);
   if (!markInCircle){ // no circle: the quote mark sits above the words instead
     ctx.fillStyle = accent; ctx.font = `400 230px "DM Serif Display", Georgia, serif`; ctx.textAlign = left ? "left" : "center";
     ctx.fillText("“", left ? tx - 8 : tx, markTop + 172); ctx.textAlign = "left";
   }
+  if (onPhoto) khQuoteChip(ctx, s, t, x0, x1, pb);
   const q = (s.headline || "").trim().replace(/^["“]|["”]$/g, "");
   let y = textTop;
   if (q){
     let size = 60 * sc, it, h;
     do { it = headItem(s, q, size, 700, maxW, 0); it.color = s.textColor || T.ink; h = stackHeight(ctx, [it]); size -= 2; } while (h > room && size > 30);
-    drawStack(ctx, [it], y, left ? "left" : "center", tx, t, false); y += h;
+    if (onPhoto) y = textTop + Math.max(0, (room - h) / 2);   // with the name on the photo, the quote sits in the middle of the panel
+    khPush(ctx, s, "text", {x: left ? tx : tx - maxW/2, y, w: maxW, h});   // drag to move
+    drawStack(ctx, [it], y, left ? "left" : "center", tx, t, false); ctx.restore(); y += h;
   }
   if (nameH){
-    y += 48; ctx.fillStyle = accent; ctx.fillRect(left ? tx : tx - 140, y, 280, 5); y += 5 + 34;
+    y += 48; khPush(ctx, s, "chipB", {x: left ? tx : tx - maxW/2, y, w: maxW, h: 5 + 34 + nameH});   // drag to move
+    ctx.fillStyle = accent; ctx.fillRect(left ? tx : tx - 140, y, 280, 5); y += 5 + 34;
     ctx.textAlign = left ? "left" : "center";
     if (s.chip.name){ ctx.fillStyle = s.textColor || T.ink; ctx.font = "400 34px Poppins, system-ui, sans-serif"; ctx.fillText(s.chip.name, tx, y + 30); y += 44; }
     if (s.chip.title){ ctx.fillStyle = T.sub; ctx.font = "italic 400 28px Poppins, system-ui, sans-serif"; ctx.fillText(s.chip.title, tx, y + 26); }
-    ctx.textAlign = "left";
+    ctx.textAlign = "left"; ctx.restore();
   }
   // under the card: logo | LISTEN ON + icons on the left, handle on the right
   const fy = (y1 + H) / 2;
@@ -1468,7 +1529,12 @@ function inspQuoteKmp(p, s){
       <p class="help">Write the guest's exact words. Long quotes shrink to fit. Select words and click Colour to highlight them.</p>
       ${field("The quote", "headline", s.headline, {area:true, rows:4, fmt:true})}
       <div class="row2">${field("Name", "chip.name", s.chip.name, {ph:"Guest name"})}${field("Title", "chip.title", s.chip.title, {ph:"What they do"})}</div>
+      <label class="toggle"><input type="checkbox" data-k="nameBelow" ${s.nameBelow ? "checked" : ""}> Put the name under the quote (off: on the photo, with the mark)</label>
       ${field("Handle", "handle", s.handle, {ph:"@konnectedminds"})}
+    </section>
+    <section class="grp"><h3>Move</h3>
+      <p class="help">Drag the quote or the name on the card to move it.</p>
+      <div class="slide-actions"><button type="button" class="btn sm" data-act="place-reset">Reset positions</button></div>
     </section>
     <section class="grp"><h3>Photo</h3>
       ${picker(p, s, "img", "Guest photo")}
@@ -1780,7 +1846,8 @@ function inspSlide(){
       ${BRAND.map(b => `<button type="button" class="sw${(s.boxColor||"").toUpperCase() === b.c ? " on" : ""}" style="--c:${b.c}" data-act="box-color" data-c="${b.c}" aria-label="${b.n}" title="${b.n}"></button>`).join("")}
       <input type="color" data-k="boxColor" value="${esc(s.boxColor || themeOf(p).accent)}" aria-label="Custom highlight colour">
     </div>
-    <div><span class="help">${isUb(s) ? "Subline font (the headline stays in the Unbroken serif)" : "Font"}</span> ${seg("font", Object.entries(FAMS).map(([k, F]) => [k, F.name]), s.font || "sans")}</div>
+    ${isUb(s) ? `<div><span class="help">Headline font</span> ${seg("headFont", Object.entries(FAMS).map(([k, F]) => [k, F.name]), FAMS[s.headFont] ? s.headFont : "serif")}</div>` : ""}
+    <div><span class="help">${isUb(s) ? "Subline font" : "Font"}</span> ${seg("font", Object.entries(FAMS).map(([k, F]) => [k, F.name]), s.font || "sans")}</div>
     <div><span class="help">Weight</span> ${seg("weight", WEIGHTS, s.weight || "")}</div>
     <label class="toggle"><input type="checkbox" data-k="caps" ${s.caps ? "checked" : ""}> ALL CAPS headline</label>
     <div class="swatches"><span class="help">Text colour</span>

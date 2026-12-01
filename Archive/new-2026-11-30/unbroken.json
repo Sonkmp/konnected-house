@@ -1,0 +1,74 @@
+{
+ "2026-11-30-mon": {
+  "title": "3 bedroom myths keeping couples stuck",
+  "format": "carousel",
+  "date": "2026-11-30",
+  "day": "mon",
+  "status": "draft",
+  "label": "Hard Truths",
+  "guest": "Angela Akins",
+  "theme": {},
+  "showCounter": false,
+  "caption": "",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "isCover": true,
+    "hideLabel": true,
+    "headline": "3 bedroom myths keeping married couples ==stuck==…",
+    "tpl": "pill",
+    "frame": true,
+    "textPos": "bottom",
+    "fade": 1.2,
+    "fadeH": 0.72,
+    "shadow": 0.3,
+    "weight": "700",
+    "coverArrow": false,
+    "id": "fdd86014"
+   },
+   {
+    "layout": "split",
+    "tag": "MYTH",
+    "headline": "Penetrative sex must last 45 minutes to 2 hours to be good.",
+    "tag2": "BUSTED",
+    "text2": "One to two minutes after real foreplay is enough.",
+    "chip": {
+     "name": "Angela Akins",
+     "title": "Sex therapist"
+    },
+    "id": "62737902"
+   },
+   {
+    "layout": "split",
+    "tag": "MYTH",
+    "headline": "Oral sex and bedroom exploration in marriage are dirty or ungodly.",
+    "tag2": "BUSTED",
+    "text2": "Between a married couple, oral sex isn't a sin.",
+    "chip": {
+     "name": "Angela Akins",
+     "title": "Sex therapist"
+    },
+    "id": "bc59a847"
+   },
+   {
+    "layout": "split",
+    "tag": "MYTH",
+    "headline": "Intimacy must always be spontaneous and nighttime-only.",
+    "tag2": "BUSTED",
+    "text2": "Couples must be intentional by adjusting timing or even booking a mid-day \"lunch quickie\".",
+    "chip": {
+     "name": "Angela Akins",
+     "title": "Sex therapist"
+    },
+    "id": "f05f0d02"
+   },
+   {
+    "layout": "cta",
+    "headline": "Which one did you grow up ==believing==?",
+    "sub": "Tell us in the comments...",
+    "id": "0d2fef33"
+   }
+  ]
+ }
+}

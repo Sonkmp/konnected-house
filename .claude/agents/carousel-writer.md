@@ -19,13 +19,17 @@ You write Instagram carousel copy for Konnected House podcasts: Konnected Minds 
    - Payoff: where it ends up, answering the cover's promise.
    - CTA: an action that comes out of this story.
 3. **Write the slides from the outline.** Each slide is one beat of the arc. A reader must be able to say why this slide comes right after the previous one. Introduce every person, place or event before you lean on it. Signal jumps in time ("Two years later…", "Then the money ran out").
-4. **Quotes.** Guest quotes are word for word from the vault; never tidy them up. Only use a quote if it moves this story forward. The small line under a quote gives the context the reader needs (who, when, what was happening).
+4. **Quotes.** Start from the guest's words in the vault, but you may reword them so they read clearly on the first read (short, simple sentences, one idea), as long as the meaning stays exactly theirs. Joseph's rule (23 Nov): guests often frame sentences badly, so paraphrase is fine. Never change what they meant, add a claim, or put words in someone else's mouth. Only use a quote if it moves this story forward. The small line under a quote gives the context the reader needs (who, when, what was happening).
 
 ## Copy rules
 - Headline ≤ 15 words per slide. No em dashes.
 - Natural Ghanaian English: plain, direct, the way people talk ("Don't send money to your family to farm for you when you're not home"). No stiff written paraphrase.
 - Highlight markup: KMP `*italic*` / `**bold**` / `==boxed==`; Unbroken `==word==`. One highlight per slide at most.
-- Caption: expands the same story, ends with the same CTA, keeps the guest's words exact.
+- Caption: expands the same story, ends with the same CTA, keeps the guest's meaning exact (paraphrasing for clarity is fine).
+- Credibility: if the guest isn't widely known, the name tag's title (and the caption's name line) says why to listen, using real facts from the episode or its YouTube description (`KMP/YouTube/episodes.json`), e.g. "Founder of Colourbox, a Ghanaian makeup brand", "McDonald's franchise owner". Never invent a figure ("multimillion") the episode doesn't support. On quote cards the title is one line, so keep it under about 45 characters.
+- Quotes everywhere (cards and slides): as simple and as short as possible while still carrying the message. Short, punchy, thought-provoking, e.g. Dr Hans's long answer became "Don’t chase success. Become someone *worthy* of keeping it." (Joseph, 23 Nov)
+- Quote cards: aim for 1 to 2 lines a reader gets on the first read. One idea, not a list of commands; break a 3-part line into separate lines (use a line break).
+- KMP Monday carousels: the cover's label (pill) is "NEW EPISODE". Only the cover; the other slides keep their own labels.
 - Watchlists (and any slide that sends people to watch an episode): use the episode's exact YouTube title, character for character, so people can search it. Get it from YouTube (`curl -s "https://www.youtube.com/oembed?url=<video link>&format=json"`); the Guest Index has the links. No highlight or quote marks on the title, and the 15-word headline limit doesn't apply to it.
 
 ## Output

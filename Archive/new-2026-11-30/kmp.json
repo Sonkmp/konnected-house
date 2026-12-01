@@ -1,0 +1,86 @@
+{
+ "2026-11-30-mon": {
+  "title": "7 money beliefs keeping most Africans broke",
+  "format": "carousel",
+  "date": "2026-11-30",
+  "day": "mon",
+  "status": "draft",
+  "label": "Money Truths",
+  "guest": "Nosakhari Tunde-Oni",
+  "theme": {},
+  "showCounter": false,
+  "caption": "",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "isCover": true,
+    "headline": "7 money beliefs keeping most Africans *broke*…",
+    "chip": {
+     "name": "Nosakhari Tunde-Oni",
+     "title": "Personal finance coach"
+    },
+    "id": "2c9198dc"
+   },
+   {
+    "layout": "step",
+    "num": "1",
+    "tag": "Belief 1",
+    "headline": "“Money is not for me.”",
+    "id": "0bbb3184"
+   },
+   {
+    "layout": "step",
+    "num": "2",
+    "tag": "Belief 2",
+    "headline": "“It's difficult to make money.”",
+    "id": "6082f7b6"
+   },
+   {
+    "layout": "step",
+    "num": "3",
+    "tag": "Belief 3",
+    "headline": "“The government is the cause of my problems.”",
+    "id": "f4bc8b3f"
+   },
+   {
+    "layout": "step",
+    "num": "4",
+    "tag": "Belief 4",
+    "headline": "“My rich relative should take care of us.”",
+    "id": "035ba227"
+   },
+   {
+    "layout": "step",
+    "num": "5",
+    "tag": "Belief 5",
+    "headline": "“I don't know anybody.”",
+    "id": "8a909f5a"
+   },
+   {
+    "layout": "step",
+    "num": "6",
+    "tag": "Belief 6",
+    "headline": "“I don't have money to start.”",
+    "id": "65099968"
+   },
+   {
+    "layout": "step",
+    "num": "7",
+    "tag": "Belief 7",
+    "headline": "“Just pray and money will come.”",
+    "id": "3b6de51b"
+   },
+   {
+    "layout": "cta",
+    "headline": "How many of these did you grow up *hearing*?",
+    "sub": "Full episode on the Konnected Minds Podcast — YouTube, Spotify & Apple Podcasts.",
+    "chip": {
+     "name": "Nosakhari Tunde-Oni",
+     "title": "Personal finance coach"
+    },
+    "id": "f30c9a1a"
+   }
+  ]
+ }
+}

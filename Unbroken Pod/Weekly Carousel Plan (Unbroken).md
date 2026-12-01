@@ -71,7 +71,7 @@ The team posts a clip every day at 6 PM. Each clip gets a reel cover in the stud
 
 One quote card a day (format "quote" in the studio: a 1080×1440 image with the guest's photo, their words and the listen-on bar). Suggested slot: midday, between the 8 AM carousel and the 6 PM clip.
 
-- **One line, word for word,** 20 words or fewer. Highlight one word with `*word*`.
+- **One clear line,** 20 words or fewer: the guest's meaning, paraphrased for clarity if their sentence is badly framed (Joseph, 23 Nov); aim for 1 to 2 lines on the card. Highlight one word with `*word*`.
 - **A different guest every day,** and not a line already used in that week's carousel.
 - **Alternate the White and Black templates** so the grid doesn't repeat.
 - **"Who said it"** reads "- Name, role or years married". Add the episode pill (e.g. EP 12) when the episode number is known.
