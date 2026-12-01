@@ -24,7 +24,7 @@ Harrison asks for carousel or quote card copy; Claude writes it from the Noteboo
 2. Save one JSON file per carousel or quote card (format in the header of `tools/desk.py`), then:
    - `uv run tools/desk.py check <file.json>`
    - `uv run tools/desk.py push <kmp|unbroken> <file.json>`, and give Harrison the link it prints.
-3. To change one: `uv run tools/desk.py get <studio> <id> --out <file.json>`, edit, push the same file.
+3. Harrison fixes small things by hand on the desk (Edit). To change one yourself, always fetch it first, since his edits may be newer: `uv run tools/desk.py get <studio> <id> --out <file.json>`, edit that file, push it. If push says it changed on the desk, fetch again.
 
 If the tool says "Not signed in", ask Harrison to run `uv run tools/desk.py login` himself in a terminal (he types his studio password there; never ask for it in chat).
 

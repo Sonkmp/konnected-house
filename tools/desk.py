@@ -19,7 +19,8 @@ login, so the site's rules decide what it can do: it can only write to the desk.
 The copy file (one carousel or one quote card, with one or more versions):
 
   {
-    "id": "2026-12-08-carousel-k3f9",          optional: leave out for a new item, keep it to update one
+    "id": "2026-12-08-carousel-k3f9",          optional: leave out for a new item; to update one, start from `get`
+    "updatedAt": 1796135603084,                 from `get`; a push is refused if the desk changed since (hand edits)
     "format": "carousel",                       "carousel" or "quote"
     "topic": "Money habits that keep you broke",
     "date": "2026-12-08",                       the post date
@@ -52,7 +53,7 @@ DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 LAYOUTS = ("photo", "split", "step", "cta")
 # the words Claude writes; everything else (fonts, colours, photos) is the designer's
 WORDS = ("layout", "isCover", "tag", "headline", "sub", "chip", "chip1", "tag2", "text2", "num", "badge")
-ITEM_KEYS = ("id", "studio", "format", "topic", "date", "day", "label", "guest", "versions")
+ITEM_KEYS = ("id", "studio", "format", "topic", "date", "day", "label", "guest", "versions", "updatedAt")
 VERSION_KEYS = ("title", "note", "caption", "slides")
 
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -192,6 +193,12 @@ def push(studio, item):
     now = int(time.time() * 1000)
     old = get_item(studio, id, token) if id else None
     if id and not old: raise DeskError(f'No desk item "{id}" in {studio}. Leave "id" out to add a new one.')
+    # Harrison can fix words by hand on the desk: never push an older copy over his edits
+    if old and item.get("updatedAt") != old.get("updatedAt"):
+        who = old.get("updatedBy") or old.get("by") or "someone"
+        raise DeskError(f'"{id}" changed on the desk since this file was fetched (last saved by {who}). '
+                        f'Fetch it again with: uv run tools/desk.py get {studio} {id} --out <file.json>, make your change in that file, then push it.')
+    item.pop("updatedAt", None)
     if old and old.get("status") == "approved":
         raise DeskError(f'"{id}" was already approved and sent to the studio. Changes now go through comments on the design, or push it as a new item without "id".')
     if not id:
@@ -243,7 +250,8 @@ def main(argv=None):
         elif a.cmd == "get":
             x = get_item(a.studio, a.id, session()[1])
             if not x: raise DeskError(f'No desk item "{a.id}" in {a.studio}.')
-            for k in ("status", "chosen", "postId", "by", "createdAt", "updatedAt", "updatedBy", "approvedAt", "approvedBy"): x.pop(k, None)
+            # updatedAt stays: push uses it to make sure nobody changed the item in between
+            for k in ("status", "chosen", "postId", "by", "createdAt", "updatedBy", "approvedAt", "approvedBy"): x.pop(k, None)
             text = json.dumps(x, ensure_ascii=False, indent=2)
             if a.out:
                 with open(a.out, "w", encoding="utf-8") as f: f.write(text + "\n")
