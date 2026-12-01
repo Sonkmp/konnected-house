@@ -1,0 +1,24 @@
+---
+name: writing-desk
+description: Harrison writes carousel/quote copy with Claude on his PC and saves it to the Writing desk (/desk/); approving it creates the draft post in the studio
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 8c227424-4a63-42c5-a9ff-7df657fde1c7
+  modified: 2026-12-01T14:36:19.872Z
+---
+
+Decided with Joseph on 2026-12-01: Harrison (content lead, newton@konnectedhouse.com, Windows PC) takes over writing copy so Joseph can design. Built 2026-12-01; live once Joseph deploys the rules (`node tools/kh-admin.mjs rules` in konnected-house-studio) and the site changes are pushed.
+
+Flow: Harrison asks his Claude for copy → Claude saves it with `uv run tools/desk.py push <kmp|unbroken> <file.json>` (konnected-house repo) → it shows on the Writing desk (`/desk/`, "Write" next to "Review" in his feed), each version drawn as real slides → Harrison picks one and approves → the site creates the draft post (`status: draft`, `fromDesk`, `copyBy`) with the studio's start template + Joseph's saved look → Joseph designs, sets For review → Harrison approves (Ready) → Nate posts.
+
+- **How many versions is Harrison's call.** Never assume 3; write what he asks for.
+- **Words only.** Slide keys allowed: layout, isCover, tag, headline, sub, chip, chip1, tag2, text2, num, badge. The tool rejects style fields. Quote card = exactly one slide per version (KMP: headline + chip; Unbroken: headline + sub "- Name, title").
+- **Pillar = `day` and it stays with the content** (Joseph: a Monday Hard Truths piece moved to Tuesday keeps Hard Truths). Changing the date never changes the pillar.
+- **Revising:** `desk.py get <studio> <id> --out f.json`, edit, `push` the same file (keeps the id). Approved items can't be changed from the desk; changes go through comments on the design.
+- **Login:** Harrison runs `uv run tools/desk.py login` himself once (password typed in his terminal, never to Claude); only a refresh token is kept in `.secrets/desk-login.json`. No Firebase admin key on his PC.
+- One carousel and one quote card a day: approving onto a taken date asks Pick another date / Keep both.
+- Copy rules still apply: [[write-in-ghanaian-english]], [[carousel-story-flow]] (writer → QA loop for each version), [[kmp-guest-index]], [[exact-youtube-titles]], [[paraphrase-quotes-ok]], [[guest-credibility-line]].
+- Design + plan: konnected-house-studio `docs/superpowers/specs/2026-12-01-writing-desk-design.md`, `docs/superpowers/plans/2026-12-01-writing-desk.md`. Local test: scratchpad `build-dktest.sh` + `dkmock/` (mock keeps writes in localStorage `mock.store`), "dktest" in launch.json, `?as=harrison@test`.
+
+Related: [[konnected-house-studio-site]], [[carousel-archive-and-fresh-start]]

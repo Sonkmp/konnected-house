@@ -16,6 +16,18 @@ When you learn a rule or fact that should stick for the whole team, add or updat
 
 @.claude/memory/MEMORY.md
 
+## Writing copy (Harrison's workflow)
+
+Harrison asks for carousel or quote card copy; Claude writes it from the NotebookLM vaults and puts it on the **Writing desk** of the studio site, where he compares versions and approves one. Approving creates the draft post in the studio for Joseph to design. Details: `.claude/memory/writing-desk.md`.
+
+1. Write as many versions as Harrison asks for (not a fixed number). Each version goes through the `carousel-writer` → `carousel-qa` agents and follows the team memory (Ghanaian English, one story per carousel, names from the guest index).
+2. Save one JSON file per carousel or quote card (format in the header of `tools/desk.py`), then:
+   - `uv run tools/desk.py check <file.json>`
+   - `uv run tools/desk.py push <kmp|unbroken> <file.json>`, and give Harrison the link it prints.
+3. To change one: `uv run tools/desk.py get <studio> <id> --out <file.json>`, edit, push the same file.
+
+If the tool says "Not signed in", ask Harrison to run `uv run tools/desk.py login` himself in a terminal (he types his studio password there; never ask for it in chat).
+
 ## Setup on a new machine
 
 - NotebookLM (the content vaults): `NotebookLM MCP Setup.md` (Mac) or `NotebookLM MCP Setup (Windows).md`.

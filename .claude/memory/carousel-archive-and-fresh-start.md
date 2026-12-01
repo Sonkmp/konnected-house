@@ -14,3 +14,4 @@ On 2026-11-30 Joseph said: archive all existing carousels so they can be revived
 - To revive one: copy the archive doc back to posts (drop archivedAt/archivedFrom, set a new date), delete it from archive. The studio UI has no archive view.
 - New posts he sends: push his copy as written (no carousel-writer/QA loop while this holds; that loop from [[carousel-story-flow]] is paused). Keep status draft, empty photos, id `<date>-<day>`. Guest names still from [[kmp-guest-index]] (he wrote "Tunde-Obi"; the index says Nosakhari Tunde-Oni).
 - First batch, 30 Nov: KMP "7 money beliefs keeping most Africans broke" and Unbroken "3 bedroom myths keeping couples stuck"; sources in `KONNECTED HOUSE/Archive/new-2026-11-30/`.
+- From 2026-12-01 Harrison writes the copy through the [[writing-desk]]. When Joseph himself sends copy, still push it as given.

@@ -13,5 +13,6 @@
 - [Paraphrase quotes OK](paraphrase-quotes-ok.md) — quotes may be reworded keeping the meaning: as short, simple and punchy as possible; quote cards 1–2 lines (replaces word-for-word)
 - [Guest credibility line](guest-credibility-line.md) — lesser-known guests get a "why listen" title from real episode facts (no invented figures)
 - [Unbroken Media Kit](unbroken-media-kit.md) — 2026 sponsor deck redesign; build.js generator, wording must stay word-for-word
-- [Carousel archive & fresh start](carousel-archive-and-fresh-start.md) — since 30 Nov Joseph sends copy, I push it as given; old carousels in studios/{s}/archive
+- [Carousel archive & fresh start](carousel-archive-and-fresh-start.md) — old carousels in studios/{s}/archive; Joseph's own copy is pushed as given (Harrison's goes via the Writing desk)
 - [Derrick Abaitey (DA)](derrick-abaitey-da.md) — DA voice/brand bible + interview transcripts in KONNECTED HOUSE/DA; NotebookLM "Derrick Abaitey"
+- [Writing desk](writing-desk.md) — Harrison's Claude saves copy to /desk/ with tools/desk.py; he approves, it becomes the studio draft

@@ -147,6 +147,24 @@ Then **fully close the Claude app** (also from the system tray, next to the cloc
 
 ---
 
+## Step 7 (Konnected House only): sign in to the Writing desk
+
+Only for the Konnected House content lead, with the `konnected-house` repo cloned. This lets Claude put copy on the studio site's Writing desk, using your own studio login (no admin keys).
+
+You run this yourself, in a terminal opened in the `konnected-house` folder (Claude can't type your password, and must never be given it):
+
+```powershell
+& "$env:USERPROFILE\.local\bin\uv.exe" run tools/desk.py login --email newton@konnectedhouse.com
+```
+
+Type your studio password (the one for the website) when asked; it isn't shown as you type. It should say `Signed in as newton@konnectedhouse.com`. Claude then checks with:
+
+```powershell
+& "$env:USERPROFILE\.local\bin\uv.exe" run tools/desk.py whoami
+```
+
+---
+
 ## If something goes wrong
 
 In the commands below, `nlm` means `& "$env:USERPROFILE\.local\bin\nlm.exe"` if `nlm` on its own is not found.

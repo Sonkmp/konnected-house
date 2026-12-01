@@ -52,6 +52,8 @@ Colour system (UI audit, 2026-11-12): the shell pages (home, sign-in, team) wear
 
 Studio interface redesign (2026-11-13, from Joseph's brief + reference mockups): `public/css/studio-theme.css` is an interface-only theme loaded after each studio's own styles (port.py adds it plus `data-studio` on <html>, Inter, header search with Cmd/Ctrl+K, contextual "New carousel/reel cover/quote card"). KMP = deep navy glass with blue/cyan; Unbroken = near-black glass with red, underlined caps tabs, red pill format tabs (from his Unbroken mockup). Hard rule from Joseph: the redesign must never change the artwork; slides are canvas-drawn and never read the theme. Verified by fingerprinting every slide before/after (KMP byte-identical; Unbroken identical within page-load text noise).
 
+Writing desk (2026-12-01): `/desk/` (public/desk, js/desk.js, css/desk.css) for lead/admin, `studios/{s}/desk` collection, engine.draft in port.py, lead may create draft posts with fromDesk; see [[writing-desk]].
+
 **Why:** Joseph wants a batch-a-week workflow: log in, open the date, add photos, export, done.
 
 **How to apply:** Reuse the canvas engine from [[km-carousel-studio]] unchanged; migrate existing KMP and Unbroken posts/photos from the artifacts. Firebase caveats to remember: Cloud Storage on new projects needs the Blaze plan (free allowance still applies), Cloud Functions also need Blaze, and Vercel Hobby is meant for non-commercial use, so Firebase Hosting is the free production option.
