@@ -149,7 +149,7 @@ Then **fully close the Claude app** (also from the system tray, next to the cloc
 
 ## Step 7 (Konnected House only): sign in to the Writing desk
 
-Only for the Konnected House content lead, with the `konnected-house` repo cloned. This lets Claude put copy on the studio site's Writing desk, using your own studio login (no admin keys).
+For anyone at Konnected House who puts copy on the Content hub (the content lead, or Joseph when the content heads run on this PC), with the `konnected-house` repo cloned. This lets Claude put copy on the studio site's Content hub using your own studio login (no admin keys). Use your own email below: Harrison `newton@konnectedhouse.com`, Joseph `joseph@konnectedhouse.com`.
 
 You run this yourself, in a terminal opened in the `konnected-house` folder (Claude can't type your password, and must never be given it):
 
@@ -157,7 +157,7 @@ You run this yourself, in a terminal opened in the `konnected-house` folder (Cla
 & "$env:USERPROFILE\.local\bin\uv.exe" run tools/desk.py login --email newton@konnectedhouse.com
 ```
 
-Type your studio password (the one for the website) when asked; it isn't shown as you type. It should say `Signed in as newton@konnectedhouse.com`. Claude then checks with:
+Type your studio password (the one for the website) when asked; it isn't shown as you type. It should say `Signed in as` and your email. Claude then checks with:
 
 ```powershell
 & "$env:USERPROFILE\.local\bin\uv.exe" run tools/desk.py whoami

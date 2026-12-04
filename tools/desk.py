@@ -14,7 +14,8 @@ only write to the hub. No admin key. (On Joseph's Mac the content heads use the 
   uv run tools/desk.py login [--email you@konnectedhouse.com]   once per computer (asks for the password)
   uv run tools/desk.py whoami
   uv run tools/desk.py check <copy.json>                         validate a file, offline
-  uv run tools/desk.py push <kmp|unbroken> <copy.json>           add it to the hub, or update it (same "id")
+  uv run tools/desk.py push <kmp|unbroken> <copy.json> [--by <name>]  add it to the hub, or update it (same "id");
+                                                                  --by names the writer (e.g. kmp-content-head)
   uv run tools/desk.py list [kmp|unbroken] [--all]               what's on the hub
   uv run tools/desk.py get <kmp|unbroken> <id> [--out file.json] one item, to revise it
   uv run tools/desk.py logout
@@ -254,7 +255,7 @@ def get_item(studio, id, token):
     d = http("GET", f"{DOCS}/studios/{studio}/desk/{urllib.parse.quote(id)}", token=token)
     return doc_out(d) if d else None
 
-def push(studio, item):
+def push(studio, item, by=None):
     problems = check_item(item)
     if problems: raise DeskError("The copy file isn't ready:\n  - " + "\n  - ".join(problems))
     email, token = session()
@@ -273,7 +274,7 @@ def push(studio, item):
         raise DeskError(f'"{id}" was already approved and sent to the studio. Changes now go through comments on the design, or push it as a new item without "id".')
     if not id:
         id = f'{item["date"]}-{item["format"]}-' + "".join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    data = {"label": "", "guest": "", **item, "status": "writing", "by": (old or {}).get("by", email),
+    data = {"label": "", "guest": "", **item, "status": "writing", "by": (old or {}).get("by", by or email),
             "createdAt": (old or {}).get("createdAt", now), "updatedAt": now, "updatedBy": email}
     http("PATCH", f"{DOCS}/studios/{studio}/desk/{urllib.parse.quote(id)}", {"fields": {k: enc(v) for k, v in data.items()}}, token=token)
     n = len(item["versions"])
@@ -300,7 +301,7 @@ def main(argv=None):
     p = sub.add_parser("login"); p.add_argument("--email")
     sub.add_parser("logout"); sub.add_parser("whoami")
     p = sub.add_parser("check"); p.add_argument("file")
-    p = sub.add_parser("push"); p.add_argument("studio", choices=STUDIOS); p.add_argument("file")
+    p = sub.add_parser("push"); p.add_argument("studio", choices=STUDIOS); p.add_argument("file"); p.add_argument("--by")
     p = sub.add_parser("list"); p.add_argument("studio", nargs="?", choices=STUDIOS); p.add_argument("--all", action="store_true")
     p = sub.add_parser("get"); p.add_argument("studio", choices=STUDIOS); p.add_argument("id"); p.add_argument("--out")
     a = ap.parse_args(argv)
@@ -315,7 +316,7 @@ def main(argv=None):
             if problems: print("Not ready:\n  - " + "\n  - ".join(problems)); return 1
             print("Looks good. Push it with: uv run tools/desk.py push <kmp|unbroken> " + a.file)
         elif a.cmd == "push":
-            with open(a.file, encoding="utf-8") as f: push(a.studio, json.load(f))
+            with open(a.file, encoding="utf-8") as f: push(a.studio, json.load(f), a.by)
         elif a.cmd == "list": list_items([a.studio] if a.studio else STUDIOS, a.all)
         elif a.cmd == "get":
             x = get_item(a.studio, a.id, session()[1])
