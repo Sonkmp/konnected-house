@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DA Carousels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1B33;      /* from the DA logo */
+  --navy-2:#1C2B4A;
+  --cream:#F3EDE2;
+  --gold:#F5B841;      /* accent: only on navy or as a fill */
+  --ochre:#8C5E00;     /* gold that passes contrast on cream */
+  --slate:#3B4558;     /* body text on cream */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:Inter,system-ui,sans-serif;color:#fff;padding:40px}
+h2.section{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:60px 0 30px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.1)}
+h2.section:first-of-type{margin-top:0}
+.row{display:flex;gap:20px;overflow-x:auto;padding-bottom:30px;scroll-snap-type:x mandatory}
+.slide{flex:0 0 360px;height:480px;border-radius:12px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--navy)}
+.slide-inner{width:1080px;height:1440px;transform:scale(.3333);transform-origin:top left;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:var(--navy)}
+
+.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em}
+.gold{color:var(--gold)}
+/* marker highlight for key words on cream */
+.mark{background:linear-gradient(transparent 60%,var(--gold) 60%,var(--gold) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* top bar: DA mark, name, page count */
+.bar{position:absolute;left:80px;right:80px;top:64px;display:flex;align-items:center;justify-content:space-between;z-index:3;color:#fff}
+.bar .brand{display:flex;align-items:center;gap:18px;font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.bar .brand img{height:52px}
+.bar .count{font-size:22px;font-weight:600;letter-spacing:.12em;opacity:.85}
+.topshade{position:absolute;left:0;top:0;width:1080px;height:260px;background:linear-gradient(to bottom,rgba(14,27,51,.7),rgba(14,27,51,0));z-index:2}
+.photo{position:absolute;left:0;top:0;width:1080px;display:block;object-fit:cover}
+
+/* cover */
+.cover{background:var(--navy)}
+.cover .photo{height:1440px}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,27,51,.98) 0%,rgba(14,27,51,.94) 38%,rgba(14,27,51,0) 66%)}
+.cover .text{position:absolute;left:80px;right:110px;bottom:110px;display:flex;flex-direction:column;align-items:flex-start;gap:48px}
+.cover h1{font-size:86px;line-height:1.0;color:#fff}
+.swipe{display:flex;align-items:center;gap:20px;font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* point slides: photo on top, cream panel below */
+.point{background:var(--cream)}
+.point .photo{height:600px}
+.point .num{position:absolute;left:80px;top:530px;width:150px;height:150px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:92px;letter-spacing:-.04em;color:var(--navy);z-index:2}
+.point .label{position:absolute;left:262px;top:628px;font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.point .body{position:absolute;left:80px;right:90px;top:730px;display:flex;flex-direction:column;align-items:flex-start}
+.point h2{font-size:68px;line-height:1.02;color:var(--navy)}
+.point .tag{margin-top:44px;display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.point .tag::before{content:"";width:44px;height:5px;background:var(--gold)}
+.point .q{margin-top:18px;font-size:34px;line-height:1.36;font-weight:500;color:var(--slate)}
+.point .take{margin-top:34px;padding-left:28px;border-left:8px solid var(--gold);font-size:38px;line-height:1.26;font-weight:700;color:var(--navy)}
+.point .take.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:58px;line-height:1.1;letter-spacing:-.015em;border:0;padding:0;margin-top:22px}
+.point .foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:600;letter-spacing:.08em;color:#6B7385}
+
+/* slides with less text: taller photo, bigger type */
+.point.short .photo{height:720px}
+.point.short .num{top:650px}
+.point.short .label{top:748px}
+.point.short .body{top:860px}
+.point.short h2{font-size:80px}
+
+/* closing slide */
+.cta{background:var(--navy);color:#fff}
+.cta .photo{height:1440px}
+.cta .shade{position:absolute;inset:0;background:linear-gradient(to top,var(--navy) 0%,rgba(14,27,51,.97) 42%,rgba(14,27,51,0) 72%)}
+.cta .text{position:absolute;left:80px;right:110px;bottom:110px;display:flex;flex-direction:column;align-items:flex-start;gap:34px}
+.cta h1{font-size:68px;line-height:1.04;color:#fff}
+.cta .sub{font-family:'Bricolage Grotesque',sans-serif;font-size:50px;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+.cta .sub2{font-size:34px;line-height:1.4;font-weight:500;color:rgba(243,237,226,.86)}
+.cta .note{font-size:28px;line-height:1.45;font-weight:500;color:rgba(243,237,226,.72);padding-top:30px;border-top:2px solid rgba(243,237,226,.18);width:100%}
+.cta .note b{font-weight:700;color:#fff}
+.cta .btn{display:flex;align-items:center;gap:18px;padding:24px 40px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:32px;font-weight:700}
+.cta .logo{width:210px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<h2 class="section">Carousel 1 — 5 Things Every Business Owner Should Know About Their Customers</h2>
+<div class="row">
+
+<!-- C1 S1 Hook -->
+<div class="slide"><div class="slide-inner cover">
+<img class="photo" src="img/c1-s1.jpg" alt="Derrick Abaitey">
+<div class="shade"></div><div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">01 / 07</div></div>
+<div class="text">
+<h1 class="display">5 things every business owner should know about their customers if they want to grow a <span class="gold">profitable business.</span></h1>
+<div class="swipe">Swipe <svg width="72" height="24" viewBox="0 0 72 24"><path d="M2 12 H66 M54 3 L68 12 L54 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+</div></div>
+
+<!-- C1 S2 -->
+<div class="slide"><div class="slide-inner point">
+<img class="photo" src="img/c1-s2.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">02 / 07</div></div>
+<div class="num">1</div><p class="label">Why they choose you</p>
+<div class="body">
+<h2 class="display">Why they choose you over your competitors.</h2>
+<p class="tag">Ask yourself</p>
+<p class="q">Is it your pricing, customer service, product quality, convenience or brand reputation?</p>
+<p class="take">Understand what makes customers choose your business over other alternatives.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C1 S3 -->
+<div class="slide"><div class="slide-inner point">
+<img class="photo" src="img/c1-s3.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">03 / 07</div></div>
+<div class="num">2</div><p class="label">Their biggest frustrations</p>
+<div class="body">
+<h2 class="display">The problems they struggle with.</h2>
+<p class="tag">Ask yourself</p>
+<p class="q">What disappoints them about existing products and services? What takes too much time? What do they wish businesses would do better?</p>
+<p class="take">Their frustrations could reveal your next business opportunity.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C1 S4 -->
+<div class="slide"><div class="slide-inner point">
+<img class="photo" src="img/c1-s4.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">04 / 07</div></div>
+<div class="num">3</div><p class="label">Why they buy</p>
+<div class="body">
+<h2 class="display">What motivates them to make a purchase.</h2>
+<p class="tag">Ask yourself</p>
+<p class="q">Is it price, quality, convenience, trust, urgency or recommendations?</p>
+<p class="take">When you understand what influences their decisions, you can position your products and market them more effectively.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C1 S5 -->
+<div class="slide"><div class="slide-inner point">
+<img class="photo" src="img/c1-s5.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">05 / 07</div></div>
+<div class="num">4</div><p class="label">Where they spend their time</p>
+<div class="body">
+<h2 class="display">Where they spend their time and attention.</h2>
+<p class="tag">Ask yourself</p>
+<p class="q">Are they on Instagram, TikTok, Facebook, LinkedIn or WhatsApp?</p>
+<p class="take">Understanding where your customers spend their time helps you reach them through the right platforms instead of wasting money marketing everywhere.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C1 S6 -->
+<div class="slide"><div class="slide-inner point">
+<img class="photo" src="img/c1-s6.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">06 / 07</div></div>
+<div class="num">5</div><p class="label">What they really want</p>
+<div class="body">
+<h2 class="display">What they actually want, not just what they buy.</h2>
+<p class="tag">The truth</p>
+<p class="q">Customers don't buy products simply because you sell them. They buy solutions to problems, convenience, status, comfort or better experiences.</p>
+<p class="take">Understand the real desire behind every purchase so you can position your offer properly.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C1 S7 CTA -->
+<div class="slide"><div class="slide-inner cta">
+<img class="photo" src="img/c1-s7.jpg" alt="Derrick Abaitey">
+<div class="shade"></div><div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">07 / 07</div></div>
+<div class="text">
+<h1 class="display">Your customers are giving you the information you need to grow your business.</h1>
+<p class="sub">The question is whether you're <span class="gold">paying attention.</span></p>
+<p class="note">Visit <b>abaitey.com</b> to explore insights and resources that can help you build and grow your business.</p>
+<img class="logo" src="img/da-logo-white.png" alt="Derrick Abaitey logo">
+</div>
+</div></div>
+
+</div>
+
+<h2 class="section">Carousel 2 — 3 Things You Must Do When An Employee Makes A Costly Mistake</h2>
+<div class="row">
+
+<!-- C2 S1 Hook -->
+<div class="slide"><div class="slide-inner cover">
+<img class="photo" src="img/c2-s1.jpg" alt="Derrick Abaitey">
+<div class="shade"></div><div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">01 / 05</div></div>
+<div class="text">
+<h1 class="display">3 things every business owner must do when an employee makes a <span class="gold">costly mistake.</span></h1>
+<div class="swipe">Swipe <svg width="72" height="24" viewBox="0 0 72 24"><path d="M2 12 H66 M54 3 L68 12 L54 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+</div></div>
+
+<!-- C2 S2 -->
+<div class="slide"><div class="slide-inner point short">
+<img class="photo" src="img/c2-s2.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">02 / 05</div></div>
+<div class="num">1</div><p class="label">Understand the problem</p>
+<div class="body">
+<h2 class="display">Find out what went wrong.</h2>
+<p class="tag">Ask yourself</p>
+<p class="q">Was it negligence, poor communication or inadequate training?</p>
+<p class="take">Understand the cause before assigning blame.</p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C2 S3 -->
+<div class="slide"><div class="slide-inner point short">
+<img class="photo" src="img/c2-s3.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">03 / 05</div></div>
+<div class="num">2</div><p class="label">Fix the damage</p>
+<div class="body">
+<h2 class="display">Focus on solutions, not punishment.</h2>
+<p class="tag">Do this</p>
+<p class="take big">Protect your customers, minimise losses and <span class="mark">correct the mistake before it gets worse.</span></p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C2 S4 -->
+<div class="slide"><div class="slide-inner point short">
+<img class="photo" src="img/c2-s4.jpg" alt="Derrick Abaitey">
+<div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">04 / 05</div></div>
+<div class="num">3</div><p class="label">Prevent a repeat</p>
+<div class="body">
+<h2 class="display">Improve your systems.</h2>
+<p class="tag">Do this</p>
+<p class="take big">Introduce better processes, clear responsibilities and checks to <span class="mark">ensure the same mistake doesn't happen again.</span></p>
+</div>
+<div class="foot"><span>abaitey.com</span><svg width="56" height="20" viewBox="0 0 56 20"><path d="M2 10 H50 M40 2 L52 10 L40 18" fill="none" stroke="#0E1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<!-- C2 S5 CTA -->
+<div class="slide"><div class="slide-inner cta">
+<img class="photo" src="img/c2-s5.jpg" alt="Derrick Abaitey">
+<div class="shade"></div><div class="topshade"></div>
+<div class="bar"><div class="brand"><img src="img/da-mark-white.png" alt="">Derrick Abaitey</div><div class="count">05 / 05</div></div>
+<div class="text">
+<h1 class="display">Need help building a business that <span class="gold">runs better?</span></h1>
+<p class="sub2">Book a free 20-minute call with Derrick to discuss what's holding your business back and identify your next steps.</p>
+<div class="btn">Book your free call at abaitey.com <svg width="40" height="18" viewBox="0 0 40 18"><path d="M2 9 H34 M26 2 L36 9 L26 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<img class="logo" src="img/da-logo-white.png" alt="Derrick Abaitey logo">
+</div>
+</div></div>
+
+</div>
+
+<script>
+// ?slide=N shows slide N alone at full 1080x1440 (used by export_png.sh)
+const n = +new URLSearchParams(location.search).get('slide');
+if (n) {
+  const s = document.querySelectorAll('.slide-inner')[n - 1];
+  document.body.replaceChildren(s);
+  document.body.style.cssText = 'padding:0;margin:0;background:#0E1B33';
+  s.style.transform = 'none';
+}
+</script>
+
+</body>
+</html>

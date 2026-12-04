@@ -1,0 +1,91 @@
+{
+ "2026-11-21-sat-quote": {
+  "title": "Quote card · Kailash",
+  "format": "quote",
+  "bgImg": null,
+  "bgDim": 0.55,
+  "date": "2026-12-05",
+  "day": "sat",
+  "status": "review",
+  "label": "",
+  "guest": "Kailash",
+  "theme": {},
+  "showCounter": false,
+  "caption": "\"There's no secret. We understand each other and make room for each other.\"\n\nKailash on Unbroken.\n\n26 years, and that's the whole secret.\n\nWatch the full conversation on Unbroken Podcast: Married 26 Years: The Red Light Most Couples IGNORE Until Divorce",
+  "photos": [
+   {
+    "id": "7f7918cc5fcf4b44b1f2c44eaaf03074"
+   }
+  ],
+  "slides": [
+   {
+    "id": "wwu2cfuv",
+    "layout": "photo",
+    "textOnly": false,
+    "isCover": false,
+    "hideLabel": true,
+    "tag": "",
+    "headline": "There's no secret. We *understand* each other and make room for each other.",
+    "sub": "- Kailash, married 26 years",
+    "chip": {
+     "name": "",
+     "title": ""
+    },
+    "chipPos": "above",
+    "img": {
+     "id": "7f7918cc5fcf4b44b1f2c44eaaf03074"
+    },
+    "fx": 0.27248086734693877,
+    "fy": 0.10308314732142856,
+    "zoom": 1.12,
+    "img2": null,
+    "fx2": 0.5,
+    "fy2": 0.3,
+    "zoom2": 1,
+    "tag2": "",
+    "text2": "",
+    "num": "",
+    "handle": "@the.unbroken_podcast",
+    "bw": null,
+    "scale": 1.15,
+    "align": "left",
+    "font": "round",
+    "lh": 0.93,
+    "track": 0,
+    "fade": 1,
+    "fadeH": 0.64,
+    "shadow": 0,
+    "showLogo": null,
+    "arrow": false,
+    "arrowColor": null,
+    "coverArrow": false,
+    "boxColor": null,
+    "shadowColor": null,
+    "fadeColor": null,
+    "textPos": null,
+    "numAlpha": 0.22,
+    "numScale": 1,
+    "topFade": 0.55,
+    "hlStyle": "same",
+    "badge": "",
+    "badgeColor": null,
+    "badgePos": "above",
+    "bgImg": null,
+    "bgDim": null,
+    "weight": "700",
+    "caps": false,
+    "textColor": null,
+    "hiScale": 1,
+    "tpl": null,
+    "frame": false,
+    "frameColor": null,
+    "reelLabel": false,
+    "qTheme": "light",
+    "textX": 29,
+    "textY": -2,
+    "chipAX": 233,
+    "chipAY": -103
+   }
+  ]
+ }
+}

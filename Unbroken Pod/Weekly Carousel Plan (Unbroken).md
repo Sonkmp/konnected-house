@@ -253,6 +253,52 @@ The team calendar (`~/Downloads/UnbrokenPodcast Content Calendar.xlsx`) runs to 
 - **Searchable captions:** "marriage advice", "bride price", "Ghana marriage", "divorce", "long distance marriage".
 - **Weekly numbers:** a Friday screenshot of reach, saves, shares and follows per post. Review after 4 weeks and keep the two strongest pillars where they are.
 
+## Mixed weeks (from 3 Dec 2026)
+
+From 3 Dec the fixed day-by-day pillars stop (Joseph, 1 Dec 2026). Each day is planned on its own: about 3 in 5 serious posts, 2 in 5 fun ones, never two quizzes on back-to-back days, and the new episode still gets its teaser on its Wednesday. Every post is still filed under a theme (`day` key + `label`, which also sets the colours), but no theme ever shows on a slide (`hideLabel: true` on every slide). Posts are in `Unbroken Pod/Content/` (post JSON + `.sources.md`) and in the studio as drafts. The 9 Dec teaser is a placeholder until that episode is in the vault.
+
+### 2 to 13 Dec 2026
+
+| Date | Format | Theme key | Working title | Guest(s) | Why this day |
+| --- | --- | --- | --- | --- | --- |
+| Wed 2 Dec | New episode teaser, YouTube card close | wed | Why does love make you ignore the red flags? (episode: “Why Love Makes You Ignore the Red Flags Before Marriage”) | Mama Cathy, Natalie Anang, Boakyewaa Glover | Added late (the day had no post); written from the episode transcript Joseph pasted, out at 10 AM |
+| Wed 2 Dec (evening) | Explainer + couples chat, YouTube card close | tue | What does Mama Cathy mean by “chemistry”? | Mama Cathy | Joseph’s ask on the episode day: goes deeper than the morning teaser (id `2026-12-02-wed-eve`) |
+| Thu 3 Dec | Story (photo, B&W) | thu | She knew him for 20 years. He ended it with one text | Boakyewaa Glover | Opens the mixed week with the strongest story; year-end is when many people are nursing a breakup |
+| Fri 4 Dec | Couples chat + points (fun) | fri | “Babe, have you seen the list?” | Bernard (Mamaba) | Engagement season: every engaged couple is looking at a list this month |
+| Sat 5 Dec | Big-number lessons | sat | 26 years married: the red light most couples ignore | Kailash | Weekend read for married couples; a sign to check at home |
+| Sun 6 Dec | Quiz game: How well do you know your spouse? Christmas edition (fun) | sat | How well do you know your spouse? Christmas edition | (Ramy Baitie, in the caption) | Couples are home together on Sunday; light, easy comments and tags |
+| Mon 7 Dec | Hard truths (numbered) | mon | A divorce lawyer’s hard truths before you say I do | Kofi Batting | Wedding season; a bold Monday opener that gets saved and sent to brides |
+| Tue 8 Dec | True or false (fun) | tue | True or false? Wedding season edition | Mama Cathy, Kodzo N Doamekpor, Elizabeth-Irene, Kofi Batting, Nene Tetteh | Brain-teaser for singles and the engaged; one day after Sunday’s quiz, not back to back |
+| Wed 9 Dec | New episode teaser | wed | PLACEHOLDER: the 9 Dec episode | (new guest) | Episode out at 10 AM; teaser at 8 AM. Waiting for the transcript |
+| Thu 10 Dec | Do & Don’t (fun) | sun | Christmas at the family house: do’s and don’ts for couples | Dr Kelly Daniels, John Michael, Kailash, PG Sebastian, Elizabeth-Irene, Kofi Batting | Two weeks before Christmas, when couples plan who goes to which family house |
+| Fri 11 Dec | Story (photo) | fri | For 3 years he closed no deal. His wife brought him her salary | Cosmos | Money Friday, just as Detty December spending starts |
+| Sat 12 Dec | Paper notes | sat | What her mother told her before the wedding, 31 years ago | Elizabeth-Irene & Ramy Baitie | Peak white-wedding Saturday: a note brides get sent |
+| Sun 13 Dec | Guest answers (photo + name tags) | sun | Married for years? How do you keep the love sweet? | John Michael, Ramy Baitie, Christy Trina, Kofi Batting, PG Sebastian | Reflective Sunday question; invites slow comments |
+
+Mix: 7 serious (3, 5, 7, 9, 11, 12, 13), 4 fun (4, 6, 8, 10). Mostly from the Unbroken Vault; web checks were only for guest names (Boakyewaa Glover, Elizabeth-Irene Baitie).
+
+**Names found while writing this week (confirm before posting):**
+- The breakup-text guest is **Boakyewaa Glover**, the Ghanaian author of *The Justice*, *Tendai* and *Circles* (transcript: "Guashua"/"Ba"; [Wikipedia](https://en.wikipedia.org/wiki/Boakyewaa_Glover)). This plan and the 26 Nov quote card say "Baaba Glover".
+- The 31-years wife is **Elizabeth-Irene Baitie**, the award-winning author and biochemist ([Wikipedia](https://en.wikipedia.org/wiki/Elizabeth-Irene_Baitie)), so her husband is very likely **Ramy Baitie**, not "Ramy Batty". This week's posts use Baitie.
+- "Kofi Batting" may be Kofi Bentil (NotebookLM gives both); still to confirm.
+
+### Queue (after 13 Dec)
+
+**Write every queued post in the first person** (Joseph, 2 Dec 2026): the guest speaks for themself, name on the chip or caption name line, no “he says / she says”. Lessons to the reader stay in “you”.
+
+**And to the copy standard** (Joseph, 3 Dec 2026, `.claude/memory/carousel-copy-standard.md`): one takeaway, the cover’s promise kept by the last slide, several-guest posts complete the cover in the same grammar, one-guest stories with a “But…” turn and the lesson last, 10 to 16 words a slide, topic-tied CTA. New posts go to the Content hub for Joseph’s approval, not straight into the studio; until the hub command is ready they stay as files in `Content/`. The Mama Cathy outline (14 Dec) must be cut to one takeaway: pick one of mission / ministry / institution, or make it a cover like “Marriage is a mission, so you…” that every slide completes. Coffee time #2 onwards: one chat, one lesson, one guest line.
+
+| Date | Format | Theme key | Working title | Guest(s) | Status |
+| --- | --- | --- | --- | --- | --- |
+| Mon 14 Dec | Big idea, 3 numbered points (serious) | mon | “Marriage is a mission. Marriage is a ministry.” What Mama Cathy means | Mama Cathy (married 34 years) | To write. Harrison’s note on the quote card: “this should be a carousel to expound on it”. Goes out the day after that card (Sun 13 Dec) |
+| Sat 19 Dec | Coffee time chat for lovers #1: couples chat + 3 tips, YouTube card close (fun) | sat | Coffee time ☕ “When last did we talk about us?” | Ramy Baitie (30 years episode) | Written: `Content/2026-12-19-sat.json` |
+
+**Mama Cathy, mission and ministry (14 Dec), the outline from the vault** (“Why This "Chemistry" Destroys Marriages Yet Everyone Chases It”): she says the whole line once, “marriage is a mission, marriage is a ministry, marriage is an institution”, when the host asks how a deeply hurt spouse keeps from shutting down. Hook: she loved economics but dropped it because of econometrics (“two full scap sheets of maths for one problem”); when you hit the hard course you don’t withdraw, you get help. Then the three: **mission**, ask why God sent you into this person’s life, since it reaches past them to the bloodline and the children; **ministry**, his weakness isn’t for digging at him, it’s a call to pray for him (“when you hurt me, I intercede for you more”); **institution**, marriage is no man’s idea, so go back to the one who made it for grace, and watch the friends whose only counsel is “why are you tolerating this?”. It must carry her own caveat: “never settle for any physical abuse”. She has been married 34 years.
+
+**Coffee time chat for lovers** (new series, Joseph, 2 Dec 2026): a light, warm couple’s chat over coffee in the `chat` layout (tag = chat name, sub = time, one “Her:/Him:” line per bubble), then the lesson from one guest in the vault, closing on the YouTube video card. The couple is made up; the lesson and the guest’s words are real. Weekend mornings suit it best. Next ideas from the vault: Kodzo N Doamekpor on who leads on money, Christy Trina’s husband who “asks for respect”, Dr Alex Glover-Quartey “difficult on small issues”.
+
+**Spare, not scheduled:** `Content/spare-glover-quartey-story.json`, the story of Dr Alex Glover-Quartey (former Head of the Civil Service), “She said no sex before marriage. He wanted to walk away.” Passed both reader panels; its episode title still needs a YouTube check before use.
+
 ## Names to confirm before posting
 
 Guest names come from auto-transcripts. Confirm the spellings and Instagram handles: Kofi Batting, Yoko Kobe Gold, Bernard Kojo "Mamaba" (calendar says Pencil; transcripts say Hanson, Mensah, Poku), Cosmos (surname unclear), Obiawansa, Ramy Batty, Christy Trina, Mama Cathy, Nii Manujor.

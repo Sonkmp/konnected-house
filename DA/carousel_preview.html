@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel Preview</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:Inter,system-ui,sans-serif;color:#fff;padding:40px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Instrument+Serif:ital@1&display=swap');
+h2.section{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:60px 0 30px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.1)}
+h2.section:first-of-type{margin-top:0}
+.row{display:flex;gap:20px;overflow-x:auto;padding-bottom:30px;scroll-snap-type:x mandatory}
+.slide{flex:0 0 360px;height:480px;border-radius:12px;overflow:hidden;position:relative;scroll-snap-align:start;background:#0b0c0e}
+.slide-inner{width:1080px;height:1440px;transform:scale(.3333);transform-origin:top left;position:relative;font-family:Inter,sans-serif;color:#fff}
+/* cover slides */
+.cover .photo{position:absolute;left:0;top:0;width:1080px;height:1440px;background:#2c3038;padding:40px 48px}
+.cover .photo p{font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.cover .grad{position:absolute;left:0;top:700px;width:1080px;height:740px;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 50%,rgba(0,0,0,0) 100%)}
+.cover .text{position:absolute;left:80px;right:80px;bottom:130px;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.cover h1{font-size:68px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.cover h1.big{font-size:72px}
+.blue{color:#2F7BFF}
+.arrow{margin-top:4px}
+/* split slides */
+.split .top-photo{position:absolute;left:0;top:0;width:1080px;height:720px;background:#2a2a2a;padding:40px 48px}
+.split .top-photo p{font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.split .top-grad{position:absolute;left:0;top:340px;width:1080px;height:380px;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,0))}
+.split .top-text{position:absolute;left:80px;right:80px;bottom:780px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.split .top-text .label{font-family:'Instrument Serif',serif;font-style:italic;font-size:36px;color:#2F7BFF}
+.split .top-text h1{font-size:56px;line-height:1.15;font-weight:800}
+.split .bot-photo{position:absolute;left:0;top:720px;width:1080px;height:720px;background:#2c3038}
+.split .bot-photo-label{position:absolute;left:48px;top:760px;font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.split .bot-grad{position:absolute;left:0;top:780px;width:1080px;height:660px;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.78) 55%,rgba(0,0,0,.35) 100%)}
+.split .pill{position:absolute;left:0;right:0;top:692px;display:flex;justify-content:center}
+.split .pill span{padding:10px 30px;border-radius:999px;background:#2F7BFF;font-size:28px;font-weight:800;letter-spacing:.1em;color:#fff}
+.split .bot-text{position:absolute;left:80px;right:80px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+.split .bot-text .question{font-size:40px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.9)}
+.split .bot-text h2{font-size:50px;line-height:1.18;font-weight:800;color:#2F7BFF}
+.split .bot-text h2.med{font-size:48px}
+.split .bot-text h2.sm{font-size:46px}
+.split .bot-text h2.white{color:#fff}
+.split .bot-text .question.big{font-size:42px}
+/* cta slides */
+.cta .photo{position:absolute;left:0;top:0;width:1080px;height:1440px;background:#24272d;padding:40px 48px}
+.cta .photo p{font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.cta .grad{position:absolute;left:0;top:640px;width:1080px;height:800px;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.75) 50%,rgba(0,0,0,0) 100%)}
+.cta .text{position:absolute;left:80px;right:80px;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.cta h1{font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-.01em}
+.cta h1.big{font-size:64px}
+.cta .sub{font-size:44px;line-height:1.2;font-weight:700}
+.cta .body{font-size:30px;line-height:1.4;font-weight:500;color:rgba(255,255,255,.75)}
+.cta .body b{font-weight:800;color:#fff}
+.cta .sub2{font-size:36px;line-height:1.35;font-weight:500;color:rgba(255,255,255,.85)}
+.cta .btn{padding:16px 36px;border-radius:999px;background:#2F7BFF;font-size:32px;font-weight:800}
+.cta .logo{width:92px;height:52px;border:2px dashed rgba(255,255,255,.7);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<h2 class="section">Carousel 1 — 5 Things Every Business Owner Should Know About Their Customers</h2>
+<div class="row">
+
+<!-- C1 S1 Hook -->
+<div class="slide"><div class="slide-inner cover">
+<div class="photo"><p>Photo · business owner serving a customer at the counter</p></div>
+<div class="grad"></div>
+<div class="text">
+<h1>5 things every business owner should know about their customers if they want to grow a <span class="blue">profitable business.</span></h1>
+<svg class="arrow" width="96" height="28" viewBox="0 0 96 28"><path d="M2 14 H90 M76 3 L92 14 L76 25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div></div>
+
+<!-- C1 S2 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · customer comparing two shops</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Why they choose you</p><h1>1. Why they choose you over your competitors.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · happy customer at checkout</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>ASK YOURSELF</span></div>
+<div class="bot-text">
+<p class="question">Is it your pricing, customer service, product quality, convenience or brand reputation?</p>
+<h2>Understand what makes customers choose your business over other alternatives.</h2>
+</div>
+</div></div>
+
+<!-- C1 S3 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · frustrated customer waiting</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Their biggest frustrations</p><h1>2. The problems they struggle with.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · business owner noting feedback</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>ASK YOURSELF</span></div>
+<div class="bot-text">
+<p class="question">What disappoints them about existing products and services? What takes too much time? What do they wish businesses would do better?</p>
+<h2>Their frustrations could reveal your next business opportunity.</h2>
+</div>
+</div></div>
+
+<!-- C1 S4 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · customer checking price tag</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Why they buy</p><h1>3. What motivates them to make a purchase.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · customer paying with mobile money</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>ASK YOURSELF</span></div>
+<div class="bot-text">
+<p class="question">Is it price, quality, convenience, trust, urgency or recommendations?</p>
+<h2 class="med">When you understand what influences their decisions, you can position your products and market them more effectively.</h2>
+</div>
+</div></div>
+
+<!-- C1 S5 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · person scrolling social media</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Where they spend their time</p><h1>4. Where they spend their time and attention.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · business owner planning content</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>ASK YOURSELF</span></div>
+<div class="bot-text">
+<p class="question">Are they on Instagram, TikTok, Facebook, LinkedIn or WhatsApp?</p>
+<h2 class="sm">Understanding where your customers spend their time helps you reach them through the right platforms instead of wasting money marketing everywhere.</h2>
+</div>
+</div></div>
+
+<!-- C1 S6 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · customer holding a shopping bag</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">What they really want</p><h1>5. What they actually want, not just what they buy.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · customer smiling, enjoying the result</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>THE TRUTH</span></div>
+<div class="bot-text">
+<p class="question">Customers don't buy products simply because you sell them. They buy solutions to problems, convenience, status, comfort or better experiences.</p>
+<h2 class="med">Understand the real desire behind every purchase so you can position your offer properly.</h2>
+</div>
+</div></div>
+
+<!-- C1 S7 CTA -->
+<div class="slide"><div class="slide-inner cta">
+<div class="photo"><p>Photo · business owner listening to a customer</p></div>
+<div class="grad"></div>
+<div class="text">
+<h1>Your customers are giving you the information you need to grow your business.</h1>
+<p class="sub">The question is whether you're <span class="blue">paying attention.</span></p>
+<p class="body">Visit <b>abaitey.com</b> to explore insights and resources that can help you build and grow your business.</p>
+<div class="logo">AD LOGO</div>
+</div>
+</div></div>
+
+</div>
+
+<h2 class="section">Carousel 2 — 3 Things You Must Do When An Employee Makes A Costly Mistake</h2>
+<div class="row">
+
+<!-- C2 S1 Hook -->
+<div class="slide"><div class="slide-inner cover">
+<div class="photo"><p>Photo · stressed employee looking at a broken order / bad invoice</p></div>
+<div class="grad"></div>
+<div class="text">
+<h1 class="big">3 things every business owner must do when an employee makes a <span class="blue">costly mistake.</span></h1>
+<svg class="arrow" width="96" height="28" viewBox="0 0 96 28"><path d="M2 14 H90 M76 3 L92 14 L76 25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div></div>
+
+<!-- C2 S2 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · owner and employee reviewing what happened</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Understand the problem</p><h1 style="font-size:60px">1. Find out what went wrong.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · calm one-on-one conversation</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>ASK YOURSELF</span></div>
+<div class="bot-text">
+<p class="question big">Was it negligence, poor communication or inadequate training?</p>
+<h2 style="font-size:54px">Understand the cause before assigning blame.</h2>
+</div>
+</div></div>
+
+<!-- C2 S3 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · team working together to sort out the problem</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Fix the damage</p><h1 style="font-size:60px">2. Focus on solutions, not punishment.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · staff member helping a customer</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>DO THIS</span></div>
+<div class="bot-text">
+<h2 class="white" style="font-size:56px">Protect your customers, minimise losses and <span class="blue">correct the mistake before it gets worse.</span></h2>
+</div>
+</div></div>
+
+<!-- C2 S4 -->
+<div class="slide"><div class="slide-inner split">
+<div class="top-photo"><p>Photo · owner mapping out a process on a whiteboard</p></div>
+<div class="top-grad"></div>
+<div class="top-text"><p class="label">Prevent a repeat</p><h1 style="font-size:60px">3. Improve your systems.</h1></div>
+<div class="bot-photo"></div><p class="bot-photo-label">Photo · employee ticking off a checklist</p>
+<div class="bot-grad"></div>
+<div class="pill"><span>DO THIS</span></div>
+<div class="bot-text">
+<h2 class="white" style="font-size:54px">Introduce better processes, clear responsibilities and checks to <span class="blue">ensure the same mistake doesn't happen again.</span></h2>
+</div>
+</div></div>
+
+<!-- C2 S5 CTA -->
+<div class="slide"><div class="slide-inner cta">
+<div class="photo"><p>Photo · Derrick, warm frame, on a call or at his desk</p></div>
+<div class="grad"></div>
+<div class="text">
+<h1 class="big">Need help building a business that <span class="blue">runs better?</span></h1>
+<p class="sub2">Book a free 20-minute call with Derrick to discuss what's holding your business back and identify your next steps.</p>
+<div class="btn">Book your free call at abaitey.com</div>
+<div class="logo">AD LOGO</div>
+</div>
+</div></div>
+
+</div>
+
+</body>
+</html>

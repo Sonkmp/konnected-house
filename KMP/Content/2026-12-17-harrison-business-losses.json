@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-17-carousel-86sr",
+  "label": "",
+  "guest": "",
+  "format": "carousel",
+  "topic": "5 heartbreaking business losses (Harrison's sample)",
+  "date": "2026-12-17",
+  "day": "thu",
+  "versions": [
+    {
+      "title": "5 heartbreaking business losses",
+      "note": "Harrison's sample, added as he wrote it (Joseph, 3 Dec). Date and theme are placeholders: Thu 17 Dec, From Nothing. No caption yet.",
+      "caption": "",
+      "slides": [
+        {
+          "layout": "photo",
+          "isCover": true,
+          "headline": "5 heartbreaking business losses experienced by some of our podcast guests."
+        },
+        {
+          "layout": "photo",
+          "headline": "In 2022, her business partner walked away with company assets and major contracts.",
+          "sub": "She lost $60,000 and was left drowning in debt.",
+          "chip": {
+            "name": "Aisha Bengai",
+            "title": ""
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "He lost equipment worth $50,000 when his factory caught fire.",
+          "sub": "As if that wasn't enough, a caretaker later stole goods worth nearly GH₵500,000.",
+          "chip": {
+            "name": "Fred Ampadu",
+            "title": ""
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "He lost an entire container of four imported cars when a ship caught fire at sea.",
+          "sub": "He also lost two fully built houses after a year-long court dispute.",
+          "chip": {
+            "name": "Ebenezer Saka Addo-Mensah",
+            "title": ""
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "He imported beer from Germany, hoping to make money from the business.",
+          "sub": "But local distributors collected the products on credit and disappeared without paying him.",
+          "chip": {
+            "name": "Ken Agyapong Jr.",
+            "title": ""
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "She invested over $100,000 in a multi-acre farming project.",
+          "sub": "But when crop yields failed, she suffered a devastating financial loss.",
+          "chip": {
+            "name": "Enyonam Manye Adjetey",
+            "title": ""
+          }
+        },
+        {
+          "layout": "cta",
+          "headline": "Behind every successful entrepreneur is a story the public may never hear.",
+          "sub": "Sometimes, the biggest lessons come from the most painful experiences.\n\nWhich of these stories surprised you the most?"
+        }
+      ]
+    },
+    {
+      "title": "5 rules our guests paid big money to learn",
+      "note": "Version B (Claude, 3 Dec): the same 5 guests, first person, copy standard. One takeaway: every loss left one rule. Every slide is a full first-person sentence, same shape: 'I never [rule] now. [the loss]' (Joseph 3 Dec: each slide stands on its own). Checked against the vault. Facts that differ from Version A: Aisha's debt was $660,000 (her words), not $60,000; Ken Jr. lost one 40-foot container to one trusted customer, not to several distributors; Enyonam's 'well over 100,000' was lost by her and 5 partners together, and she gives no currency (5 acres cost about $5,000, so $100,000 is doubtful). Aisha's partner lesson is 'I trusted him too much' (her later episode).",
+      "caption": "Every rule here cost someone big money 💸\n\nWait for the cheque to clear, keep checks on your staff, insure what you ship, don't farm on rain alone, and never trust a partner too much. Learn it from their losses, not your own.\n\nSave this before you start that business…",
+      "slides": [
+        {
+          "layout": "photo",
+          "isCover": true,
+          "headline": "5 rules our guests paid *big money* to learn…"
+        },
+        {
+          "layout": "photo",
+          "headline": "I never give goods before the cheque clears now. One customer took a 40-footer of beer and *vanished*.",
+          "chip": {
+            "name": "Ken Agyapong Jr.",
+            "title": "Co-founder, AfroFuture festival"
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "I never leave staff unchecked now. My caretaker, who helped fight our factory fire, stole almost *₵500,000*.",
+          "chip": {
+            "name": "Fred Ampadu",
+            "title": "Founder, Posa Industries"
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "I never ship uninsured now. After a fire on the ship, we lost a container of *four cars*.",
+          "chip": {
+            "name": "Ebenezer Saka Addo-Mensah",
+            "title": "Owns 6 businesses"
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "I never rely on rain alone now. When it didn't come, our 45-acre farm *lost big*.",
+          "chip": {
+            "name": "Enyonam Manye Adjetey",
+            "title": "The Ghanaian Farmer"
+          }
+        },
+        {
+          "layout": "photo",
+          "headline": "I never trust a partner too much now. Mine left with everything, and I owed *$660,000*.",
+          "chip": {
+            "name": "Aisha Bengai",
+            "title": "Importation coach, 30,000+ trained"
+          }
+        },
+        {
+          "layout": "cta",
+          "headline": "save this before you start *that business*…"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1796324900766
+}

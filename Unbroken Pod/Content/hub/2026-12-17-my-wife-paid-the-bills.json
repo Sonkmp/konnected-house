@@ -1,0 +1,79 @@
+{
+ "id": "2026-12-17-carousel-5y28",
+ "label": "Money & Marriage",
+ "guest": "Cosmos Osu AJ",
+ "format": "carousel",
+ "topic": "My wife paid the bills for three years",
+ "date": "2026-12-17",
+ "day": "fri",
+ "versions": [
+  {
+   "title": "my wife paid the bills for three years…",
+   "note": "Lead chat, DOAC-style sample (Joseph asked to see these, 3 Dec). Copy standard: .claude/memory/carousel-copy-standard.md",
+   "caption": "She believed in him before the money did ❤️ Cosmos Osu AJ on the three years his wife carried the home. Tag the one who stood by you.",
+   "slides": [
+    {
+     "layout": "photo",
+     "isCover": true,
+     "headline": "my wife paid the bills for three years… ==I had closed no deal==",
+     "chip": {
+      "name": "Cosmos Osu AJ",
+      "title": "Real estate entrepreneur"
+     }
+    },
+    {
+     "headline": "I left my corporate job to build a real estate business,\nbut almost three years passed ==without one proper deal.=="
+    },
+    {
+     "headline": "Every month end, my wife brought her whole salary home,\nand we spent only ==what we needed to survive.=="
+    },
+    {
+     "headline": "People kept sending me job adverts,\nbut she understood ==where we were going.=="
+    },
+    {
+     "headline": "Today, whatever she asks for, I do it for her,\nbecause I'll ==never forget that season.=="
+    },
+    {
+     "headline": "Marry the person who believes in you ==before it works.==",
+     "tag": "The lesson"
+    }
+   ]
+  },
+  {
+   "title": "my wife paid the bills for three years… (opens on the promise)",
+   "note": "Version B (unbroken-content-head): slide 2 now pays off the cover straight away (her salary), then the story runs forward, every slide a full first-person sentence (rules 2b and 3). Version A kept as written. Cosmos's surname (Osu AJ) is still unconfirmed.",
+   "caption": "She believed in me before the money did ❤️\n\nFor almost three years I didn’t close a proper deal, and my wife carried our home. Marry the person who believes in you before it works.\n\nTag the one who stood by you…\n\nCosmos Osu AJ, real estate entrepreneur, on Unbroken Podcast",
+   "slides": [
+    {
+     "layout": "photo",
+     "isCover": true,
+     "headline": "my wife ==paid the bills== for almost 3 years… I hadn’t closed a proper deal",
+     "chip": {
+      "name": "Cosmos Osu AJ",
+      "title": "Real estate entrepreneur"
+     }
+    },
+    {
+     "headline": "Every month end, my wife brought her whole salary home and handed it ==to me.=="
+    },
+    {
+     "headline": "My wife and I planned every cedi and spent only ==what we needed to survive.=="
+    },
+    {
+     "headline": "People kept sending me job adverts, but my wife understood ==where we were going.=="
+    },
+    {
+     "headline": "After almost three years, I closed my first proper deal, and ==it finally paid off.=="
+    },
+    {
+     "headline": "Today she drives the car I bought, and we’ve paid for her second ==degree.=="
+    },
+    {
+     "headline": "Marry the person who believes in you ==before it works.==",
+     "tag": "The lesson"
+    }
+   ]
+  }
+ ],
+ "updatedAt": 1796312852288
+}

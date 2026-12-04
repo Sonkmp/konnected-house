@@ -1,0 +1,93 @@
+{
+ "2026-11-16-mon-quote": {
+  "title": "Quote card · Yoko Corbby-Gold",
+  "format": "quote",
+  "bgImg": null,
+  "bgDim": 0.55,
+  "date": "2026-12-06",
+  "day": "mon",
+  "status": "review",
+  "label": "",
+  "guest": "Yoko Corbby-Gold",
+  "theme": {},
+  "showCounter": false,
+  "caption": "\"Being vulnerable doesn't mean you're weak.\"\n\nYoko Corbby-Gold on Unbroken.\n\nMen, this one is for you. Tag a man who needs to hear it.\n\nWatch the full conversation on Unbroken Podcast: Your Husband Cheats… And You're Still Told to Submit?",
+  "photos": [
+   {
+    "id": "6dd9442baed44d9eb4bfd53d1338609d"
+   }
+  ],
+  "slides": [
+   {
+    "id": "bj0tpj3r",
+    "layout": "photo",
+    "textOnly": false,
+    "isCover": false,
+    "hideLabel": true,
+    "tag": "",
+    "headline": "Being vulnerable doesn't mean you're *weak*.",
+    "sub": "- Yoko Corbby-Gold, author",
+    "chip": {
+     "name": "",
+     "title": ""
+    },
+    "chipPos": "above",
+    "img": {
+     "id": "6dd9442baed44d9eb4bfd53d1338609d"
+    },
+    "fx": 0,
+    "fy": 0.26816287490794405,
+    "zoom": 1,
+    "img2": null,
+    "fx2": 0.5,
+    "fy2": 0.3,
+    "zoom2": 1,
+    "tag2": "",
+    "text2": "",
+    "num": "",
+    "handle": "@the.unbroken_podcast",
+    "bw": null,
+    "scale": 1.5,
+    "align": "center",
+    "font": "round",
+    "lh": 0.85,
+    "track": 0,
+    "fade": 1,
+    "fadeH": 0.64,
+    "shadow": 0,
+    "showLogo": true,
+    "arrow": false,
+    "arrowColor": null,
+    "coverArrow": false,
+    "boxColor": null,
+    "shadowColor": null,
+    "fadeColor": null,
+    "textPos": null,
+    "numAlpha": 0.22,
+    "numScale": 1,
+    "topFade": 0.55,
+    "hlStyle": "same",
+    "badge": "",
+    "badgeColor": null,
+    "badgePos": "above",
+    "bgImg": null,
+    "bgDim": null,
+    "weight": "700",
+    "caps": false,
+    "textColor": null,
+    "hiScale": 1,
+    "tpl": null,
+    "frame": false,
+    "frameColor": null,
+    "reelLabel": false,
+    "qTheme": "light",
+    "footMode": "cta",
+    "chipAY": -42,
+    "sharp": 0.51,
+    "chipAX": 126,
+    "textX": -11,
+    "textY": 2
+   }
+  ]
+ }
+}

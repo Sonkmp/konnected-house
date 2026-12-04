@@ -1,0 +1,68 @@
+{
+  "format": "carousel",
+  "topic": "Warren Buffett: build to compound",
+  "date": "2026-12-03",
+  "day": "thu",
+  "label": "Business lessons",
+  "guest": "Warren Buffett",
+  "versions": [
+    {
+      "title": "Warren Buffett: build to compound",
+      "note": "A timely tribute built around the business system Buffett left behind.",
+      "caption": "Warren Buffett’s story was never about one magic stock.\n\nHe started small, made mistakes, learned what a strong business looks like, and gave time room to work.\n\nThe important part for us is not copying an American billionaire’s exact moves. It is taking the principles seriously:\n\n- Start with what you understand.\n- Reinvest in things with real value.\n- Do not let pressure force a bad decision.\n- Give good work and good money decisions time to grow.\n\nBuffett had already handed Berkshire’s CEO role to Greg Abel in January 2026. The company did not end with him because he built systems, people and businesses meant to last.\n\nDon’t chase every quick win. Build to compound.",
+      "slides": [
+        {
+          "layout": "photo",
+          "isCover": true,
+          "headline": "Warren Buffett is gone. His business lessons are not.",
+          "sub": "He died on 1 December 2026, aged 96. Here is how he built Berkshire, one patient decision at a time."
+        },
+        {
+          "layout": "photo",
+          "headline": "It started with small hustles, not billions.",
+          "sub": "As a boy, he sold Coca-Cola and delivered newspapers. He learned early to earn, save and reinvest."
+        },
+        {
+          "layout": "photo",
+          "headline": "At 25, he started investing other people’s money.",
+          "sub": "In 1956, he opened an investment partnership. He looked for businesses selling below their real value."
+        },
+        {
+          "layout": "photo",
+          "headline": "Then he bought a struggling textile company.",
+          "sub": "Berkshire Hathaway was not the dream. He later used it to buy stronger businesses built to last."
+        },
+        {
+          "layout": "split",
+          "headline": "He turned insurance premiums into fuel.",
+          "sub": "Insurance customers pay before claims happen. Buffett invested that temporary cash, called *float*, for the long term."
+        },
+        {
+          "layout": "photo",
+          "headline": "Cheap was not enough. The business had to be strong.",
+          "sub": "Charlie Munger, Buffett’s longtime business partner, pushed him from weak bargains towards great businesses at sensible prices."
+        },
+        {
+          "layout": "photo",
+          "headline": "Berkshire bought businesses people would keep using.",
+          "sub": "See’s Candies, GEICO and BNSF. Different industries, same idea: durable demand and room to grow."
+        },
+        {
+          "layout": "photo",
+          "headline": "His real advantage was patience.",
+          "sub": "He did not need to act every day. He waited for what he understood, then held on when the business stayed strong."
+        },
+        {
+          "layout": "photo",
+          "headline": "Your lesson: build something that can outlast you.",
+          "sub": "Know your numbers. Reinvest wisely. Let time do the heavy work."
+        },
+        {
+          "layout": "cta",
+          "headline": "Don’t chase every quick win. Build to compound.",
+          "sub": "Save this for the day you feel pressured to rush."
+        }
+      ]
+    }
+  ]
+}

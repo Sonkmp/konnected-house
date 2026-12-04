@@ -389,7 +389,7 @@ const DAYS = {
        cta:"Comment *FULL* and we'll send you the episode."}
 };
 const DAY_ORDER = ["mon","tue","wed","thu","fri","sat","sun"];
-const LAYOUTS = {photo:"Photo + text", split:"Two stills", step:"Big number", cta:"Closing CTA"};
+const LAYOUTS = {photo:"Photo + text", split:"Two stills", step:"Big number", quiz:"True or false", trivia:"Quiz game", dodont:"Do & Don’t", paper:"Paper note", chat:"Couples chat", cta:"Closing CTA"};
 const STATUS = {draft:"Draft", ready:"Ready", posted:"Posted"};
 
 /* ---------- small utils ---------- */
@@ -451,7 +451,7 @@ function normPost(id, p){
   n.slides = (n.slides||[]).map(normSlide);
   return n;
 }
-const LOOK_KEYS = ["logoX","logoY","logoK","labelX","labelY","labelK","tpl","qTheme","footMode","reelLabel","hiScale","font","hlStyle","hlLast","weight","caps","textColor","scale","lh","track","boxColor","fade","fadeH","topFade","shadow","shadowColor","fadeColor","arrowColor","bw","align","textPos","numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2"];
+const LOOK_KEYS = ["logoX","logoY","logoK","labelX","labelY","labelK","tpl","design","tone","tone2","paper","qTheme","footMode","reelLabel","hiScale","font","hlStyle","hlLast","weight","caps","textColor","scale","lh","track","boxColor","fade","fadeH","topFade","shadow","shadowColor","fadeColor","arrowColor","bw","align","textPos","numAlpha","numScale","badgeColor","badgePos","dim","fade2","fadeH2","dim2"];
 // "Copy this slide's style to the middle slides" also copies the logo and arrow choices. Never the
 // layout, photos, their framing, the words or the guest chip: each slide keeps its own (Joseph, 2026-11-16).
 const FRAME_KEYS = ["showLogo", "arrow"];
@@ -663,6 +663,13 @@ function rr(ctx, x, y, w, h, r){
 function shadowOn(ctx, on){ on = on && SHADOW > 0; ctx.shadowColor = on ? hexA(SHADOW_C, Math.min(1, SHADOW*1.15)) : "transparent"; ctx.shadowBlur = on ? 14 + 30*SHADOW : 0; ctx.shadowOffsetY = on ? 2 + 2*SHADOW : 0; }
 
 function drawBase(ctx, t, x=0, y=0, w=W, h=H){
+  if (t.panel){
+    // a template's white or day-colour panel: flat, with a soft glow of the day colour top right
+    ctx.fillStyle = t.base; ctx.fillRect(x, y, w, h);
+    if (t.glow){ const g = ctx.createRadialGradient(x + w*.9, y + h*.06, 0, x + w*.9, y + h*.06, Math.max(w, h)*.8);
+      g.addColorStop(0, hexA(t.glow, lum(t.base) > .45 ? .07 : .13)); g.addColorStop(1, hexA(t.glow, 0)); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); }
+    return;
+  }
   if (t.bgImg){
     // custom background image, tinted with the background colour so text stays readable
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
@@ -803,9 +810,9 @@ function drawChip(ctx, c, x, y, align, t){
   tx += ctx.measureText(c.name).width;
   if (c.title){ ctx.font = "500 25px Montserrat, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.74)"; ctx.fillText("  ·  " + c.title, tx, y + 38); }
 }
-function drawArrow(ctx, cx, y){
+function drawArrow(ctx, cx, y, color){
   ctx.save(); shadowOn(ctx, false);
-  ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineWidth = 4.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = color || "rgba(255,255,255,.92)"; ctx.lineWidth = 4.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.beginPath(); ctx.moveTo(cx-74, y+10); ctx.bezierCurveTo(cx-34, y+26, cx+12, y-4, cx+70, y+8); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx+48, y-10); ctx.lineTo(cx+71, y+8); ctx.lineTo(cx+46, y+24); ctx.stroke();
   ctx.restore();
@@ -819,7 +826,7 @@ function measure(ctx, it){
     case "badge": return it.h = 66;
     case "chip": return it.h = 58;
     case "arrow": return it.h = 30;
-    case "num": return it.h = it.size * 0.74;
+    case "num": return it.h = it.style === "badge" ? it.size : it.size * 0.74;
     case "logo": return it.h;
     case "rich": it.L = layoutRich(ctx, it.text, it.size, it.weight, it.maxW, it.lh, it.fam, it.track, it.upper); return it.h = it.L.h;
   }
@@ -843,14 +850,26 @@ function drawStack(ctx, items, top, align, x0, t, shadow){
       case "tag": ctx.font = "700 24px Montserrat, system-ui, sans-serif"; ctx.fillStyle = it.color || t.hi; spaced(ctx, it.text.toUpperCase(), x0, y + 22, 4.5, align); break;
       case "pill": shadowOn(ctx, false); drawPill(ctx, it.text.toUpperCase(), x0, y, {fill:t.accent, color:t.ink, size:19, h:46, align}); break;
       case "chip": drawChip(ctx, it.chip, x0, y, align, t); break;
-      case "arrow": drawArrow(ctx, align === "center" ? x0 : x0 + 74, y); break;
-      case "num": shadowOn(ctx, false); ctx.globalAlpha = clamp(it.alpha ?? 1, 0, 1); ctx.font = `900 ${Math.round(it.size)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = t.accent;
-        ctx.textAlign = "left"; ctx.fillText(it.text, align === "center" ? x0 - ctx.measureText(it.text).width/2 : x0 - it.size*0.03, y + it.size*0.74); ctx.globalAlpha = 1; break;
-      case "logo": if (LOGO.complete && LOGO.naturalWidth){ const w = it.h * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LOGO, align === "center" ? x0 - w/2 : x0, y, w, it.h); } break;
+      case "arrow": drawArrow(ctx, align === "center" ? x0 : x0 + 74, y, PANEL && PANEL.ink); break;
+      case "num": shadowOn(ctx, false);
+        if (it.style === "badge"){   // template "Number badge": the number in a day-colour circle
+          const d = it.h, cx = align === "center" ? x0 : x0 + d/2;
+          ctx.beginPath(); ctx.arc(cx, y + d/2, d/2, 0, Math.PI*2); ctx.fillStyle = t.accent; ctx.fill();
+          ctx.font = `900 ${Math.round(d*.46)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = t.ink; ctx.textAlign = "center";
+          ctx.fillText(it.text, cx, y + d/2 + d*.165); ctx.textAlign = "left"; break;
+        }
+        ctx.globalAlpha = clamp(it.style === "outline" ? (it.alpha ?? 1) * 3 : it.alpha ?? 1, 0, 1); ctx.font = `900 ${Math.round(it.size)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = t.accent;
+        ctx.textAlign = "left";
+        if (it.style === "outline"){ ctx.strokeStyle = t.accent; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.strokeText(it.text, align === "center" ? x0 - ctx.measureText(it.text).width/2 : x0 - it.size*0.03, y + it.size*0.74); }
+        else ctx.fillText(it.text, align === "center" ? x0 - ctx.measureText(it.text).width/2 : x0 - it.size*0.03, y + it.size*0.74);
+        ctx.globalAlpha = 1; break;
+      case "logo": if (LOGO.complete && LOGO.naturalWidth){ const w = it.h * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(PANEL && PANEL.light ? inked(LOGO, PANEL.ink) : LOGO, align === "center" ? x0 - w/2 : x0, y, w, it.h); } break;
       case "rich": {
         // above half strength, stack the shadow so the slider really reaches a solid dark halo
         const passes = shadow ? (SHADOW > .85 ? 3 : SHADOW > .5 ? 2 : 1) : 1;
-        for (let k = 0; k < passes; k++) drawRich(ctx, it.L, y, align, x0, it.color || "#fff", it.hi || t.hi, it.box || t.box);
+        // on a template's panel the white small line takes the panel's ink
+        const col = PANEL && /^rgba\(255,255,255/.test(it.color || "") ? PANEL.sub : it.color || "#fff";
+        for (let k = 0; k < passes; k++) drawRich(ctx, it.L, y, align, x0, col, it.hi || t.hi, it.box || t.box);
         break;
       }
       case "badge": shadowOn(ctx, false); drawPill(ctx, it.text.toUpperCase(), x0, y, {fill:it.fill, color:inkFor(it.fill), size:30, h:66, padX:30, sp:3, align}); break;
@@ -922,7 +941,8 @@ function drawStepLayout(ctx, p, s, t){
   const sc = s.scale || 1, items = [];
   if (s.badge && (s.badgePos || "above") === "above") items.push({k:"badge", text:s.badge, fill:s.badgeColor || t.accent, gap:0});
   if (s.tag) items.push({k:"tag", text:s.tag, gap:26});
-  if (s.num) items.push({k:"num", text:s.num, size:400*(s.numScale || 1), alpha: s.numAlpha ?? .22, gap: s.tag ? 26 : 0});
+  const nst = designed(s) ? shapeOf(s) : null;   // template: "badge" or "outline" number
+  if (s.num) items.push({k:"num", text:s.num, size:(nst === "badge" ? 168 : 400)*(s.numScale || 1), alpha: s.numAlpha ?? .22, style: nst, gap: s.tag ? 26 : 0});
   if (s.headline) items.push(headItem(s, s.headline, 64*sc, 700, W - 2*M, 44));
   if (s.sub) items.push({k:"rich", text:s.sub, size:30*sc, weight:500, maxW:W-2*M, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:24});
   if (items.length) items[0].gap = 0;
@@ -930,6 +950,7 @@ function drawStepLayout(ctx, p, s, t){
   drawStack(ctx, items, H - SAFE_B - 20 - total, "left", M, t, !!img);
 }
 function drawCtaLayout(ctx, p, s, t){
+  const mock = shapeOf(s); if (mock) return drawCtaMock(ctx, p, s, t, mock);   // YouTube / Subscribe / Instagram / TikTok mock-ups
   const img = s.textOnly ? null : getImg(s.img);
   drawBase(ctx, t);
   if (img){ drawCover(ctx, img, 0, 0, W, H, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.fillStyle = hexA(t.fade, Math.min(1, .84*(s.fade ?? 1))); ctx.fillRect(0, 0, W, H); }
@@ -982,6 +1003,1177 @@ function drawHalf(ctx, p, s, t, which){
 function drawSplitLayout(ctx, p, s, t){
   drawHalf(ctx, p, s, t, 1); drawHalf(ctx, p, s, t, 2);
   ctx.fillStyle = t.base; ctx.fillRect(0, H/2 - 3, W, 6);
+}
+/* ---------- True or false (Joseph, 2026-12-01) ----------
+   layout "quiz". slide.quiz = "title": the big TRUE OR FALSE? with the topic under it; unset: a question,
+   the statement on a glass card over a card with the two options; "answers": the closing ask, one numbered
+   box per question so people type their answers in order in the comments. optA / optB rename the options
+   (Myth / Fact, say); a slide without its own takes them from the first slide in the post that has them. */
+const QUIZ_KINDS = [["title", "Title"], ["", "Question"], ["answers", "Answers ask"]];
+const quizQs = p => p.slides.filter(x => x.layout === "quiz" && !x.quiz);
+const quizOpt = (p, s, k) => String(s[k] || (p.slides.find(x => x.layout === "quiz" && x[k]) || {})[k] || (k === "optA" ? "True" : "False")).trim();
+const readable = (cs, bg, min) => cs.find(c => contrast(c, bg) >= min) || inkFor(bg);
+function drawQuizLayout(ctx, p, s, t){
+  const img = s.textOnly ? null : getImg(s.img);
+  drawBase(ctx, t);
+  // a photo sits behind the cards, darkened (the Fade slider: 100% = 60%, the most is 92%)
+  if (img){ drawCover(ctx, img, 0, 0, W, H, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.fillStyle = hexA(t.fade, Math.min(.92, .6*(s.fade ?? 1))); ctx.fillRect(0, 0, W, H); }
+  const T0 = themeOf(p), ink = s.textColor || "#FFFFFF", sc = s.scale || 1, cw = W - 2*M;
+  // the options card is white (the day's dark base on a white page); its letters and tabs take a colour that reads on it
+  const card = PANEL && PANEL.light ? T0.base : "#FFFFFF", mark = readable([T0.accent, T0.base], card, 3);
+  const glass = (x, y, w, h, r) => { rr(ctx, x, y, w, h, r); ctx.fillStyle = hexA(ink, .08); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = hexA(ink, .34); ctx.stroke(); };
+  const A = quizOpt(p, s, "optA"), B = quizOpt(p, s, "optB");
+  shadowOn(ctx, false);
+  if (s.quiz === "title"){
+    let big = 236*sc; const w1 = A.toUpperCase(), w2 = B.toUpperCase() + "?";
+    ctx.font = `900 ${big}px Montserrat, system-ui, sans-serif`;
+    big *= Math.min(1, cw / Math.max(ctx.measureText(w1).width, ctx.measureText(w2).width));
+    const items = [];
+    if (s.headline) items.push(headItem(s, s.headline, 54*sc, 700, cw - 40, 0));
+    if (s.sub) items.push({k:"rich", text:s.sub, size:30*sc, weight:500, maxW:cw - 80, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:24});
+    if (s.coverArrow !== false) items.push({k:"arrow", gap:44});
+    if (items.length) items[0].gap = 0;
+    const cap = big*.72, gap = big*.36, wordsH = cap*2 + gap, below = items.length ? 96 + stackHeight(ctx, items) : 0;
+    const y = Math.max(190, (H - wordsH - below)/2 + 10), mid = y + cap + gap/2;
+    shadowOn(ctx, !!img); ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.font = `900 ${Math.round(big)}px Montserrat, system-ui, sans-serif`;
+    ctx.fillText(w1, W/2, y + cap); ctx.fillText(w2, W/2, y + wordsH);
+    shadowOn(ctx, false);
+    // the OR disc between the two words, ringed in the background colour
+    const r = Math.round(58*Math.min(1, big/236));
+    ctx.beginPath(); ctx.arc(W/2, mid, r, 0, Math.PI*2); ctx.fillStyle = t.accent; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = t.fade; ctx.stroke();
+    ctx.font = `800 ${Math.round(r*.74)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = t.ink; ctx.fillText("OR", W/2, mid + r*.26);
+    ctx.textAlign = "left";
+    // three short sparks either side of the disc, bursting outward
+    ctx.font = `900 ${Math.round(big)}px Montserrat, system-ui, sans-serif`;
+    const out = Math.min(W/2 - M/2 - 40, Math.max(ctx.measureText(w1).width, ctx.measureText(w2).width)/2 - 10);
+    ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.strokeStyle = t.hi;
+    [-1, 1].forEach(sd => [-.75, 0, .75].forEach(a => {
+      const dx = Math.cos(a)*sd, dy = Math.sin(a), ox = W/2 + sd*(out - 30);
+      ctx.beginPath(); ctx.moveTo(ox + dx*30, mid + dy*30); ctx.lineTo(ox + dx*62, mid + dy*62); ctx.stroke();
+    }));
+    if (items.length) drawStack(ctx, items, y + wordsH + 96, "center", W/2, t, !!img);
+    return;
+  }
+  if (s.quiz === "answers"){
+    const n = Math.max(1, quizQs(p).length), per = n <= 6 ? n : Math.ceil(n/2), rows = Math.ceil(n/per);
+    const gx = 26, bw = Math.min(150, (cw - (per - 1)*gx) / per), bh = Math.round(bw*1.1), rowGap = 64;
+    const items = [];
+    if (s.headline) items.push(headItem(s, s.headline, 68*sc, 800, cw - 40, 0));
+    const after = [];
+    if (s.sub) after.push({k:"rich", text:s.sub, size:30*sc, weight:500, maxW:cw - 80, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0});
+    const hh = items.length ? stackHeight(ctx, items) : 0, boxes = rows*bh + (rows - 1)*rowGap + 30, ah = after.length ? stackHeight(ctx, after) : 0;
+    const total = hh + (hh ? 110 : 0) + boxes + (ah ? 70 + ah : 0);
+    const y = Math.max(200, (H - total)/2 - 10);
+    if (items.length) drawStack(ctx, items, y, "center", W/2, t, !!img);
+    const by = y + hh + (hh ? 110 : 0) + 30, tf = `${A[0] || "T"}/${B[0] || "F"}`.toUpperCase();
+    for (let i = 0; i < n; i++){
+      const row = Math.floor(i / per), inRow = Math.min(per, n - row*per), x0 = W/2 - (inRow*bw + (inRow - 1)*gx)/2;
+      const x = x0 + (i - row*per)*(bw + gx), yy = by + row*(bh + rowGap);
+      glass(x, yy, bw, bh, 26);
+      ctx.font = `800 ${Math.round(bw*.27)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = hexA(ink, .32); ctx.textAlign = "center";
+      ctx.fillText(tf, x + bw/2, yy + bh/2 + bw*.14);
+      ctx.beginPath(); ctx.arc(x + bw/2, yy, 27, 0, Math.PI*2); ctx.fillStyle = t.accent; ctx.fill();
+      ctx.font = "800 26px Montserrat, system-ui, sans-serif"; ctx.fillStyle = t.ink; ctx.fillText(String(i + 1), x + bw/2, yy + 9.5);
+      ctx.textAlign = "left";
+    }
+    if (after.length) drawStack(ctx, after, by + boxes - 30 + 70, "center", W/2, t, !!img);
+    if (s.handle){ ctx.font = "700 28px Montserrat, system-ui, sans-serif"; ctx.fillStyle = t.hi; spaced(ctx, s.handle, W/2, H - SAFE_B - 20, 2, "center"); }
+    return;
+  }
+  // a question
+  const qn = quizQs(p).findIndex(x => x.id === s.id) + 1 || 1, label = (s.tag || `Question ${qn}`).toUpperCase(), pad = 60;
+  const q = s.headline ? [headItem(s, s.headline, 54*sc, 700, cw - 2*pad, 0)] : [];
+  const qh = q.length ? stackHeight(ctx, q) : 0, qH = Math.max(240, qh + 2*pad + 24);
+  const rowH = 136, oH = 30 + 24 + rowH*2 + 24, between = 104;
+  const hint = s.sub ? [{k:"rich", text:s.sub, size:28*sc, weight:500, maxW:cw, lh:1.2*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0}] : [];
+  const hh = hint.length ? 64 + stackHeight(ctx, hint) : 0, total = 30 + qH + between + oH + hh;
+  const cy = Math.max(200, 180 + (H - 150 - 180 - total)/2) + 30;
+  glass(M, cy, cw, qH, 44);
+  if (q.length) drawStack(ctx, q, cy + (qH - qh)/2, "center", W/2, t, false);
+  drawPill(ctx, label, W - M - 44, cy - 30, {fill:card, color:mark, size:24, h:60, padX:30, sp:2.5, align:"right"});
+  const oy = cy + qH + between;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 14;
+  rr(ctx, M, oy, cw, oH, 44); ctx.fillStyle = card; ctx.fill(); ctx.restore();
+  drawPill(ctx, "OPTIONS", M + 44, oy - 30, {fill:mark, color:inkFor(mark), size:24, h:60, padX:30, sp:2.5});
+  const cardInk = inkFor(card);
+  [A, B].forEach((o, i) => {
+    const my = oy + 30 + 24 + rowH*(i + .5), cx = M + 64 + 40;
+    ctx.beginPath(); ctx.arc(cx, my, 40, 0, Math.PI*2); ctx.fillStyle = mark; ctx.fill();
+    ctx.font = "800 38px Montserrat, system-ui, sans-serif"; ctx.fillStyle = inkFor(mark); ctx.textAlign = "center"; ctx.fillText(i ? "B" : "A", cx, my + 13.5);
+    ctx.textAlign = "left";
+    let fs = 46; ctx.font = `600 ${fs}px Montserrat, system-ui, sans-serif`;
+    const room = M + cw - 64 - (cx + 40 + 36), ow = ctx.measureText(o).width; if (ow > room){ fs *= room / ow; ctx.font = `600 ${Math.round(fs)}px Montserrat, system-ui, sans-serif`; }
+    ctx.fillStyle = cardInk; ctx.fillText(o, cx + 40 + 36, my + fs*.35);
+    if (!i){ ctx.beginPath(); ctx.moveTo(M + 64, oy + 54 + rowH); ctx.lineTo(M + cw - 64, oy + 54 + rowH); ctx.lineWidth = 2; ctx.strokeStyle = hexA(mark, .35); ctx.stroke(); }
+  });
+  if (hint.length) drawStack(ctx, hint, oy + oH + 64, "center", W/2, t, !!img);
+}
+/* ---------- Do & Don't, Paper note and Couples chat (Joseph, 2026-12-01) ----------
+   "dodont": a Don't half over a Do half. tag / headline = the Don't word and its line, tag2 / text2 = the Do
+   word and its line. "paper": the words on a sheet of paper (spiral holes, or a scalloped top with design
+   "scallop") over a day-colour sheet: tag at the top, headline, sub as the paragraph, the guest chip's name
+   and title at the bottom, the badge in a circle on the corner. "chat": a phone. The headline is the
+   conversation, one "Name: message" per line, the first name on the left; tag = the chat's name, sub = the
+   time line. Design "lock" makes it a lock screen: tag = the time, sub = the date, each line a notification.
+   The sheet and the phone screen take slide.paper (cream unless picked). A photo goes behind, darkened. */
+const CREAM = "#F6F1EA", SHEETED = ["paper", "chat"];
+const sheetOf = s => s.paper || CREAM;
+function darkPhoto(ctx, p, s, t){
+  const img = s.textOnly ? null : getImg(s.img); if (!img) return null;
+  drawCover(ctx, img, 0, 0, W, H, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1));
+  ctx.fillStyle = hexA(t.fade, Math.min(.92, .6*(s.fade ?? 1))); ctx.fillRect(0, 0, W, H);
+  return img;
+}
+// a round tick or cross
+function markIcon(ctx, good, cx, cy, r, fill, ink){
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); } else { ctx.lineWidth = r*.1; ctx.strokeStyle = ink; ctx.stroke(); }
+  const k = r*.36; ctx.lineWidth = r*.15; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ink; ctx.beginPath();
+  if (good){ ctx.moveTo(cx - k, cy + k*.05); ctx.lineTo(cx - k*.2, cy + k*.8); ctx.lineTo(cx + k*1.05, cy - k*.75); }
+  else { ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k); ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k); }
+  ctx.stroke();
+}
+function drawDoDontLayout(ctx, p, s, t){
+  drawBase(ctx, t); const img = darkPhoto(ctx, p, s, t);
+  const ink = s.textColor || "#FFFFFF", sc = s.scale || 1, cw = W - 2*M, mid = H/2 + 20;
+  const half = (word, text, key, good, y0, y1) => {
+    const big = 164*sc, r = big*.33, items = text ? [headItem(s, text, 64*sc, 700, cw, 0)] : [];
+    const th = items.length ? stackHeight(ctx, items) : 0, h = big*.74 + (th ? 48 + th : 0), top = y0 + Math.max(0, (y1 - y0 - h)/2);
+    shadowOn(ctx, false); markIcon(ctx, good, M + r, top + big*.37, r, good ? t.accent : null, good ? t.ink : ink);
+    shadowOn(ctx, !!img); ctx.font = `900 ${Math.round(big)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = good ? t.hi : ink; ctx.textAlign = "left";
+    ctx.fillText(word, M + 2*r + 32, top + big*.74); shadowOn(ctx, false);
+    if (TXT) TXT.key = key;
+    if (items.length) drawStack(ctx, items, top + big*.74 + 48, "left", M, t, !!img);
+  };
+  half(String(s.tag || "").trim() || "Don’t", s.headline, "text", false, 170, mid - 50);
+  ctx.beginPath(); ctx.moveTo(M, mid); ctx.lineTo(W - M, mid); ctx.lineWidth = 3; ctx.strokeStyle = hexA(ink, .28); ctx.stroke();
+  half(String(s.tag2 || "").trim() || "Do", s.text2, "text2", true, mid + 50, H - SAFE_B + 20);
+}
+// a sheet of paper: spiral holes along the top (filled even-odd, so what is behind shows through) or a scalloped top
+function sheetPath(ctx, x, y, w, h, kind){
+  ctx.beginPath();
+  if (kind === "scallop"){
+    const n = 8, b = w / n, r = b*.32;
+    ctx.moveTo(x, y);
+    for (let i = 0; i < n; i++){ const cx = x + b*(i + .5); ctx.lineTo(cx - r, y); ctx.arc(cx, y, r, Math.PI, 0, true); }
+    ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); return;
+  }
+  ctx.rect(x, y, w, h);
+  for (let cx = x + 40; cx < x + w - 28; cx += 54){ ctx.moveTo(cx + 14, y + 36); ctx.arc(cx, y + 36, 14, 0, Math.PI*2); }
+}
+function turned(ctx, cx, cy, deg, fn){ ctx.save(); ctx.translate(cx, cy); ctx.rotate(deg*Math.PI/180); ctx.translate(-cx, -cy); try { fn(); } finally { ctx.restore(); } }
+function drawPaperLayout(ctx, p, s, t){
+  drawBase(ctx, t); darkPhoto(ctx, p, s, t);
+  const T0 = themeOf(p), paper = sheetOf(s), ink = contrast("#1B1D26", paper) >= 4.5 ? "#1B1D26" : inkFor(paper);
+  const hi = readable([T0.hi, T0.accent, mix(T0.accent, ink, .35), T0.base], paper, 2.4), tt = {...t, hi, box: hi};
+  const kind = shapeOf(s) === "scallop" ? "scallop" : "spiral", x = 132, y = 262, w = W - 264, h = 1010, cx = x + w/2, cy = y + h/2;
+  shadowOn(ctx, false);
+  turned(ctx, cx, cy, 3, () => { sheetPath(ctx, x + 26, y - 24, w, h, kind); ctx.fillStyle = t.accent; ctx.fill("evenodd"); });
+  turned(ctx, cx, cy, -1.6, () => {
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+    sheetPath(ctx, x, y, w, h, kind); ctx.fillStyle = paper; ctx.fill("evenodd"); ctx.restore();
+    const pad = 80, x0 = x + pad, cwp = w - 2*pad, name = s.chip && String(s.chip.name || "").trim(), title = s.chip && String(s.chip.title || "").trim();
+    let y0 = y + (kind === "scallop" ? 150 : 128);
+    if (s.tag){
+      ctx.fillStyle = hi; const d = 11; ctx.beginPath(); ctx.moveTo(x0 + d, y0 + 6); ctx.lineTo(x0 + 2*d, y0 + 6 + d); ctx.lineTo(x0 + d, y0 + 6 + 2*d); ctx.lineTo(x0, y0 + 6 + d); ctx.fill();
+      ctx.font = "700 34px Montserrat, system-ui, sans-serif"; ctx.fillStyle = ink; ctx.fillText(s.tag, x0 + 2*d + 18, y0 + 6 + d + 12);
+      y0 += 92;
+    }
+    const nameH = (name ? 50 : 0) + (title ? 40 : 0), room = y + h - (nameH ? 96 + nameH : 70) - y0;
+    const mk = k => {
+      const it = [];
+      if (s.headline) it.push({...headItem(s, s.headline, 80*k, 800, cwp, 0), color: ink});
+      if (s.sub) it.push({k:"rich", text:s.sub, size:34*k, weight:500, maxW:cwp, lh:1.3*(s.lh||1), color:hexA(ink, .84), gap: it.length ? 44*k : 0});
+      return it;
+    };
+    let k = s.scale || 1, items = mk(k);
+    while (items.length && stackHeight(ctx, items) > room && k > .45){ k *= .93; items = mk(k); }
+    if (items.length) drawStack(ctx, items, y0, "left", x0, tt, false);
+    let ny = y + h - 84 - (title ? 40 : 0);
+    if (name){ ctx.font = "800 44px Montserrat, system-ui, sans-serif"; ctx.fillStyle = ink; ctx.fillText(name, x0, ny); ny += 44; }
+    if (title){ ctx.font = "500 28px Montserrat, system-ui, sans-serif"; ctx.fillStyle = hexA(ink, .7); ctx.fillText(title, x0, ny); }
+    if (s.badge && s.badgePos !== "top-left"){
+      const r = 82, bx = x + w - 62, by = y + 12, fill = mix(T0.accent, paper, .7), txt = s.badge.toUpperCase();
+      ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI*2); ctx.fillStyle = fill; ctx.fill();
+      ctx.font = "800 34px Montserrat, system-ui, sans-serif"; const fs = Math.min(34, 34 * (r*1.6) / Math.max(1, ctx.measureText(txt).width));
+      ctx.font = `800 ${Math.round(fs)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = inkFor(fill); ctx.textAlign = "center"; ctx.fillText(txt, bx, by + fs*.36); ctx.textAlign = "left";
+    }
+  });
+}
+/* the conversation: "Name: message" per line; a line without a name answers the line before it */
+function chatLines(text){
+  const out = []; let left = null, side = 1;
+  String(text || "").split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+    const m = l.match(/^([^:*=]{1,24}):\s+(.+)$/), who = m ? m[1].trim() : "";
+    if (who && left === null) left = who;
+    side = who ? (who === left ? 0 : 1) : 1 - side;
+    out.push({who, msg: m ? m[2] : l, side});
+  });
+  return out;
+}
+function heart(ctx, cx, cy, r, fill){
+  ctx.beginPath(); ctx.moveTo(cx, cy + r*.85);
+  ctx.bezierCurveTo(cx - r*1.3, cy + r*.05, cx - r*.75, cy - r*.95, cx, cy - r*.35);
+  ctx.bezierCurveTo(cx + r*.75, cy - r*.95, cx + r*1.3, cy + r*.05, cx, cy + r*.85);
+  ctx.fillStyle = fill; ctx.fill();
+}
+function drawChatLayout(ctx, p, s, t){
+  drawBase(ctx, t); const img = darkPhoto(ctx, p, s, t);
+  const T0 = themeOf(p), bg = PANEL ? PANEL.fill : t.base, line = img ? "#FFFFFF" : inkFor(bg), sc = s.scale || 1;
+  shadowOn(ctx, false);
+  if (!img){   // a faint grid behind the phone
+    ctx.beginPath(); for (let g = 36; g < W; g += 72){ ctx.moveTo(g, 0); ctx.lineTo(g, H); } for (let g = 36; g < H; g += 72){ ctx.moveTo(0, g); ctx.lineTo(W, g); }
+    ctx.lineWidth = 2; ctx.strokeStyle = hexA(line, .07); ctx.stroke();
+  }
+  const px = 160, py = 226, pw = W - 2*px, ph = H - py + 90, bz = 16, scr = sheetOf(s), BODY = "#111217";
+  ctx.fillStyle = BODY; [[px - 9, py + 250, 70], [px - 9, py + 350, 120], [px + pw - 3, py + 320, 150]].forEach(([bx, by, bh]) => { rr(ctx, bx, by, 12, bh, 5); ctx.fill(); });
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; rr(ctx, px, py, pw, ph, 100); ctx.fillStyle = BODY; ctx.fill(); ctx.restore();
+  rr(ctx, px, py, pw, ph, 100); ctx.lineWidth = 3; ctx.strokeStyle = hexA(line, .28); ctx.stroke();
+  const sx = px + bz, sy = py + bz, sw = pw - 2*bz, bot = H - 26;
+  ctx.save(); rr(ctx, sx, sy, sw, ph - 2*bz, 84); ctx.fillStyle = scr; ctx.fill(); ctx.clip();
+  rr(ctx, W/2 - 116, sy + 24, 232, 56, 28); ctx.fillStyle = BODY; ctx.fill();
+  const ink = contrast("#111318", scr) >= 4.5 ? "#111318" : "#FFFFFF", soft = hexA(ink, .5);
+  const mine = readable([T0.accent, T0.base], scr, 1.6), mineInk = inkFor(mine), theirs = mix(scr, ink, .08);
+  const hiOn = f => readable([T0.hi, T0.accent, mix(T0.accent, ink, .35), T0.base], f, 2.4);
+  const msgs = chatLines(s.headline);
+  if (shapeOf(s) === "lock"){
+    // the lock screen: padlock, date, the big time, then one notification per line
+    const lx = W/2, ly = sy + 140; ctx.fillStyle = ink; rr(ctx, lx - 17, ly, 34, 27, 5); ctx.fill();
+    ctx.beginPath(); ctx.arc(lx, ly, 11, Math.PI, 0); ctx.lineWidth = 5; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillStyle = ink;
+    if (s.sub){ ctx.font = `500 ${Math.round(40*sc)}px Montserrat, system-ui, sans-serif`; ctx.fillText(s.sub, W/2, sy + 245); }
+    ctx.font = `800 ${Math.round(190*sc)}px Montserrat, system-ui, sans-serif`; ctx.fillText(String(s.tag || "").trim() || "21:14", W/2, sy + 245 + 40 + 150*sc);
+    ctx.textAlign = "left";
+    const top0 = sy + 245 + 40 + 150*sc + 110, cx0 = sx + 34, cwid = sw - 68, pad = 30, icon = 92, AGO = ["now", "2m ago", "5m ago", "9m ago", "14m ago", "20m ago", "26m ago", "31m ago"];
+    const cards = k => msgs.map(m => {
+      const L = layoutRich(ctx, m.msg, 38*k, 500, cwid - 2*pad - icon - 28, 1.05, "sans", 0, false);
+      return {m, L, h: Math.max(icon, 50*k + 8 + L.h) + 2*pad};
+    });
+    let k = sc, list = cards(k);
+    const fit = l => l.reduce((a, c) => a + c.h + 26, 0) <= bot - 40 - top0;
+    while (!fit(list) && k > .5){ k *= .92; list = cards(k); }
+    let y = top0;
+    list.forEach((c, i) => {
+      rr(ctx, cx0, y, cwid, c.h, 42); ctx.fillStyle = scr; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = ink; ctx.stroke();
+      rr(ctx, cx0 + pad, y + pad, icon, icon, 24); ctx.fillStyle = mine; ctx.fill(); heart(ctx, cx0 + pad + icon/2, y + pad + icon/2 + 2, icon*.26, mineInk);
+      const tx = cx0 + pad + icon + 28;
+      ctx.font = `700 ${Math.round(40*k)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = ink; ctx.fillText(c.m.who || (c.m.side ? "Message" : "Reminder"), tx, y + pad + 34*k);
+      ctx.font = `500 ${Math.round(24*k)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = hexA(hiOn(scr), .9); ctx.textAlign = "right"; ctx.fillText(AGO[i] || "", cx0 + cwid - pad, y + pad + 30*k); ctx.textAlign = "left";
+      drawRich(ctx, c.L, y + pad + 50*k + 8, "left", tx, ink, hiOn(scr), hiOn(scr));
+      y += c.h + 26;
+    });
+    ctx.restore(); return;
+  }
+  // the chat: who it is with, the time line, then the bubbles
+  const ay = sy + 150; ctx.beginPath(); ctx.arc(W/2, ay, 40, 0, Math.PI*2); ctx.fillStyle = mine; ctx.fill(); heart(ctx, W/2, ay + 2, 15, mineInk);
+  ctx.font = "700 32px Montserrat, system-ui, sans-serif"; ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.fillText(String(s.tag || "").trim() || "Us", W/2, ay + 88);
+  ctx.textAlign = "left"; ctx.fillStyle = hexA(ink, .1); ctx.fillRect(sx, ay + 122, sw, 2);
+  let y = ay + 160;
+  if (s.sub){ ctx.font = "600 25px Montserrat, system-ui, sans-serif"; ctx.fillStyle = soft; ctx.textAlign = "center"; ctx.fillText(s.sub, W/2, y + 22); ctx.textAlign = "left"; y += 62; }
+  const padX = 34, padY = 24, maxB = sw*.76, x0 = sx + 34, x1 = sx + sw - 34;
+  const bubbles = k => msgs.map((m, i) => {
+    const L = layoutRich(ctx, m.msg, 44*k, 500, maxB - 2*padX, 1.02, "sans", 0, false), first = !i || msgs[i - 1].side !== m.side;
+    const named = !!m.who && msgs.findIndex(x => x.side === m.side) === i;   // each name once, over its first bubble
+    return {m, L, w: Math.max(...L.lines.map(l => l.w), 0) + 2*padX, h: L.h + 2*padY, first, named, last: i === msgs.length - 1 || msgs[i + 1].side !== m.side, k};
+  });
+  const height = l => l.reduce((a, b) => a + b.h + (b.first ? (b.named ? 44 : 0) + 22 : 10), 0);
+  let k = sc, list = bubbles(k);
+  while (height(list) > bot - 60 - y && k > .45){ k *= .92; list = bubbles(k); }
+  list.forEach(b => {
+    y += b.first ? 22 : 10;
+    const right = b.m.side === 1, bx = right ? x1 - b.w : x0;
+    if (b.named){ ctx.font = `700 ${Math.round(26*b.k)}px Montserrat, system-ui, sans-serif`; ctx.fillStyle = soft; ctx.textAlign = right ? "right" : "left"; ctx.fillText(b.m.who, right ? x1 - 8 : x0 + 8, y + 26); ctx.textAlign = "left"; y += 44; }
+    const R = 34, tail = b.last ? 10 : R;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, y, b.w, b.h, right ? [R, R, tail, R] : [R, R, R, tail]); else rr(ctx, bx, y, b.w, b.h, R);
+    const fill = right ? mine : theirs, fInk = right ? mineInk : ink, fHi = right ? mineInk : hiOn(theirs);
+    ctx.fillStyle = fill; ctx.fill();
+    drawRich(ctx, b.L, y + padY, "left", bx + padX, fInk, fHi, fHi);
+    y += b.h;
+  });
+  ctx.restore();
+}
+/* ---------- Quiz game (Joseph, 2026-12-01) ----------
+   layout "trivia": multiple choice, for series like Konnected Trivia, Let's play the Money Game and How well do
+   you know your spouse? slide.mc picks the slide:
+   "title"   tag and tag2 = the two parts of the series name, headline = the topic, sub = a small line
+   unset     a question: tag = its label (else "Question n"), headline = the question, opts = up to four options,
+             one per line (A-D), ans = the right letter (shown only on the reveal), badge = points; a photo sits
+             in a circle above the question (guess the guest)
+   "answers" the ask to comment the answers in order, one numbered box per question
+   "reveal"  every question's right answer
+   "score"   score bands from opts, one per line ("8-10: Soulmates")
+   design: unset = quiz bubbles, "tilt" = a tilted card, "panel" = bold panel (options as dark pills on a
+   day-colour panel), "speech" = everything inside one big cream speech bubble. */
+const MC_KINDS = [["title", "Title"], ["", "Question"], ["answers", "Answers ask"], ["reveal", "Answers reveal"], ["score", "Score guide"]];
+const MC_PRESETS = [
+  {key: "trivia", name: "Konnected Trivia", ub: false, set: {tag: "Konnected", tag2: "Trivia!", design: null}},
+  {key: "money", name: "Let’s play the Money Game", ub: false, set: {tag: "Let’s play the", tag2: "Money Game", design: "panel"}},
+  {key: "spouse", name: "How well do you know your spouse?", ub: true, set: {tag: "How well do you know", tag2: "your spouse?", design: "speech"}},
+  {key: "ubtrivia", name: "Unbroken Trivia", ub: true, set: {tag: "Unbroken", tag2: "Trivia!", design: "tilt"}}
+];
+const ubStudio = () => /unbroken/.test(S().handle);
+const mcQs = p => p.slides.filter(x => x.layout === "trivia" && !x.mc);
+const mcOpts = s => String(s.opts || "").split("\n").map(x => x.trim()).filter(Boolean).slice(0, 4);
+const mcFont = (w, px) => `${w} ${Math.round(px)}px Montserrat, system-ui, sans-serif`;
+const mcLabel = (p, s) => String(s.tag || "").trim() || `Question ${mcQs(p).findIndex(x => x.id === s.id) + 1 || 1}`;
+// rows for the reveal (each question's right answer) and the score guide (the bands)
+function mcRows(p, s, kind){
+  if (kind === "reveal") return mcQs(p).map((q, i) => { const o = mcOpts(q), k = q.ans ? "ABCD".indexOf(q.ans) : -1; return {cap: String(i + 1), lead: k >= 0 ? q.ans : "?", text: k >= 0 ? (o[k] || "") : "No answer picked yet"}; });
+  return mcOpts(s).map(l => { const m = l.match(/^([^:]{1,14}):\s*(.+)$/); return {cap: m ? m[1].trim() : "", lead: "", text: m ? m[2] : l}; });
+}
+// a rounded speech bubble; tail -1 = bottom left, 1 = bottom right
+function speech(ctx, x, y, w, h, r, fill, tail){
+  rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+  if (tail){ const tx = tail < 0 ? x + w*.24 : x + w*.76; ctx.beginPath(); ctx.moveTo(tx - 24, y + h - 6); ctx.lineTo(tx + 24, y + h - 6); ctx.lineTo(tx + tail*14, y + h + 38); ctx.closePath(); ctx.fill(); }
+}
+function sparks(ctx, x, y, color, dir){
+  ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.strokeStyle = color;
+  [-1.15, -.6, -.05].forEach(a => { const an = dir < 0 ? Math.PI - a : a; ctx.beginPath(); ctx.moveTo(x + Math.cos(an)*14, y + Math.sin(an)*14); ctx.lineTo(x + Math.cos(an)*50, y + Math.sin(an)*50); ctx.stroke(); });
+}
+function drawTriviaLayout(ctx, p, s, t){
+  const look = shapeOf(s) || "bubbles", kind = s.mc || "", ink = s.textColor || "#FFFFFF", sc = s.scale || 1, cw = W - 2*M;
+  drawBase(ctx, t);
+  const img = kind ? darkPhoto(ctx, p, s, t) : null;
+  shadowOn(ctx, false);
+  const c = {p, s, t, look, ink, sc, cw, img, T0: themeOf(p)};
+  if (look === "speech") return mcSpeech(ctx, c, kind);
+  if (kind === "title") return mcTitle(ctx, c);
+  if (kind === "answers" || kind === "reveal" || kind === "score") return mcList(ctx, c, kind);
+  if (look === "panel") return mcPanelQuestion(ctx, c);
+  mcQuestion(ctx, c);
+}
+function mcTitle(ctx, c){
+  const {s, t, look, ink, sc, cw, img, T0} = c, a = String(s.tag || "").trim(), b = String(s.tag2 || "").trim() || "Quiz time!";
+  const panel = look === "panel", below = [];
+  if (s.headline && look !== "tilt") below.push(headItem(s, s.headline, 50*sc, 700, cw - 40, 0));
+  if (s.sub && !panel) below.push({k:"rich", text:s.sub, size:30*sc, weight:500, maxW:cw - 80, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:22});
+  if (s.coverArrow !== false) below.push({k:"arrow", gap:44});
+  if (below.length) below[0].gap = 0;
+  const bh = below.length ? stackHeight(ctx, below) : 0, fit = (txt, max, maxW) => { ctx.font = mcFont(900, max); return Math.min(max, max * maxW / Math.max(1, ctx.measureText(txt).width)); };
+  const lift = () => { ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; };
+  let blockH, drawBlock;
+  if (look === "bubbles"){
+    // the series name in two speech bubbles, a question-mark bubble above
+    const f1 = a ? fit(a, 100*sc, cw*.84 - 100) : 0, f2 = fit(b, 150*sc, cw - 120), h1 = a ? f1*1.55 : 0, h2 = f2*1.45;
+    blockH = h1 + h2 + (a ? 30 : 0) + 50;
+    drawBlock = y => {
+      const c2 = PANEL && PANEL.light ? T0.base : "#FFFFFF", i2 = lum(c2) > .45 ? T0.base : "#FFFFFF";
+      let yy = y;
+      ctx.font = mcFont(900, f2); const w2 = ctx.measureText(b).width + 120;
+      if (a){
+        ctx.font = mcFont(900, f1); const w1 = ctx.measureText(a).width + 100, x1 = Math.max(M - 20, W/2 - w1/2 - 50);
+        turned(ctx, x1 + w1/2, yy + h1/2, -4, () => { ctx.save(); lift(); speech(ctx, x1, yy, w1, h1, h1*.32, t.accent, -1); ctx.restore();
+          ctx.fillStyle = t.ink; ctx.font = mcFont(900, f1); ctx.fillText(a, x1 + 50, yy + h1/2 + f1*.36); });
+        yy += h1 + 30;   // the bubbles are turned opposite ways, so they need a gap
+      }
+      const x2 = Math.min(W - M + 20 - w2, W/2 - w2/2 + (a ? 50 : 0));
+      turned(ctx, x2 + w2/2, yy + h2/2, 3, () => { ctx.save(); lift(); speech(ctx, x2, yy, w2, h2, h2*.3, c2, 1); ctx.restore();
+        ctx.fillStyle = i2; ctx.font = mcFont(900, f2); ctx.fillText(b, x2 + 60, yy + h2/2 + f2*.36); });
+      const qx = W - M - 60, qy = y - 96;
+      turned(ctx, qx, qy, 10, () => { ctx.save(); lift(); speech(ctx, qx - 64, qy - 58, 128, 116, 42, t.hi, -1); ctx.restore();
+        ctx.fillStyle = inkFor(t.hi); ctx.font = mcFont(900, 84); ctx.textAlign = "center"; ctx.fillText("?", qx, qy + 30); ctx.textAlign = "left"; });
+      sparks(ctx, qx - 96, qy + 10, t.hi, -1);
+    };
+  } else if (look === "tilt"){
+    // the name on a day-colour card with a tilted outline behind it; the first part on a tab
+    const cf = t.accent, ci = inkFor(cf), inner = [{k:"rich", text:b, size:120*sc, weight:900, maxW:cw - 120, lh:.92, fam:"sans", color:ci, gap:0}];
+    if (s.headline) inner.push({...headItem(s, s.headline, 46*sc, 700, cw - 140, 30), color: ci});
+    const ih = stackHeight(ctx, inner), ch = ih + (a ? 150 : 110);
+    blockH = ch + 40;
+    drawBlock = y => {
+      const cy = y + 40;
+      turned(ctx, W/2, cy + ch/2, 4, () => { rr(ctx, M - 10, cy, cw + 20, ch, 60); ctx.lineWidth = 3; ctx.strokeStyle = hexA(ink, .8); ctx.stroke(); });
+      rr(ctx, M, cy, cw, ch, 60); ctx.fillStyle = cf; ctx.fill();
+      drawStack(ctx, inner, cy + (a ? 96 : 56), "center", W/2, {...t, hi: readable([T0.hi, T0.base, ci], cf, 2.4)}, false);
+      if (a){ const tab = contrast(cf, "#111318") >= 2.5 ? "#111318" : "#FFFFFF"; ctx.font = mcFont(700, 38); const tw = ctx.measureText(a).width + 80;
+        rr(ctx, W/2 - tw/2, cy - 40, tw, 80, 40); ctx.fillStyle = tab; ctx.fill(); ctx.fillStyle = inkFor(tab); ctx.textAlign = "center"; ctx.fillText(a, W/2, cy + 13); ctx.textAlign = "left"; }
+    };
+  } else {
+    // bold panel: a tilted day-colour tag, the name huge in capitals, a big question mark, a slash bar, the small
+    // line in a day-colour box
+    // two big lines when the name is two or more words that would be small on one line
+    const B = b.toUpperCase(), ws = B.split(/\s+/), half = Math.ceil(ws.length/2);
+    let lines = [B], f2 = fit(B, 230*sc, cw);
+    if (ws.length > 1 && f2 < 175*sc){ const two = [ws.slice(0, half).join(" "), ws.slice(half).join(" ")], f = Math.min(...two.map(l => fit(l, 230*sc, cw))); if (f > f2*1.15){ lines = two; f2 = f; } }
+    const lh2 = f2*.86, wordsH = f2*.74 + (lines.length - 1)*lh2, dateH = s.sub ? 84 : 0;
+    blockH = (a ? 118 : 0) + wordsH + 64 + (dateH ? dateH + 40 : 0);
+    drawBlock = y => {
+      let qx = W - M - 70, qy = y + 10;
+      if (a){
+        ctx.font = mcFont(800, 50); const tw = ctx.measureText(a).width + 72, tx = Math.max(M, W/2 - tw/2 - 50);
+        turned(ctx, tx + tw/2, y + 42, -4, () => { ctx.save(); lift(); rr(ctx, tx, y, tw, 86, 18); ctx.fillStyle = t.accent; ctx.fill(); ctx.restore();
+          ctx.font = mcFont(800, 50); ctx.fillStyle = t.ink; ctx.fillText(a, tx + 36, y + 61); });
+        qx = Math.min(W - M - 40, tx + tw + 80); qy = y - 10;
+      }
+      const by = y + (a ? 118 : 0);
+      ctx.font = mcFont(900, f2); ctx.fillStyle = ink; ctx.textAlign = "center"; shadowOn(ctx, !!img); lines.forEach((l, i) => ctx.fillText(l, W/2, by + f2*.74 + i*lh2)); shadowOn(ctx, false);
+      // the question mark sits beside the tag, above the name
+      turned(ctx, qx, by - 70, 12, () => { ctx.font = mcFont(900, 160); ctx.fillStyle = t.hi; ctx.fillText("?", qx, by - 8); });
+      ctx.textAlign = "left"; sparks(ctx, qx + 60, by - 120, t.hi, 1);
+      const sy = by + wordsH + 40;
+      ctx.beginPath(); ctx.moveTo(W/2 - 300, sy + 3); ctx.lineTo(W/2 + 260, sy - 7); ctx.lineTo(W/2 + 300, sy + 2); ctx.lineTo(W/2 + 260, sy + 9); ctx.closePath(); ctx.fillStyle = t.accent; ctx.fill();
+      if (dateH){ ctx.font = mcFont(700, 38); const dw = ctx.measureText(s.sub).width + 80, dy = sy + 40; rr(ctx, W/2 - dw/2, dy, dw, dateH, 10); ctx.fillStyle = t.accent; ctx.fill();
+        ctx.fillStyle = t.ink; ctx.textAlign = "center"; ctx.fillText(s.sub, W/2, dy + dateH/2 + 13); ctx.textAlign = "left"; }
+    };
+  }
+  const y = Math.max(look === "bubbles" ? 330 : 240, (H - blockH - (bh ? 90 + bh : 0))/2 + 20);
+  drawBlock(y);
+  if (below.length) drawStack(ctx, below, y + blockH + 90, "center", W/2, t, !!img);
+}
+/* the options: two to a row when four short ones fit, else one per row (long ones wrap) */
+function mcOptions(ctx, opts, w, k, st){
+  const fs = 42*k, gap = 22, cellW = (w - gap)/2, hh = st.h, rad = hh*.32, capW = st.cap ? hh*1.05 : 0, textX = st.cap ? capW + 26 : hh*.5 + rad + 26;
+  ctx.font = mcFont(st.weight || 600, fs);
+  const grid = opts.length === 4 && opts.every(o => ctx.measureText(o.replace(/[*=]/g, "")).width <= cellW - textX - 30);
+  const cells = opts.map((o, i) => {
+    const L = layoutRich(ctx, o, fs, st.weight || 600, (grid ? cellW : w) - textX - 34, 1, "sans", 0, false);
+    return {o, i, L, h: Math.max(hh, L.h + 40)};
+  });
+  const rows = grid ? [[cells[0], cells[1]], [cells[2], cells[3]]] : cells.map(x => [x]);
+  const rowH = rows.map(r => Math.max(...r.map(x => x.h)));
+  return {h: rowH.reduce((a, b) => a + b, 0) + gap*(rows.length - 1), draw(x0, y0){
+    let y = y0;
+    rows.forEach((r, ri) => {
+      const h = rowH[ri];
+      r.forEach((cell, ci) => {
+        const cwid = grid ? cellW : w, x = x0 + ci*(cellW + gap), R = Math.min(h/2, 52);
+        rr(ctx, x, y, cwid, h, R); if (st.fill){ ctx.fillStyle = st.fill; ctx.fill(); } if (st.stroke){ ctx.lineWidth = 3; ctx.strokeStyle = st.stroke; ctx.stroke(); }
+        if (st.cap){
+          // a white cap on the pill's left end with the letter (bold panel)
+          ctx.save(); rr(ctx, x, y, cwid, h, R); ctx.clip(); ctx.fillStyle = st.cap; ctx.fillRect(x, y, capW, h); ctx.restore();
+          ctx.font = mcFont(800, fs); ctx.fillStyle = st.capInk; ctx.textAlign = "center"; ctx.fillText("ABCD"[cell.i] + ".", x + capW/2 + 4, y + h/2 + fs*.36); ctx.textAlign = "left";
+        } else {
+          const cx = x + hh*.5, cy = y + h/2; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.fillStyle = st.mark; ctx.fill();
+          ctx.font = mcFont(800, rad*1.05); ctx.fillStyle = inkFor(st.mark); ctx.textAlign = "center"; ctx.fillText("ABCD"[cell.i], cx, cy + rad*.37); ctx.textAlign = "left";
+        }
+        drawRich(ctx, cell.L, y + (h - cell.L.h)/2, "left", x + textX, st.ink, st.hi, st.hi);
+      });
+      y += h + gap;
+    });
+  }};
+}
+/* bold panel colours: the panel in the day colour, pills that stand out on it, white caps, the words in the panel colour */
+function boldColours(c){
+  const {t, T0} = c, panel = t.accent, pill = readable([T0.base, "#111318", "#FFFFFF"], panel, 2.2);
+  const cap = lum(pill) > .45 ? panel : "#FFFFFF", capInk = cap === "#FFFFFF" ? pill : inkFor(cap);
+  return {panel, pill, cap, capInk, txt: readable([panel, T0.hi, T0.accent, inkFor(pill)], pill, 3)};
+}
+function mcPanelQuestion(ctx, c){
+  const {p, s, t, ink, sc, cw, T0} = c, img = s.textOnly ? null : getImg(s.img), label = mcLabel(p, s), opts = mcOpts(s), bc = boldColours(c), pad = 44;
+  const hint = s.sub ? [{k:"rich", text:s.sub, size:28*sc, weight:500, maxW:cw, lh:1.2*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0}] : [];
+  const hh = hint.length ? 50 + stackHeight(ctx, hint) : 0;
+  let q, qh, ob, r, total, k = sc;
+  const measure = () => {
+    q = s.headline ? [headItem(s, s.headline, 60*k, 800, cw - 20, 0)] : []; qh = q.length ? stackHeight(ctx, q) : 0; r = img ? 110*k/sc : 0;
+    ob = mcOptions(ctx, opts, cw - 2*pad, k*1.08, {h: 106*k/sc, fill: bc.pill, cap: bc.cap, capInk: bc.capInk, ink: bc.txt, hi: bc.txt, weight: 700});
+    total = 86 + 48 + (img ? 2*r + 36 : 0) + qh + (opts.length ? 56 + ob.h + 2*pad : 0) + hh;
+  };
+  measure();
+  while (total > H - 150 - 190 && k > sc*.6){ k *= .94; measure(); }
+  let y = Math.max(190, 180 + (H - 150 - 180 - total)/2);
+  ctx.font = mcFont(800, 38); const lw = ctx.measureText(label).width + 64;
+  turned(ctx, W/2, y + 40, -3, () => { rr(ctx, W/2 - lw/2, y, lw, 80, 14); ctx.fillStyle = t.accent; ctx.fill(); ctx.font = mcFont(800, 38); ctx.fillStyle = t.ink; ctx.textAlign = "center"; ctx.fillText(label, W/2, y + 54); ctx.textAlign = "left"; });
+  if (s.badge && s.badgePos !== "top-left") drawPill(ctx, s.badge.toUpperCase(), W - M, y + 14, {fill: "transparent", stroke: t.hi, color: t.hi, size: 24, h: 52, padX: 24, sp: 2, align: "right"});
+  y += 86 + 48;
+  if (img){ const cx = W/2, cy = y + r; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip(); drawCover(ctx, img, cx - r, cy - r, 2*r, 2*r, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.lineWidth = 8; ctx.strokeStyle = t.accent; ctx.stroke(); y += 2*r + 36; }
+  if (q.length) drawStack(ctx, q, y, "center", W/2, t, false);
+  y += qh;
+  if (opts.length){
+    y += 56; const ph = ob.h + 2*pad;
+    rr(ctx, M, y, cw, ph, 36); ctx.fillStyle = bc.panel; ctx.fill();
+    ob.draw(M + pad, y + pad); y += ph;
+    if (y > H - 130) LIGHT.bottom = bc.panel;
+  }
+  if (hint.length) drawStack(ctx, hint, y + 50, "center", W/2, t, !!c.img);
+}
+function mcQuestion(ctx, c){
+  const {p, s, t, look, ink, sc, cw, T0} = c, img = s.textOnly ? null : getImg(s.img);
+  const label = mcLabel(p, s), opts = mcOpts(s);
+  const hint = s.sub ? [{k:"rich", text:s.sub, size:28*sc, weight:500, maxW:cw, lh:1.2*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0}] : [];
+  const hh = hint.length ? 54 + stackHeight(ctx, hint) : 0;
+  let r = img ? 116 : 0;
+  const photo = (cx, cy) => { if (!img) return; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip(); drawCover(ctx, img, cx - r, cy - r, 2*r, 2*r, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.lineWidth = 8; ctx.strokeStyle = t.accent; ctx.stroke(); };
+  const tilt = look === "tilt", card = tilt ? t.accent : "#FFFFFF", cInk = tilt ? inkFor(card) : "#111318", pad = tilt ? 64 : 56, iw = cw - 2*pad;
+  const cHi = readable(tilt ? [T0.hi, T0.base, cInk] : [T0.hi, T0.accent, mix(T0.accent, cInk, .35), T0.base], card, 2.4);
+  const mark = tilt ? readable([card, T0.base], "#FFFFFF", 3) : readable([T0.accent, T0.base], card, 3);
+  // measured at a size; a long question with a photo and four long options shrinks until the card fits
+  let q, qh, ob, cardH, total, k = sc;
+  const measure = () => {
+    q = s.headline ? [{...headItem(s, s.headline, 60*k, 800, iw, 0), color: cInk}] : []; qh = q.length ? stackHeight(ctx, q) : 0;
+    const st = tilt ? {h: 106*k/sc, fill: "#FFFFFF", stroke: null, mark, ink: contrast(mark, "#FFFFFF") >= 4.5 ? mark : "#111318", hi: mark}
+                    : {h: 112*k/sc, fill: card, stroke: hexA(mark, .45), mark, ink: cInk, hi: cHi};
+    ob = mcOptions(ctx, opts, tilt ? iw - 40 : iw, k, st); r = img ? 116*k/sc : 0;
+    cardH = pad + 30 + (img ? 2*r + 36 : 0) + qh + (opts.length ? (tilt ? 56 : 84) + ob.h : 0) + pad; total = 46 + cardH + hh;
+  };
+  measure();
+  while (total > H - 150 - 200 && k > sc*.6){ k *= .94; measure(); }
+  const cy = Math.max(230, 190 + (H - 150 - 190 - total)/2 + 46);
+  if (tilt){ turned(ctx, W/2, cy + cardH/2, 4, () => { rr(ctx, M - 10, cy, cw + 20, cardH, 60); ctx.lineWidth = 3; ctx.strokeStyle = hexA(ink, .8); ctx.stroke(); }); }
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 16; rr(ctx, M, cy, cw, cardH, tilt ? 60 : 52); ctx.fillStyle = card; ctx.fill(); ctx.restore();
+  if (!tilt && PANEL && PANEL.light){ rr(ctx, M, cy, cw, cardH, 52); ctx.lineWidth = 2; ctx.strokeStyle = hexA(T0.base, .14); ctx.stroke(); }
+  let y = cy + pad + 30;
+  if (img){ photo(W/2, y + r); y += 2*r + 36; }
+  if (q.length) drawStack(ctx, q, y, "center", W/2, {...t, hi: cHi, box: cHi}, false);
+  y += qh;
+  if (opts.length){
+    if (tilt) y += 56;
+    else { y += 42; ctx.beginPath(); ctx.moveTo(M + pad + 8, y); ctx.lineTo(W - M - pad - 8, y); ctx.lineWidth = 2.5; ctx.strokeStyle = hexA(mark, .55); ctx.stroke();
+      [M + pad + 8, W - M - pad - 8].forEach(x => { ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fillStyle = mark; ctx.fill(); }); y += 42; }
+    ob.draw(tilt ? M + pad + 20 : M + pad, y);
+  }
+  // the label: a speech bubble straddling the card (bubbles) or a dark tab (tilted card)
+  ctx.font = mcFont(800, tilt ? 36 : 32); const lw = (tilt ? ctx.measureText(label).width : spacedW(ctx, label.toUpperCase(), 3)) + 84;
+  if (tilt){ const tab = contrast(card, "#111318") >= 2.5 ? "#111318" : "#FFFFFF"; rr(ctx, W/2 - lw/2, cy - 40, lw, 80, 40); ctx.fillStyle = tab; ctx.fill();
+    ctx.font = mcFont(700, 36); ctx.fillStyle = inkFor(tab); ctx.textAlign = "center"; ctx.fillText(label, W/2, cy + 13); ctx.textAlign = "left"; }
+  else turned(ctx, W/2, cy, -3, () => { speech(ctx, W/2 - lw/2, cy - 46, lw, 88, 44, t.accent, -1); ctx.font = mcFont(800, 32); ctx.fillStyle = t.ink; spaced(ctx, label.toUpperCase(), W/2, cy + 9, 3, "center"); });
+  if (s.badge && s.badgePos !== "top-left") drawPill(ctx, s.badge.toUpperCase(), W - M - 24, cy - 26, {fill: t.hi, color: inkFor(t.hi), size: 24, h: 52, padX: 24, sp: 2, align: "right"});
+  if (cy + cardH > H - 130) LIGHT.bottom = card;   // a tall card runs under the swipe arrow
+  if (hint.length) drawStack(ctx, hint, cy + cardH + 54, "center", W/2, t, !!c.img);
+}
+/* the closing slides for bubbles, tilted card and bold panel: the ask (numbered boxes), the reveal (each
+   question's answer) and the score guide; bold panel puts them on its day-colour panel as pills */
+function mcList(ctx, c, kind){
+  const {p, s, t, look, ink, sc, cw, img} = c, qs = mcQs(p), bold = look === "panel", bc = bold ? boldColours(c) : null, pad = bold ? 44 : 0;
+  const head = s.headline ? [headItem(s, s.headline, 66*sc, 800, cw - 40, 0)] : [];
+  const tail = s.sub ? [{k:"rich", text:s.sub, size:30*sc, weight:500, maxW:cw - 60, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0}] : [];
+  const hh = head.length ? stackHeight(ctx, head) : 0, th = tail.length ? stackHeight(ctx, tail) : 0;
+  let bodyH, drawBody;
+  if (kind === "answers"){
+    const n = Math.max(1, qs.length), per = n <= 5 ? n : Math.ceil(n/2), rows = Math.ceil(n/per), gx = 26, bw = Math.min(150, (cw - 2*pad - (per - 1)*gx)/per), bh = Math.round(bw*1.1), rg = 64;
+    bodyH = rows*bh + (rows - 1)*rg + 30 + 2*pad;
+    drawBody = y0 => { const by = y0 + 30 + pad;
+      for (let i = 0; i < n; i++){
+        const row = Math.floor(i/per), inRow = Math.min(per, n - row*per), x = W/2 - (inRow*bw + (inRow - 1)*gx)/2 + (i - row*per)*(bw + gx), y = by + row*(bh + rg);
+        rr(ctx, x, y, bw, bh, 26);
+        if (bold){ ctx.fillStyle = bc.pill; ctx.fill(); } else { ctx.fillStyle = hexA(ink, .08); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = hexA(ink, .34); ctx.stroke(); }
+        ctx.font = mcFont(800, bw*.4); ctx.fillStyle = bold ? hexA(bc.txt, .55) : hexA(ink, .3); ctx.textAlign = "center"; ctx.fillText("?", x + bw/2, y + bh/2 + bw*.16);
+        ctx.beginPath(); ctx.arc(x + bw/2, y, 27, 0, Math.PI*2); ctx.fillStyle = bold ? bc.cap : t.accent; ctx.fill();
+        ctx.font = mcFont(800, 26); ctx.fillStyle = bold ? bc.capInk : t.ink; ctx.fillText(String(i + 1), x + bw/2, y + 9.5); ctx.textAlign = "left";
+      } };
+  } else {
+    const rows = mcRows(p, s, kind), room = H - 170 - 200 - hh - (th ? 60 + th : 0) - 90 - 2*pad, gap = 18;
+    const rh = Math.max(70, Math.min(104, (room - gap*(rows.length - 1)) / Math.max(1, rows.length)));
+    bodyH = rows.length*(rh + gap) - gap + 2*pad;
+    drawBody = y0 => rows.forEach((r, i) => {
+      const x0 = M + pad, w = cw - 2*pad, y = y0 + pad + i*(rh + gap), cy = y + rh/2;
+      rr(ctx, x0, y, w, rh, rh/2);
+      if (bold){ ctx.fillStyle = bc.pill; ctx.fill(); } else { ctx.fillStyle = hexA(ink, .08); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = hexA(ink, .34); ctx.stroke(); }
+      let x = x0;
+      ctx.font = mcFont(800, rh*.3); const capW = Math.max(rh*1.05, ctx.measureText(r.cap).width + 44);
+      if (r.cap){
+        if (bold){ ctx.save(); rr(ctx, x0, y, w, rh, rh/2); ctx.clip(); ctx.fillStyle = bc.cap; ctx.fillRect(x0, y, capW, rh); ctx.restore(); }
+        else { rr(ctx, x0 + 12, y + 12, capW - 24, rh - 24, (rh - 24)/2); ctx.fillStyle = t.accent; ctx.fill(); }
+        ctx.fillStyle = bold ? bc.capInk : t.ink; ctx.textAlign = "center"; ctx.fillText(r.cap, x0 + capW/2, cy + rh*.11); ctx.textAlign = "left"; x += capW + 22;
+      } else x += 34;
+      const tc = bold ? bc.txt : ink, lc = bold ? bc.txt : t.hi;
+      if (r.lead){ ctx.font = mcFont(900, rh*.4); ctx.fillStyle = lc; ctx.fillText(r.lead, x, cy + rh*.14); x += ctx.measureText("W").width + 10; }
+      let fs = rh*.36; ctx.font = mcFont(bold ? 700 : 600, fs); const room2 = x0 + w - 30 - x, tw = ctx.measureText(r.text).width; if (tw > room2){ fs *= room2/tw; ctx.font = mcFont(bold ? 700 : 600, fs); }
+      ctx.fillStyle = tc; ctx.fillText(r.text, x, cy + fs*.36);
+    });
+  }
+  const total = hh + (hh ? 70 : 0) + bodyH + (th ? 56 + th : 0), y = Math.max(200, (H - total)/2 - 10);
+  if (head.length) drawStack(ctx, head, y, "center", W/2, t, !!img);
+  const by = y + hh + (hh ? 70 : 0);
+  if (bold){ rr(ctx, M, by, cw, bodyH, 36); ctx.fillStyle = bc.panel; ctx.fill(); if (by + bodyH > H - 130) LIGHT.bottom = bc.panel; }
+  drawBody(by);
+  if (tail.length) drawStack(ctx, tail, by + bodyH + 56, "center", W/2, t, !!img);
+  if (kind === "answers" && s.handle && by + bodyH + (th ? 56 + th : 0) < H - SAFE_B - 70){ ctx.font = mcFont(700, 28); ctx.fillStyle = t.hi; spaced(ctx, s.handle, W/2, H - SAFE_B - 20, 2, "center"); }
+}
+/* speech card: every slide of the quiz inside one big cream speech bubble on the day's colour, with faint
+   squiggles behind and two question-mark bubbles on its corner; options are filled pills with their letter
+   in a circle beside them */
+function mcSpeech(ctx, c, kind){
+  const {p, s, t, ink, sc, cw, img, T0} = c, card = s.paper || "#FBF5EF", cInk = "#1B1D26";
+  const acc = readable([T0.accent, mix(T0.accent, cInk, .25), T0.base], card, 3), accInk = inkFor(acc), soft = mix(acc, card, .5);
+  const hi = readable([T0.hi, acc], card, 2.4), tt = {...t, hi, box: hi};
+  if (!img){   // faint squiggles behind the card
+    ctx.save(); ctx.lineWidth = 46; ctx.lineCap = "round"; ctx.strokeStyle = hexA(ink, .05);
+    ctx.beginPath(); ctx.moveTo(-60, 300); ctx.bezierCurveTo(160, 140, 260, 460, 470, 300); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(700, 1440); ctx.bezierCurveTo(820, 1200, 1060, 1380, 1160, 1150); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-40, 1180); ctx.bezierCurveTo(120, 1060, 40, 960, 190, 900); ctx.stroke(); ctx.restore();
+  }
+  const x = M - 30, w = cw + 60, pad = 70, iw = w - 2*pad, qImg = !kind && !s.textOnly ? getImg(s.img) : null;
+  const big = (text, size) => ({k:"rich", text, size, weight:900, maxW:iw, lh:.95, fam:"sans", upper:true, color:acc, gap:0});
+  const words = (text, size, weight, gap) => ({...headItem(s, text, size, weight, iw, gap), color: cInk});
+  let k = sc, items, extra, r = 0;
+  const build = () => {
+    items = []; extra = null;
+    if (kind === "title"){
+      const a = String(s.tag || "").trim(), b = String(s.tag2 || "").trim() || "Quiz time!";
+      if (a) items.push({...words(a, 46*k, 700, 0), color: hexA(cInk, .72)});
+      items.push({...big(b, 150*k), gap: a ? 14 : 0});
+      if (s.headline) items.push(words(s.headline, 50*k, 600, 40));
+      if (s.sub) items.push({k:"rich", text:s.sub, size:30*k, weight:500, maxW:iw, lh:1.22, color:hexA(cInk, .7), gap:22});
+    } else if (kind === "answers" || kind === "reveal" || kind === "score"){
+      if (s.headline) items.push({...words(s.headline, 62*k, 800, 0)});
+      const rows = kind === "answers" ? null : mcRows(p, s, kind), n = Math.max(1, mcQs(p).length);
+      if (kind === "answers"){
+        const per = n <= 5 ? n : Math.ceil(n/2), nr = Math.ceil(n/per), bw = Math.min(130*k, (iw - (per - 1)*22)/per), bh = bw*1.1;
+        extra = {h: nr*bh + (nr - 1)*56 + 28, draw(y){ for (let i = 0; i < n; i++){
+          const row = Math.floor(i/per), inRow = Math.min(per, n - row*per), bx = W/2 - (inRow*bw + (inRow - 1)*22)/2 + (i - row*per)*(bw + 22), by = y + 28 + row*(bh + 56);
+          rr(ctx, bx, by, bw, bh, 22); ctx.fillStyle = mix(acc, card, .86); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = soft; ctx.stroke();
+          ctx.font = mcFont(800, bw*.4); ctx.fillStyle = soft; ctx.textAlign = "center"; ctx.fillText("?", bx + bw/2, by + bh/2 + bw*.15);
+          ctx.beginPath(); ctx.arc(bx + bw/2, by, 26, 0, Math.PI*2); ctx.fillStyle = acc; ctx.fill(); ctx.font = mcFont(800, 26); ctx.fillStyle = accInk; ctx.fillText(String(i + 1), bx + bw/2, by + 9.5); ctx.textAlign = "left";
+        } }};
+      } else {
+        const rh = 98*k, gap = 20*k;
+        extra = {h: rows.length*(rh + gap) - gap + 10, draw(y){ rows.forEach((rw, i) => {
+          const ry = y + 10 + i*(rh + gap), cr = rh*.42; ctx.font = mcFont(800, rh*.32); const capW = rw.cap.length > 2 ? ctx.measureText(rw.cap).width + 40 : 2*cr;
+          rr(ctx, x + pad, ry + rh/2 - cr, capW, 2*cr, cr); ctx.fillStyle = soft; ctx.fill();
+          ctx.fillStyle = inkFor(soft); ctx.textAlign = "center"; ctx.fillText(rw.cap, x + pad + capW/2, ry + rh/2 + rh*.11); ctx.textAlign = "left";
+          const px = x + pad + capW + 20, pw = x + w - pad - px; rr(ctx, px, ry, pw, rh, 20); ctx.fillStyle = acc; ctx.fill();
+          let fs = rh*.4, label = (rw.lead ? rw.lead + "  " : "") + rw.text; ctx.font = mcFont(700, fs); const tw = ctx.measureText(label).width; if (tw > pw - 56){ fs *= (pw - 56)/tw; ctx.font = mcFont(700, fs); }
+          ctx.fillStyle = accInk; ctx.fillText(label, px + 28, ry + rh/2 + fs*.36);
+        }); }};
+      }
+      if (s.sub && kind !== "answers") items.push({k:"rich", text:s.sub, size:30*k, weight:500, maxW:iw, lh:1.22, color:hexA(cInk, .7), gap:0, after:true});
+    } else {
+      r = qImg ? 100*k : 0;
+      items.push(big(mcLabel(p, s), 86*k));
+      if (s.headline) items.push(words(s.headline, 56*k, 600, 34));
+      const opts = mcOpts(s), rh = 104*k, gap = 20*k;
+      if (opts.length) extra = {h: opts.length*(rh + gap) - gap + 10, draw(y){ opts.forEach((o, i) => {
+        const ry = y + 10 + i*(rh + gap), cr = rh*.42;
+        ctx.beginPath(); ctx.arc(x + pad + cr, ry + rh/2, cr, 0, Math.PI*2); ctx.fillStyle = soft; ctx.fill();
+        ctx.font = mcFont(700, rh*.42); ctx.fillStyle = inkFor(soft); ctx.textAlign = "center"; ctx.fillText("abcd"[i], x + pad + cr, ry + rh/2 + rh*.13); ctx.textAlign = "left";
+        const px = x + pad + 2*cr + 22, pw = x + w - pad - px; rr(ctx, px, ry, pw, rh, 20); ctx.fillStyle = acc; ctx.fill();
+        const L = layoutRich(ctx, o, 44*k, 600, pw - 56, 1, "sans", 0, false); drawRich(ctx, L, ry + (rh - L.h)/2, "left", px + 28, accInk, accInk, accInk);
+      }); }};
+      if (s.sub) items.push({k:"rich", text:s.sub, size:28*k, weight:500, maxW:iw, lh:1.2, color:hexA(cInk, .7), gap:0, after:true});
+    }
+  };
+  const height = () => {
+    const pre = items.filter(i => !i.after), post = items.filter(i => i.after);
+    return {pre, post, h: (r ? 2*r + 30 : 0) + (pre.length ? stackHeight(ctx, pre.map((it, i) => i ? it : {...it, gap: 0})) : 0) + (extra ? 44 + extra.h : 0) + (post.length ? 34 + stackHeight(ctx, post) : 0)};
+  };
+  build(); let m = height();
+  while (m.h + 2*pad > H - 190 - 170 && k > sc*.55){ k *= .94; build(); m = height(); }
+  const ch = m.h + 2*pad, y0 = Math.max(200, (H - 60 - ch)/2 + 20);
+  // the card, its tail and the question-mark bubbles
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+  rr(ctx, x, y0, w, ch, 70); ctx.fillStyle = card; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x + w*.62, y0 + ch - 4); ctx.lineTo(x + w*.76, y0 + ch - 4); ctx.lineTo(x + w*.66, y0 + ch + 70); ctx.closePath(); ctx.fill(); ctx.restore();
+  const qb = (bx, by, sz, fill, deg) => turned(ctx, bx + sz/2, by + sz/2, deg, () => { speech(ctx, bx, by, sz, sz*.9, sz*.2, fill, -1); ctx.font = mcFont(900, sz*.62); ctx.fillStyle = inkFor(fill); ctx.textAlign = "center"; ctx.fillText("?", bx + sz/2, by + sz*.66); ctx.textAlign = "left"; });
+  qb(x + w - 70, y0 - 40, 96, t.hi, 8); qb(x + w - 150, y0 - 70, 118, acc, -6);
+  let y = y0 + pad;
+  if (r){ const cx = W/2, cy = y + r; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip(); drawCover(ctx, qImg, cx - r, cy - r, 2*r, 2*r, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.lineWidth = 7; ctx.strokeStyle = acc; ctx.stroke(); y += 2*r + 30; }
+  if (m.pre.length){ const pre = m.pre.map((it, i) => i ? it : {...it, gap: 0}); drawStack(ctx, pre, y, "center", W/2, tt, false); y += stackHeight(ctx, pre); }
+  if (extra){ y += 44; extra.draw(y); y += extra.h; }
+  if (m.post.length){ y += 34; drawStack(ctx, m.post, y, "center", W/2, tt, false); }
+  if (y0 + ch + 70 > H - 130) LIGHT.bottom = card;
+  if (kind === "answers" && s.handle){ ctx.font = mcFont(700, 28); ctx.fillStyle = t.hi; spaced(ctx, s.handle, W/2, Math.min(H - 60, y0 + ch + 130), 2, "center"); }
+}
+/* ---------- CTA mock-ups (Joseph, 2026-12-02) ----------
+   A Closing CTA slide can look like the place we're sending people (slide.design):
+   "youtube"   a video in the YouTube feed: img = the thumbnail, tag = the video's exact title, tag2 = the line
+               under it (channel · views · when), num = its length
+   "subscribe" the YouTube channel page with a Subscribe button: img = the channel picture, tag = the channel's
+               name, tag2 = the line under it (subscribers · videos)
+   "follow"    an Instagram profile, "tiktok" a TikTok profile: the host's picture in a ring with a plus button
+               (img), tag = the name, handle = the @handle, tag2 = the stats ("1,928 posts · 89.3K followers ·
+               12 following"), text2 = the bio
+   headline = the ask above the mock-up, sub = a small line under it. A light panel (tone) gives the app's light
+   mode. Empty fields fall back to the channel's own name and handle; numbers only show when typed. */
+const CHANNEL = {name: "Konnected Minds Podcast", yt: "@KonnectedMinds", ig: "@konnectedminds"};
+const UIF = (w, px) => `${w} ${Math.round(px)}px Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+const mockStats = s => String(s.tag2 || "").split(/\s*[·•|]\s*/).filter(Boolean).map(x => { const m = x.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : [x, ""]; });
+// lines of plain text wrapped to a width, at most `max` lines (the last one ends in … if cut)
+function wrapLines(ctx, text, w, max){
+  const out = []; let line = "";
+  for (const word of String(text || "").replace(/[*=]/g, "").split(/\s+/).filter(Boolean)){
+    const tryL = line ? line + " " + word : word;
+    if (ctx.measureText(tryL).width <= w || !line) line = tryL; else { out.push(line); line = word; }
+  }
+  if (line) out.push(line);
+  if (out.length > max){ const keep = out.slice(0, max); let l = keep[max - 1]; while (l && ctx.measureText(l + "…").width > w) l = l.slice(0, -1); keep[max - 1] = l.replace(/\s+$/, "") + "…"; return keep; }
+  return out;
+}
+// the host's picture in a circle; with no picture, the podcast's mark on its colour
+function mockAvatar(ctx, p, s, cx, cy, r){
+  const img = s.textOnly ? null : getImg(s.img), t = themeOf(p);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+  if (img) drawCover(ctx, img, cx - r, cy - r, 2*r, 2*r, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1));
+  else {
+    ctx.fillStyle = t.base; ctx.fillRect(cx - r, cy - r, 2*r, 2*r);
+    const L = MARK.complete && MARK.naturalWidth ? MARK : LOGO.complete && LOGO.naturalWidth ? LOGO : null;
+    if (L){ const w = r*1.15, h = w * L.naturalHeight / L.naturalWidth; ctx.drawImage(L, cx - w/2, cy - h/2, w, h); }
+  }
+  ctx.restore();
+}
+function plusBadge(ctx, cx, cy, r, fill, ring){
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = r*.28; ctx.strokeStyle = ring; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - r*.45, cy); ctx.lineTo(cx + r*.45, cy); ctx.moveTo(cx, cy - r*.45); ctx.lineTo(cx, cy + r*.45);
+  ctx.lineWidth = r*.2; ctx.lineCap = "round"; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
+}
+function drawCtaMock(ctx, p, s, t, sh){
+  drawBase(ctx, t); shadowOn(ctx, false);
+  const dark = !(PANEL && PANEL.light), sc = s.scale || 1;
+  if (PANEL){ LIGHT.pill = PANEL.pill; if (PANEL.light) LIGHT.top = PANEL.ink; }   // the photo is in the mock-up, not behind: the logo and counter read on the panel
+  const x0 = M - 30, cw = W - 2*x0, pad = 36, handle = String(s.handle || "").trim();
+  let C, cardH, draw;
+  if (sh === "youtube"){
+    C = dark ? {card: "#0F0F0F", ink: "#F1F1F1", meta: "#AAAAAA"} : {card: "#FFFFFF", ink: "#0F0F0F", meta: "#606060"};
+    const th = Math.round(cw*9/16), ar = 40, tx = x0 + pad + 2*ar + 26, tw = x0 + cw - 70 - tx;
+    ctx.font = UIF(600, 38); const title = wrapLines(ctx, s.tag || "The episode's exact YouTube title goes here", tw, 2);
+    const meta = String(s.tag2 || "").trim() || CHANNEL.name;
+    cardH = th + 30 + Math.max(2*ar, title.length*48 + 46) + 40;
+    draw = y => {
+      ctx.save(); rr(ctx, x0, y, cw, th, 30); ctx.clip();
+      const img = s.textOnly ? null : getImg(s.img);
+      if (img) drawCover(ctx, img, x0, y, cw, th, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1));
+      else { const g = ctx.createLinearGradient(x0, y, x0 + cw, y + th); g.addColorStop(0, t.accent); g.addColorStop(1, t.base); ctx.fillStyle = g; ctx.fillRect(x0, y, cw, th);
+        ctx.font = UIF(500, 30); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.textAlign = "center"; ctx.fillText("Add the episode's thumbnail as this slide's photo", x0 + cw/2, y + th - 46); ctx.textAlign = "left"; }
+      ctx.restore();
+      // YouTube's play button in the middle and the length in the corner
+      const bw = 150, bh = 104, bx = x0 + cw/2 - bw/2, by = y + th/2 - bh/2;
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 24; rr(ctx, bx, by, bw, bh, 30); ctx.fillStyle = "#FF0000"; ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(bx + bw*.4, by + bh*.3); ctx.lineTo(bx + bw*.4, by + bh*.7); ctx.lineTo(bx + bw*.66, by + bh*.5); ctx.closePath(); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      if (s.num){ ctx.font = UIF(600, 28); const dw = ctx.measureText(s.num).width + 24; rr(ctx, x0 + cw - dw - 18, y + th - 56, dw, 40, 8); ctx.fillStyle = "rgba(0,0,0,.82)"; ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.fillText(s.num, x0 + cw - dw - 6, y + th - 26); }
+      const ry = y + th + 30;
+      mockAvatar(ctx, p, {...s, img: null}, x0 + pad + ar, ry + ar, ar);   // the channel's own mark, not the thumbnail
+      ctx.font = UIF(600, 38); ctx.fillStyle = C.ink; title.forEach((l, i) => ctx.fillText(l, tx, ry + 34 + i*48));
+      ctx.font = UIF(400, 28); ctx.fillStyle = C.meta; ctx.fillText(wrapLines(ctx, meta, tw, 1)[0] || "", tx, ry + 34 + title.length*48 + 6);
+      ctx.fillStyle = C.ink; [0, 1, 2].forEach(k => { ctx.beginPath(); ctx.arc(x0 + cw - 40, ry + 20 + k*13, 3.6, 0, Math.PI*2); ctx.fill(); });
+    };
+  } else if (sh === "subscribe"){
+    C = dark ? {card: "#0F0F0F", ink: "#F1F1F1", meta: "#AAAAAA", tab: "#272727"} : {card: "#FFFFFF", ink: "#0F0F0F", meta: "#606060", tab: "#F2F2F2"};
+    const bh = 200, ar = 96, name = String(s.tag || "").trim() || CHANNEL.name;
+    const meta = [CHANNEL.yt, ...String(s.tag2 || "").split(/\s*[·•|]\s*/).filter(Boolean)].join(" • ");
+    ctx.font = UIF(400, 28); const ml = wrapLines(ctx, meta, cw - 2*pad - 2*ar - 30, 2);
+    cardH = bh + 34 + Math.max(2*ar, 60 + ml.length*38) + 40 + 96 + 36 + 70;
+    draw = y => {
+      ctx.save(); rr(ctx, x0, y, cw, cardH, 34); ctx.clip();
+      const g = ctx.createLinearGradient(x0, y, x0 + cw, y + bh); g.addColorStop(0, t.base); g.addColorStop(1, mix(t.accent, t.base, .35)); ctx.fillStyle = g; ctx.fillRect(x0, y, cw, bh);
+      if (LOGO.complete && LOGO.naturalWidth){ const lh = 76, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.globalAlpha = .9; ctx.drawImage(LOGO, x0 + cw/2 - lw/2, y + bh/2 - lh/2, lw, lh); ctx.globalAlpha = 1; }
+      ctx.restore();
+      const iy = y + bh + 34, ax = x0 + pad + ar;
+      mockAvatar(ctx, p, s, ax, iy + ar, ar);
+      const nx = ax + ar + 30;
+      ctx.font = UIF(700, 44); ctx.fillStyle = C.ink; const nl = wrapLines(ctx, name, x0 + cw - pad - nx - 50, 1)[0]; ctx.fillText(nl, nx, iy + 56);
+      ctx.font = UIF(400, 28); ctx.fillStyle = C.meta; ml.forEach((l, i) => ctx.fillText(l, nx, iy + 104 + i*38));
+      // the Subscribe button with a bell, and a tap on it
+      const by = iy + Math.max(2*ar, 60 + ml.length*38) + 40, bw = cw - 2*pad;
+      rr(ctx, x0 + pad, by, bw, 96, 48); ctx.fillStyle = "#FF0000"; ctx.fill();
+      ctx.font = UIF(700, 40); ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.fillText("Subscribe", x0 + cw/2 + 26, by + 62); ctx.textAlign = "left";
+      const bx = x0 + cw/2 - ctx.measureText("Subscribe").width/2 - 34, bcy = by + 48;
+      ctx.beginPath(); ctx.moveTo(bx - 16, bcy + 12); ctx.quadraticCurveTo(bx - 12, bcy - 22, bx, bcy - 22); ctx.quadraticCurveTo(bx + 12, bcy - 22, bx + 16, bcy + 12); ctx.closePath(); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.beginPath(); ctx.arc(bx, bcy + 17, 5, 0, Math.PI*2); ctx.fill();
+      [44, 70].forEach((r, i) => { ctx.beginPath(); ctx.arc(x0 + cw - pad - 120, by + 60, r, 0, Math.PI*2); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,255,255,${i ? .25 : .45})`; ctx.stroke(); });
+      // the channel's tabs
+      const ty = by + 96 + 36 + 28; ctx.font = UIF(500, 30); let x = x0 + pad;
+      ["Home", "Videos", "Shorts", "Podcasts"].forEach((tb, i) => { ctx.fillStyle = i === 1 ? C.ink : C.meta; ctx.fillText(tb, x, ty); const w = ctx.measureText(tb).width;
+        if (i === 1){ ctx.fillStyle = C.ink; ctx.fillRect(x, ty + 16, w, 4); } x += w + 46; });
+    };
+  } else {
+    // Instagram ("follow") or TikTok ("tiktok") profile, the host's picture with a plus button
+    const tk = sh === "tiktok";
+    C = tk ? (dark ? {card: "#121212", ink: "#FFFFFF", meta: "#A8A8A8", btn2: "#2F2F2F"} : {card: "#FFFFFF", ink: "#161823", meta: "#757575", btn2: "#F1F1F2"})
+           : (dark ? {card: "#000000", ink: "#F5F5F5", meta: "#A8A8A8", btn2: "#363636"} : {card: "#FFFFFF", ink: "#000000", meta: "#737373", btn2: "#EFEFEF"});
+    const h = handle || CHANNEL.ig, name = String(s.tag || "").trim() || CHANNEL.name, st = mockStats(s).slice(0, 3);
+    ctx.font = UIF(400, 30); const bio = s.text2 ? wrapLines(ctx, s.text2, cw - 2*pad, 2) : [];
+    const ar = tk ? 118 : 108;
+    cardH = tk ? 60 + 2*ar + 50 + 50 + 44 + (st.length ? 110 : 20) + 100 + (bio.length ? 30 + bio.length*40 : 0) + 50
+               : 40 + 56 + 30 + 2*ar + 40 + 46 + (bio.length ? bio.length*40 : 0) + 34 + 92 + 46;
+    draw = y => {
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; rr(ctx, x0, y, cw, cardH, 40); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+      if (!dark){ rr(ctx, x0, y, cw, cardH, 40); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.stroke(); }
+      if (tk){
+        const cx = W/2, cy = y + 60 + ar;
+        mockAvatar(ctx, p, s, cx, cy, ar);
+        plusBadge(ctx, cx, cy + ar, 34, "#FE2C55", C.card);
+        let yy = cy + ar + 50 + 40;
+        ctx.textAlign = "center"; ctx.font = UIF(700, 38); ctx.fillStyle = C.ink; ctx.fillText(name, cx, yy);
+        ctx.font = UIF(400, 30); ctx.fillStyle = C.meta; ctx.fillText(h, cx, yy + 48); yy += 48 + 44;
+        if (st.length){ const colW = (cw - 2*pad) / st.length;
+          st.forEach(([n, l], i) => { const sx = x0 + pad + colW*(i + .5); ctx.font = UIF(700, 40); ctx.fillStyle = C.ink; ctx.fillText(n, sx, yy + 30); ctx.font = UIF(400, 28); ctx.fillStyle = C.meta; ctx.fillText(l, sx, yy + 72);
+            if (i){ ctx.fillStyle = C.btn2; ctx.fillRect(x0 + pad + colW*i - 1, yy + 6, 2, 60); } });
+          yy += 110; } else yy += 20;
+        const fw = 380, fx = cx - fw/2 - 50; rr(ctx, fx, yy, fw, 92, 10); ctx.fillStyle = "#FE2C55"; ctx.fill();
+        ctx.font = UIF(700, 38); ctx.fillStyle = "#FFFFFF"; ctx.fillText("Follow", fx + fw/2, yy + 60);
+        rr(ctx, fx + fw + 16, yy, 92, 92, 10); ctx.fillStyle = C.btn2; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(fx + fw + 38, yy + 46); ctx.lineTo(fx + fw + 86, yy + 28); ctx.lineTo(fx + fw + 70, yy + 66); ctx.lineTo(fx + fw + 60, yy + 50); ctx.closePath(); ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeStyle = C.ink; ctx.stroke();
+        yy += 92;
+        if (bio.length){ ctx.font = UIF(400, 30); ctx.fillStyle = C.ink; bio.forEach((l, i) => ctx.fillText(l, cx, yy + 50 + i*40)); }
+        ctx.textAlign = "left";
+        return;
+      }
+      // Instagram: handle bar, picture in the gradient ring with a plus, stats, name, bio, Follow and Message
+      let yy = y + 40;
+      ctx.font = UIF(700, 40); ctx.fillStyle = C.ink; ctx.fillText(h.replace(/^@/, ""), x0 + pad, yy + 42);
+      yy += 56 + 30;
+      const ax = x0 + pad + ar, ay = yy + ar;
+      const g = ctx.createLinearGradient(ax - ar, ay + ar, ax + ar, ay - ar); ["#FEDA75", "#FA7E1E", "#D62976", "#962FBF", "#4F5BD5"].forEach((c, i) => g.addColorStop(i/4, c));
+      ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI*2); ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); ctx.arc(ax, ay, ar - 9, 0, Math.PI*2); ctx.fillStyle = C.card; ctx.fill();
+      mockAvatar(ctx, p, s, ax, ay, ar - 17);
+      plusBadge(ctx, ax + ar*.7, ay + ar*.7, 30, "#0095F6", C.card);
+      if (st.length){ const sx0 = ax + ar + 30, colW = (x0 + cw - pad - sx0) / st.length; ctx.textAlign = "center";
+        st.forEach(([n, l], i) => { const sx = sx0 + colW*(i + .5); ctx.font = UIF(700, 40); ctx.fillStyle = C.ink; ctx.fillText(n, sx, ay - 4); ctx.font = UIF(400, 28); ctx.fillText(l, sx, ay + 38); });
+        ctx.textAlign = "left"; }
+      yy += 2*ar + 40;
+      ctx.font = UIF(700, 32); ctx.fillStyle = C.ink; ctx.fillText(name, x0 + pad, yy + 30); yy += 46;
+      ctx.font = UIF(400, 30); ctx.fillStyle = C.ink; bio.forEach((l, i) => ctx.fillText(l, x0 + pad, yy + 28 + i*40)); yy += bio.length*40 + 34;
+      const bw = (cw - 2*pad - 16) / 2;
+      rr(ctx, x0 + pad, yy, bw, 92, 18); ctx.fillStyle = "#0095F6"; ctx.fill();
+      rr(ctx, x0 + pad + bw + 16, yy, bw, 92, 18); ctx.fillStyle = C.btn2; ctx.fill();
+      ctx.textAlign = "center"; ctx.font = UIF(700, 34); ctx.fillStyle = "#FFFFFF"; ctx.fillText("Follow", x0 + pad + bw/2, yy + 58);
+      ctx.fillStyle = C.ink; ctx.fillText("Message", x0 + pad + bw*1.5 + 16, yy + 58); ctx.textAlign = "left";
+    };
+  }
+  const head = s.headline ? [headItem(s, s.headline, 64*sc, 800, W - 2*M, 0)] : [];
+  const tail = s.sub ? [{k:"rich", text:s.sub, size:30*sc, weight:500, maxW:W - 2*M, lh:1.22*(s.lh||1), color:"rgba(255,255,255,.84)", gap:0}] : [];
+  const hh = head.length ? stackHeight(ctx, head) : 0, th = tail.length ? stackHeight(ctx, tail) : 0;
+  const total = hh + (hh ? 60 : 0) + cardH + (th ? 50 + th : 0), y = Math.max(160, (H - total)/2);
+  if (head.length) drawStack(ctx, head, y, "center", W/2, t, false);
+  const cy = y + hh + (hh ? 60 : 0);
+  if (sh === "youtube" || sh === "subscribe"){ ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; rr(ctx, x0, cy, cw, cardH, 34); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+    if (!dark){ rr(ctx, x0, cy, cw, cardH, 34); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.stroke(); } }
+  draw(cy);
+  if (tail.length) drawStack(ctx, tail, cy + cardH + 50, "center", W/2, t, false);
+}
+/* ---------- slide templates (Joseph, 2026-12-01) ----------
+   slide.design picks a shape for the slide's layout (unset = the classic look); slide.tone colours the
+   main (or top) panel and slide.tone2 the bottom one: unset = the day's dark base, "light" = slide.paper
+   (white unless picked), "accent" = the day colour. A slide with none of them draws exactly as before. */
+const PAPER = "#FFFFFF";
+const DESIGNS = {
+  split: [["classic", "Classic", {}], ["whiteTop", "White top", {tone:"light"}], ["whiteBot", "White bottom", {tone2:"light"}],
+          ["colour", "White + colour", {tone:"light", tone2:"accent"}], ["diag", "Diagonal", {design:"diag", tone:"light"}],
+          ["wave", "Wave", {design:"wave", tone2:"accent"}], ["cards", "Cards", {design:"cards", tone:"light"}],
+          ["chat", "Chat bubbles", {design:"chat", tone:"light", tone2:"accent"}]],
+  photo: [["classic", "Classic", {}], ["white", "White page", {tone:"light"}], ["card", "Text card", {design:"card", tone:"light"}],
+          ["circle", "Circle", {design:"circle"}], ["arch", "Arch", {design:"arch", tone:"light"}], ["blob", "Blob", {design:"blob", align:"left"}],
+          ["quote", "Big quote", {design:"quote", align:"left"}], ["frame", "Frame", {design:"frame"}]],
+  step:  [["classic", "Classic", {}], ["badge", "Number badge", {design:"badge"}], ["outline", "Outline number", {design:"outline"}],
+          ["white", "White page", {tone:"light"}]],
+  cta:   [["classic", "Classic", {}], ["white", "White page", {tone:"light"}], ["colour", "Day colour", {tone:"accent"}],
+          ["youtube", "Watch on YouTube", {design:"youtube"}], ["youtubeLight", "Watch, light", {design:"youtube", tone:"light"}],
+          ["subscribe", "Subscribe", {design:"subscribe"}], ["follow", "Instagram follow", {design:"follow"}],
+          ["followLight", "Instagram, light", {design:"follow", tone:"light"}], ["tiktok", "TikTok follow", {design:"tiktok"}]],
+  quiz:  [["classic", "Classic", {}], ["white", "White page", {tone:"light"}], ["colour", "Day colour", {tone:"accent"}]],
+  trivia:[["classic", "Quiz bubbles", {}], ["white", "Bubbles, white", {tone:"light"}], ["panel", "Bold panel", {design:"panel"}],
+          ["panelColour", "Bold panel, day colour", {design:"panel", tone:"accent"}], ["speech", "Speech card", {design:"speech"}],
+          ["speechColour", "Speech card, day colour", {design:"speech", tone:"accent"}], ["tilt", "Tilted card", {design:"tilt"}],
+          ["tiltWhite", "Tilted card, white", {design:"tilt", tone:"light"}]],
+  dodont:[["classic", "Classic", {}], ["white", "White page", {tone:"light"}], ["colour", "Day colour", {tone:"accent"}]],
+  paper: [["classic", "Spiral", {}], ["scallop", "Scalloped", {design:"scallop"}], ["colour", "Spiral, day colour", {tone:"accent"}],
+          ["scallopColour", "Scalloped, day colour", {design:"scallop", tone:"accent"}]],
+  chat:  [["classic", "Messages", {}], ["lock", "Lock screen", {design:"lock"}], ["colour", "Messages, day colour", {tone:"accent"}],
+          ["lockColour", "Lock screen, day colour", {design:"lock", tone:"accent"}]]
+};
+const DESIGN_KEYS = ["design", "tone", "tone2"];
+const SHAPES = {split:["diag", "wave", "cards", "chat"], photo:["card", "circle", "arch", "blob", "quote", "frame"], step:["badge", "outline"], cta:["youtube", "subscribe", "follow", "tiktok"], quiz:[], trivia:["tilt", "panel", "speech"], dodont:[], paper:["scallop"], chat:["lock"]};
+const shapeOf = s => (SHAPES[s.layout] || []).includes(s.design) ? s.design : null;
+// reel covers and Unbroken's pill / bar covers (slide.tpl) keep their own styles
+const designed = s => !IS_REEL && !s.tpl && !!(shapeOf(s) || s.tone || (s.layout === "split" && s.tone2));
+const designIs = (s, set) => !s.tpl && DESIGN_KEYS.every(k => (s[k] || null) === (set[k] || null));
+const toneFill = (s, t, k) => k === "light" ? (SHEETED.includes(s.layout) ? PAPER : s.paper || PAPER) : k === "accent" ? t.accent : null;
+function contrast(a, b){ const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+// PANEL: the panel the text is on. LIGHT: what drawSlide needs for the label, logo and arrow on a template:
+// top = ink for the logo on a light top, pill = a label colour that reads there, bottom = the colour under the arrow
+let PANEL = null, LIGHT = {};
+/* colours for a panel: the slide's text colour if it reads on it, else ink; the highlight and pills keep the
+   day colour where it reads and shift toward ink where it doesn't (sky blue or white on a white panel) */
+function panelOf(s, t, fill){
+  const ink = s.textColor && contrast(s.textColor, fill) >= 3 ? s.textColor : inkFor(fill);
+  const hi = [t.hi, mix(t.hi, ink, .45), t.base].find(c => contrast(c, fill) >= 2.4 && contrast(c, ink) >= 1.4) || ink;
+  const pill = [t.accent, t.base, ink].find(c => contrast(c, fill) >= 1.6) || ink;
+  return {fill, ink, light: lum(fill) > .45, sub: hexA(ink, .8), pill,
+    t: {...t, base: fill, fade: fill, panel: true, glow: contrast(t.accent, fill) >= 1.3 ? t.accent : null, hi, box: hi, accent: pill, ink: inkFor(pill)},
+    s: {...s, textColor: ink}};
+}
+/* draws with the panel's colours; text on a light panel never gets a shadow */
+function onPanel(P, fn){
+  const was = PANEL, sh = SHADOW; PANEL = P; if (P && P.light) SHADOW = 0;
+  try { fn(); } finally { PANEL = was; SHADOW = sh; }
+}
+function inked(img, ink){
+  // the white parts of a logo in the panel's ink, so it reads on a light panel; coloured parts stay
+  let m = INKED.get(img); if (!m) INKED.set(img, m = new Map());
+  if (m.has(ink)) return m.get(ink);
+  const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(img, 0, 0);
+  try {
+    const d = x.getImageData(0, 0, c.width, c.height), a = d.data, [r, g, b] = hexRGB(ink);
+    for (let i = 0; i < a.length; i += 4) if (Math.min(a[i], a[i+1], a[i+2]) > 150){ a[i] = r; a[i+1] = g; a[i+2] = b; }
+    x.putImageData(d, 0, 0);
+  } catch(e){ return img; }
+  m.set(ink, c); return c;
+}
+const INKED = new WeakMap();
+function drawDesigned(ctx, p, s, t){
+  const sh = shapeOf(s);
+  if (s.layout === "split") return drawSplitDesign(ctx, p, s, t, sh);
+  const fill = toneFill(s, t, s.tone), P = fill ? panelOf(s, t, fill) : null;
+  const img = s.textOnly ? null : getImg(s.img);
+  const own = {step:drawStepLayout, cta:drawCtaLayout, quiz:drawQuizLayout, trivia:drawTriviaLayout, dodont:drawDoDontLayout, paper:drawPaperLayout, chat:drawChatLayout}[s.layout];
+  if (own){
+    // the layout on the chosen colour; the step number's badge / outline, the paper's top and the lock screen
+    // are picked inside the layout
+    onPanel(P, () => own(ctx, p, P ? {...P.s, topFade: 0} : s, P ? P.t : t));
+    if (P && !img){ LIGHT.pill = P.pill; if (P.light) LIGHT.top = P.ink; }
+    if (P && !LIGHT.bottom) LIGHT.bottom = fill;   // unless the layout put something of its own under the arrow
+    return;
+  }
+  if (!sh || sh === "frame"){
+    // "White page" (and Frame): the classic photo layout on the chosen colour; a photo fades into it
+    onPanel(P, () => drawPhotoLayout(ctx, p, P ? {...P.s, topFade: 0} : s, P ? P.t : t));
+    if (P && !img){ LIGHT.pill = P.pill; if (P.light) LIGHT.top = P.ink; }
+    if (P && (!img || s.textPos !== "top")) LIGHT.bottom = fill;
+    if (sh === "frame"){
+      ctx.save(); shadowOn(ctx, false); ctx.lineWidth = 4; ctx.strokeStyle = P ? P.pill : t.accent;
+      rr(ctx, 44, 44, W - 88, H - 88, 30); ctx.stroke(); ctx.restore();
+    }
+    return;
+  }
+  if (sh === "card") return drawCardDesign(ctx, p, s, t, img);
+  drawHeroDesign(ctx, p, s, t, sh, img, P);
+}
+/* the slide's text (and cover arrow) for a template's own layouts, measured as the classic layout does */
+function designItems(s, t, opts){
+  const items = textItems(s, t, s.isCover);
+  return items.filter(it => !(opts.noChip && it.k === "chip") && !(opts.noArrow && it.k === "arrow")).map((it, i) => i ? it : {...it, gap: 0});
+}
+function sideChip(ctx, s, t){
+  if (!hasChip(s) || s.chipPos === "above") return;
+  const right = s.chipPos === "top-right";
+  drawChip(ctx, s.chip, right ? W - M : M, (s.hideLabel ? 72 : 140) + TOP_NUDGE, right ? "right" : "left", t);
+}
+/* "Text card": the photo full bleed, the words on a rounded card (white unless picked) */
+function drawCardDesign(ctx, p, s, t, img){
+  drawBase(ctx, t);
+  if (img){
+    drawCover(ctx, img, 0, 0, W, H, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1));
+    if (s.dim){ ctx.fillStyle = hexA(t.fade, clamp(+s.dim, 0, 1)); ctx.fillRect(0, 0, W, H); }
+    drawTopShade(ctx, s, t);
+  }
+  const fill = toneFill(s, t, s.tone) || mix(t.base, "#ffffff", .07), P = panelOf(s, t, fill);
+  const left = s.align === "left", pad = 54, cx = M - pad, cw = W - 2*cx;
+  const items = designItems(P.s, P.t, {noArrow: P.light});
+  const total = stackHeight(ctx, items), ch = total + 2*pad;
+  const pos = s.textPos || (img ? "bottom" : "middle");
+  const cy = pos === "top" ? 172 : pos === "middle" ? (H - ch)/2 : H - 150 - ch;
+  ctx.save();
+  if (img){ ctx.shadowColor = "rgba(0,0,0,.32)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 14; }
+  rr(ctx, cx, cy, cw, ch, 40); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  onPanel(P, () => drawStack(ctx, items, cy + pad, left ? "left" : "center", left ? M : W/2, P.t, false));
+  sideChip(ctx, s, t);
+}
+/* Circle, Arch and Blob: the photo inside a shape at the top, the words underneath. Without a photo the
+   shape stays as a quiet outline / tint behind the words. Big quote: a large quote mark, the words, and the
+   guest as a small round photo with their name. */
+function heroPath(ctx, sh, b){
+  ctx.beginPath();
+  if (sh === "circle"){ ctx.arc(b.x + b.w/2, b.y + b.h/2, b.w/2, 0, Math.PI*2); return; }
+  if (sh === "arch"){ const r = b.w/2; ctx.moveTo(b.x, b.y + b.h); ctx.lineTo(b.x, b.y + r); ctx.arc(b.x + r, b.y + r, r, Math.PI, 0); ctx.lineTo(b.x + b.w, b.y + b.h); ctx.closePath(); return; }
+  // blob: a smooth closed curve through points at slightly different distances from the centre
+  const cx = b.x + b.w/2, cy = b.y + b.h/2, R = [1, .9, 1.04, .93, 1.02, .88, 1.05, .95], n = R.length;
+  const pt = k => { const a = k / n * Math.PI*2 - Math.PI/2, r = R[(k + n) % n]; return [cx + Math.cos(a)*b.w/2*r, cy + Math.sin(a)*b.h/2*r]; };
+  for (let k = 0; k <= n; k++){
+    const [x1, y1] = pt(k), [x2, y2] = pt(k + 1), mx = (x1 + x2)/2, my = (y1 + y2)/2;
+    if (!k){ ctx.moveTo(mx, my); continue; }
+    const [px, py] = pt(k); ctx.quadraticCurveTo(px, py, mx, my);
+  }
+  ctx.closePath();
+}
+function drawHeroDesign(ctx, p, s, t, sh, img, P){
+  const T = P ? P.t : t, line = P ? P.pill : t.accent;
+  drawBase(ctx, T);
+  const left = s.align === "left", x0 = left ? M : W/2;
+  if (sh === "quote") return drawQuoteDesign(ctx, p, s, t, img, P);
+  const b = sh === "circle" ? {x: W/2 - 300, y: 196, w: 600, h: 600}
+          : sh === "arch" ? {x: M + 40, y: 186, w: W - 2*M - 80, h: 640}
+          : {x: W - M - 640, y: 170, w: 640, h: 620};
+  ctx.save(); shadowOn(ctx, false);
+  if (img){
+    // the quiet echo of the shape: a thin day-colour ring / outline, or a tinted twin behind the blob
+    if (sh === "circle"){ ctx.beginPath(); ctx.arc(b.x + b.w/2, b.y + b.h/2, b.w/2 + 22, 0, Math.PI*2); ctx.lineWidth = 4; ctx.strokeStyle = line; ctx.stroke(); }
+    else if (sh === "arch"){ heroPath(ctx, sh, {...b, x: b.x + 20, y: b.y + 20}); ctx.lineWidth = 4; ctx.strokeStyle = line; ctx.stroke(); }
+    else { ctx.save(); ctx.translate(b.x + b.w/2, b.y + b.h/2); ctx.rotate(.5); ctx.translate(-(b.x + b.w/2) - 34, -(b.y + b.h/2) + 26); heroPath(ctx, sh, b); ctx.fillStyle = hexA(line, .9); ctx.fill(); ctx.restore(); }
+    ctx.save(); heroPath(ctx, sh, b); ctx.clip();
+    drawCover(ctx, img, b.x, b.y, b.w, b.h, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1));
+    if (s.dim){ ctx.fillStyle = hexA(T.fade, clamp(+s.dim, 0, 1)); ctx.fillRect(b.x, b.y, b.w, b.h); }
+    ctx.restore();
+  }
+  ctx.restore();
+  const items = designItems(P ? P.s : s, T, {noArrow: !!(P && P.light)});
+  const total = stackHeight(ctx, items);
+  let top;
+  if (img){
+    // the words sit in the space under the shape, as high as they can while staying in it
+    const a = b.y + b.h + (sh === "blob" ? 60 : 70), z = H - SAFE_B;
+    top = total <= z - a ? a + Math.min(40, (z - a - total)/2) : z - total;
+  } else {
+    // no photo: the shape stays as a quiet form: a ring around the words, an arch they sit in like a
+    // window, or blobs in the corners with the words low on the left
+    top = sh === "arch" ? Math.max(690, 690 + (H - 196 - 690 - total)/2) : sh === "blob" ? Math.max(600, H - SAFE_B - total) : Math.max(170, (H - total)/2 + 10);
+    ctx.save(); shadowOn(ctx, false);
+    const cy = top + total/2;
+    if (sh === "circle"){
+      const r = Math.max(470, total/2 + 120);
+      ctx.beginPath(); ctx.arc(W/2, cy, r, 0, Math.PI*2); ctx.fillStyle = hexA(line, .1); ctx.fill();
+      ctx.beginPath(); ctx.arc(W/2, cy, r + 26, 0, Math.PI*2); ctx.lineWidth = 3; ctx.strokeStyle = hexA(line, .6); ctx.stroke();
+    } else if (sh === "arch"){
+      const w = W - 120, b2 = {x: 60, y: 196, w, h: H - 176 - 196};
+      heroPath(ctx, sh, b2); ctx.fillStyle = hexA(line, P && P.light ? .06 : .1); ctx.fill();
+      heroPath(ctx, sh, {...b2, x: b2.x + 18, y: b2.y + 18}); ctx.lineWidth = 3; ctx.strokeStyle = hexA(line, .6); ctx.stroke();
+    } else {
+      ctx.save(); ctx.translate(W*.8, 330); ctx.rotate(.5); heroPath(ctx, sh, {x: -300, y: -280, w: 600, h: 560}); ctx.fillStyle = hexA(line, .85); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(30, 560); ctx.rotate(-.4); heroPath(ctx, sh, {x: -170, y: -150, w: 340, h: 300}); ctx.fillStyle = hexA(line, .22); ctx.fill(); ctx.restore();
+    }
+    ctx.restore();
+  }
+  onPanel(P, () => drawStack(ctx, items, top, left ? "left" : "center", x0, T, false));
+  if (P){ LIGHT.pill = P.pill; LIGHT.bottom = P.fill; if (P.light) LIGHT.top = P.ink; }
+  sideChip(ctx, s, t);
+}
+function drawQuoteDesign(ctx, p, s, t, img, P){
+  const T = P ? P.t : t, ink = P ? P.ink : "#FFFFFF", line = P ? P.pill : t.accent;
+  const left = s.align === "left", x0 = left ? M : W/2;
+  const bare = String(s.headline || "").trim().replace(/^["“”']+|["“”']+$/g, "");
+  const items = designItems({...(P ? P.s : s), headline: bare, chip: {name: "", title: ""}}, T, {noArrow: true});
+  const total = stackHeight(ctx, items), mark = 250, markH = mark * .5;
+  // the guest at the bottom: a round photo (if there is one) with their name and title beside it
+  const who = hasChip(s) ? s.chip : null, av = img ? 150 : 0, foot = (who || img) ? Math.max(av, who ? 70 : 0) : 0;
+  const footY = H - SAFE_B - foot;
+  const area = [176, foot ? footY - 70 : H - SAFE_B], block = markH + 34 + total;
+  const y0 = Math.max(area[0], area[0] + (area[1] - area[0] - block) / 2);
+  ctx.save(); shadowOn(ctx, false);
+  ctx.font = `400 ${mark * 1.3}px "DM Serif Display", Georgia, serif`; ctx.fillStyle = line; ctx.textAlign = left ? "left" : "center";
+  ctx.fillText("“", left ? x0 - 10 : x0, y0 + mark * .86); ctx.restore();
+  onPanel(P, () => drawStack(ctx, items, y0 + markH + 34, left ? "left" : "center", x0, T, false));
+  if (foot){
+    ctx.save(); shadowOn(ctx, false);
+    ctx.font = "700 30px Montserrat, system-ui, sans-serif"; const nw = who ? ctx.measureText(who.name).width : 0;
+    ctx.font = "500 24px Montserrat, system-ui, sans-serif"; const tw = who && who.title ? ctx.measureText(who.title).width : 0;
+    const textW = Math.max(nw, tw), gw = (img ? av + (who ? 28 : 0) : 46) + textW;
+    let fx = left ? M : W/2 - gw/2;
+    khPush(ctx, s, "chipB", {x: fx, y: footY, w: gw, h: foot});
+    if (img){
+      ctx.save(); ctx.beginPath(); ctx.arc(fx + av/2, footY + av/2, av/2, 0, Math.PI*2); ctx.clip();
+      drawCover(ctx, img, fx, footY, av, av, s.fx, s.fy, s.zoom, bwOf(p, s), rtOf(s, 1)); ctx.restore();
+      ctx.beginPath(); ctx.arc(fx + av/2, footY + av/2, av/2 + 8, 0, Math.PI*2); ctx.lineWidth = 3; ctx.strokeStyle = line; ctx.stroke();
+      fx += av + 28;
+    } else { ctx.fillStyle = line; ctx.fillRect(fx, footY + foot/2 - 2, 30, 4); fx += 46; }
+    if (who){
+      const cy = footY + foot/2;
+      ctx.textAlign = "left"; ctx.font = "700 30px Montserrat, system-ui, sans-serif"; ctx.fillStyle = ink; ctx.fillText(who.name, fx, who.title ? cy - 4 : cy + 10);
+      if (who.title){ ctx.font = "500 24px Montserrat, system-ui, sans-serif"; ctx.fillStyle = hexA(ink.startsWith("#") ? ink : "#FFFFFF", .7); ctx.fillText(who.title, fx, cy + 30); }
+    }
+    ctx.restore(); ctx.restore();
+  }
+  if (P){ LIGHT.pill = P.pill; LIGHT.bottom = P.fill; if (P.light) LIGHT.top = P.ink; }
+}
+/* Two stills with templates: each half is a panel (dark, white or the day colour) cut straight, on a
+   diagonal or a wave, or set as two rounded cards; Chat bubbles puts the two texts in speech bubbles. */
+function drawSplitDesign(ctx, p, s, t, sh){
+  const f1 = toneFill(s, t, s.tone), f2 = toneFill(s, t, s.tone2), hh = H/2;
+  if (sh === "chat") return drawChatDesign(ctx, p, s, t, f1, f2);
+  let A, B, edge = null;
+  if (sh === "cards"){
+    drawBase(ctx, t);
+    const x = 48, w = W - 96, g = 14, top = 168, bot = H - 128;
+    A = {card: true, x, y: top, w, h: hh - g - top, path: c => rr(c, x, top, w, hh - g - top, 40), zone: [top, hh - g], ib: hh - g - 44};
+    B = {card: true, x, y: hh + g, w, h: bot - hh - g, path: c => rr(c, x, hh + g, w, bot - hh - g, 40), zone: [hh + g, bot], ib: bot - 44};
+  } else {
+    // the edge between the halves: straight, a diagonal (lower on the left) or a gentle wave
+    const amp = sh === "diag" ? 84 : sh === "wave" ? 40 : 0;
+    edge = x => sh === "diag" ? hh + amp - 2*amp*x/W : sh === "wave" ? hh + amp*Math.sin(x/W*Math.PI*2 + .6) : hh;
+    const trace = c => { for (let x = 0; x <= W; x += 20) c.lineTo(x, edge(x)); };
+    A = {x: 0, y: 0, w: W, h: hh + amp, path: c => { c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, edge(W)); for (let x = W; x >= 0; x -= 20) c.lineTo(x, edge(x)); c.closePath(); },
+         zone: [72, hh - amp], ib: hh - amp - 44};
+    B = {x: 0, y: hh - amp, w: W, h: hh + amp, path: c => { c.beginPath(); c.moveTo(0, edge(0)); trace(c); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); },
+         zone: [hh + amp - 40, H - 40], ib: H - SAFE_B};
+  }
+  drawPanel(ctx, p, s, t, 1, A, f1); drawPanel(ctx, p, s, t, 2, B, f2);
+  if (edge && sh && f1 !== t.accent && f2 !== t.accent){
+    // a thin day-colour line along the cut (left out when a half is already the day colour)
+    ctx.save(); shadowOn(ctx, false); ctx.beginPath(); for (let x = 0; x <= W; x += 20) ctx[x ? "lineTo" : "moveTo"](x, edge(x));
+    ctx.lineWidth = 6; ctx.strokeStyle = t.accent; ctx.stroke(); ctx.restore();
+  }
+  const im1 = !s.textOnly && getImg(s.img), im2 = !s.textOnly && getImg(s.img2);
+  if (sh !== "cards"){
+    if (f1 && !im1){ const P = panelOf(s, t, f1); LIGHT.pill = P.pill; if (P.light) LIGHT.top = P.ink; }
+    if (f2 && (!im2 || ((s.fade2 ?? s.fade ?? 1) > .5))) LIGHT.bottom = f2;   // a photo fades into it at the bottom
+  }
+}
+function drawPanel(ctx, p, s, t, which, R, fill){
+  const ref = which === 1 ? s.img : s.img2, img = s.textOnly ? null : getImg(ref);
+  const tag = which === 1 ? s.tag : s.tag2, text = which === 1 ? s.headline : s.text2;
+  const sc = (which === 2 ? s.scale2 : null) ?? s.scale ?? 1;
+  const chip = which === 1 ? s.chip1 : s.chip, showChip = chip && String(chip.name || "").trim();
+  const P = fill ? panelOf(s, t, fill) : null, T = P ? P.t : t;
+  ctx.save(); R.path(ctx); ctx.clip();
+  if (img){
+    drawCover(ctx, img, R.x, R.y, R.w, R.h, which === 1 ? s.fx : s.fx2, which === 1 ? s.fy : s.fy2, which === 1 ? s.zoom : s.zoom2, bwOf(p, s), rtOf(s, which));
+    const fc = P ? fill : t.fade, dm = which === 1 ? s.dim : s.dim2;
+    if (dm){ ctx.fillStyle = hexA(fc, clamp(+dm, 0, 1)); ctx.fillRect(R.x, R.y, R.w, R.h); }
+    const f = (which === 2 ? s.fade2 : null) ?? s.fade ?? 1, fh = clamp((which === 2 ? s.fadeH2 : null) ?? s.fadeH ?? .64, .2, .8);
+    const y1 = R.ib + 44, g = ctx.createLinearGradient(0, y1 - (y1 - R.y)*fh, 0, y1);
+    g.addColorStop(0, hexA(fc, 0)); g.addColorStop(.45, hexA(fc, Math.min(1, .55*f))); g.addColorStop(1, hexA(fc, Math.min(1, .86*f)));
+    ctx.fillStyle = g; ctx.fillRect(R.x, R.y, R.w, R.h);
+    if (which === 1 && !P && R.y === 0) drawTopShade(ctx, s, t);
+  } else if (P){ ctx.fillStyle = fill; ctx.fillRect(R.x, R.y, R.w, R.h); }
+  else drawBase(ctx, which === 1 || R.card ? {...t, base: mix(t.base, "#ffffff", R.card ? .09 : .06)} : t, R.x, R.y, R.w, R.h);
+  const items = [];
+  if (tag) items.push({k:"pill", text:tag, gap:22});
+  if (text) items.push(headItem(P ? P.s : s, text, (img ? 48 : 58)*sc, img ? 700 : 800, W - 2*M, 22));
+  if (items.length) items[0].gap = 0;
+  const chipRoom = showChip ? 58 + (items.length ? 22 : 0) : 0;
+  const total = stackHeight(ctx, items) + chipRoom;
+  const top = img ? R.ib - total : R.zone[0] + (R.zone[1] - R.zone[0] - total)/2;
+  if (TXT) TXT.key = which === 1 ? "text" : "text2";
+  onPanel(P, () => drawStack(ctx, items, top + chipRoom, "center", W/2, T, !!img));
+  if (showChip){
+    const cw = chipW(ctx, chip);
+    khPush(ctx, s, which === 1 ? "chipA" : "chipB", {x: W/2 - cw/2, y: top, w: cw, h: 58});
+    drawChip(ctx, chip, W/2, top, "center", t); ctx.restore();
+  }
+  ctx.restore();
+}
+function drawChatDesign(ctx, p, s, t, f1, f2){
+  drawBase(ctx, t);
+  const av = 132, pad = 46, gap = 64;
+  const bub = which => {
+    const fill = (which === 1 ? f1 : f2) || mix(t.base, "#ffffff", .12), P = panelOf(s, t, fill);
+    const img = s.textOnly ? null : getImg(which === 1 ? s.img : s.img2);
+    const x0 = which === 1 ? M + (img ? av + 22 : 0) : M + 70, x1 = which === 1 ? W - M - 70 : W - M - (img ? av + 22 : 0);
+    const tag = which === 1 ? s.tag : s.tag2, text = which === 1 ? s.headline : s.text2;
+    const sc = (which === 2 ? s.scale2 : null) ?? s.scale ?? 1, chip = which === 1 ? s.chip1 : s.chip;
+    const items = [];
+    if (tag) items.push({k:"tag", text:tag, color:P.t.hi, gap:0});
+    if (text) items.push(headItem(P.s, text, 52*sc, 700, x1 - x0 - 2*pad, tag ? 18 : 0));
+    if (items.length) items[0].gap = 0;
+    const h = Math.max(stackHeight(ctx, items), 40) + 2*pad;
+    return {which, fill, P, img, x0, x1, items, h, chip: chip && String(chip.name || "").trim() ? chip : null};
+  };
+  const b1 = bub(1), b2 = bub(2), cr = b => b.chip ? 58 + 18 : 0;
+  const total = b1.h + cr(b1) + gap + b2.h + cr(b2), a = 186, z = H - SAFE_B;
+  let y = Math.max(a - 20, a + (z - a - total)/2);
+  [b1, b2].forEach(b => {
+    const mine = b.which === 1, w = b.x1 - b.x0;
+    ctx.save(); shadowOn(ctx, false);
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(b.x0, y, w, b.h, mine ? [44, 44, 44, 10] : [44, 44, 10, 44]); else rr(ctx, b.x0, y, w, b.h, 44);
+    ctx.fillStyle = b.fill; ctx.fill();
+    if (b.img){
+      const ax = mine ? M : W - M - av, ay = y + b.h - av;
+      ctx.save(); ctx.beginPath(); ctx.arc(ax + av/2, ay + av/2, av/2, 0, Math.PI*2); ctx.clip();
+      drawCover(ctx, b.img, ax, ay, av, av, mine ? s.fx : s.fx2, mine ? s.fy : s.fy2, mine ? s.zoom : s.zoom2, bwOf(p, s), rtOf(s, b.which)); ctx.restore();
+    }
+    ctx.restore();
+    if (TXT) TXT.key = mine ? "text" : "text2";
+    onPanel(b.P, () => drawStack(ctx, b.items, y + pad, "left", b.x0 + pad, b.P.t, false));
+    if (b.chip){
+      const cw = chipW(ctx, b.chip), cx = mine ? b.x0 : b.x1 - cw, cy = y + b.h + 18;
+      khPush(ctx, s, mine ? "chipA" : "chipB", {x: cx, y: cy, w: cw, h: 58});
+      drawChip(ctx, b.chip, cx, cy, "left", t); ctx.restore();
+    }
+    y += b.h + cr(b) + gap;
+  });
 }
 function arrowShown(s, i, n, p){ return s.arrow ?? (!single(p) && i < n - 1); }
 function drawSwipe(ctx, color){
@@ -1088,6 +2280,8 @@ function drawSlide(ctx, p, s, i, n){
   H = postH(p); IS_REEL = p.format === "reel";
   // a reel cover is a single image: no layouts, labels, arrows or counters
   if (IS_REEL){ s = Object.assign({}, s, {layout:"photo", isCover:true, coverArrow:false, hideLabel:!s.reelLabel, arrow:false}); i = 0; n = 1; }
+  // "speaker's name only on the cover": the guest name chips show on the first slide (or a cover) and nowhere else
+  if (p.nameCoverOnly && i > 0 && !s.isCover) s = Object.assign({}, s, {chip: {name: "", title: ""}, chip1: {name: "", title: ""}});
   ctx.save();
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   ctx.clearRect(0, 0, W, H);
@@ -1100,21 +2294,23 @@ function drawSlide(ctx, p, s, i, n){
   t.fade = s.fadeColor || t.base;
   if (s.boxColor){ t.hi = s.boxColor; t.box = s.boxColor; } else t.box = t.accent;
   if (p.format === "quote"){ drawQuoteCard(ctx, p, s, t); ctx.restore(); return; }
-  TXT = {s, key: "text"};
-  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
+  TXT = {s, key: "text"}; LIGHT = {}; PANEL = null;
+  if (designed(s)) drawDesigned(ctx, p, s, t); else
+  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout, quiz:drawQuizLayout, trivia:drawTriviaLayout, dodont:drawDoDontLayout, paper:drawPaperLayout, chat:drawChatLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
   shadowOn(ctx, false);
   drawOverlays(ctx, p, s);
   khPush(ctx, s, "label", labelBox(ctx, p, s, t));
   const badgeTop = s.badge && s.badgePos === "top-left" && s.layout !== "cta" && s.layout !== "split";
   if (badgeTop){ const f = s.badgeColor || t.accent; drawPill(ctx, s.badge.toUpperCase(), M, Math.max(56, M - 30) + TOP_NUDGE, {fill:f, color:inkFor(f), size:24, h:56, padX:24, sp:3}); }
-  else if (!s.hideLabel && s.layout !== "cta") drawPill(ctx, t.pillar.toUpperCase(), M, Math.max(56, M - 30) + TOP_NUDGE, {fill:t.accent, color:t.ink, size:22, h:52, padX:22});
+  else if (!s.hideLabel && s.layout !== "cta") drawPill(ctx, t.pillar.toUpperCase(), M, Math.max(56, M - 30) + TOP_NUDGE, {fill:LIGHT.pill || t.accent, color:LIGHT.pill ? inkFor(LIGHT.pill) : t.ink, size:22, h:52, padX:22});
   ctx.restore();
-  if (arrowShown(s, i, n, p)) drawSwipe(ctx, s.arrowColor);
+  if (arrowShown(s, i, n, p)) drawSwipe(ctx, LIGHT.bottom ? [s.arrowColor || "#FFFFFF", inkFor(LIGHT.bottom)].find(c => contrast(c, LIGHT.bottom) >= 2) || inkFor(LIGHT.bottom) : s.arrowColor);
   const logoOn = logoShown(s, i, n, p);
   khPush(ctx, s, "logo", logoOn ? logoBox(p, s) : null);
-  if (logoOn && LOGO.complete && LOGO.naturalWidth){ const lh = 58, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LOGO, W - M - lw, Math.max(53, M - 33) + TOP_NUDGE, lw, lh); }
-  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Montserrat, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn ? 166 : 97) + TOP_NUDGE, 2, "right"); }
-  else if (!logoOn && s.layout === "split" && MARK.complete && MARK.naturalWidth){ const h = 50, w = h * MARK.naturalWidth / MARK.naturalHeight; ctx.globalAlpha = .92; ctx.drawImage(MARK, W - M - w, 63 + TOP_NUDGE, w, h); ctx.globalAlpha = 1; }
+  // on a template's light top the white logo, counter and mark turn to the panel's ink
+  if (logoOn && LOGO.complete && LOGO.naturalWidth){ const lh = 58, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LIGHT.top ? inked(LOGO, LIGHT.top) : LOGO, W - M - lw, Math.max(53, M - 33) + TOP_NUDGE, lw, lh); }
+  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Montserrat, system-ui, sans-serif"; ctx.fillStyle = LIGHT.top ? hexA(LIGHT.top, .8) : "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn ? 166 : 97) + TOP_NUDGE, 2, "right"); }
+  else if (!logoOn && s.layout === "split" && MARK.complete && MARK.naturalWidth){ const h = 50, w = h * MARK.naturalWidth / MARK.naturalHeight; ctx.globalAlpha = .92; ctx.drawImage(LIGHT.top ? inked(MARK, LIGHT.top) : MARK, W - M - w, 63 + TOP_NUDGE, w, h); ctx.globalAlpha = 1; }
   ctx.restore();
   ctx.restore();
 }
@@ -1525,6 +2721,12 @@ function renderThumbs(){
     const ctx = c.getContext("2d"); ctx.save(); ctx.setTransform(c.width / W, 0, 0, c.height / postH(p), 0, 0);
     drawSlide(ctx, p, Object.assign({}, s0, clone(T.look)), 0, 1); ctx.restore();
   });
+  if (s0 && !single(p)) document.querySelectorAll("canvas[data-design]").forEach(c => {
+    const T = (DESIGNS[s0.layout] || []).find(d => d[0] === c.dataset.design); if (!T) return;
+    const v = Object.assign({}, s0, {design: null, tone: null, tone2: null, tpl: null}, clone(T[2]));
+    const ctx = c.getContext("2d"); ctx.save(); ctx.setTransform(c.width / W, 0, 0, c.height / postH(p), 0, 0);
+    drawSlide(ctx, p, v, state.slideIdx, p.slides.length); ctx.restore();
+  });
   document.querySelectorAll(".thumb canvas").forEach((c, i) => {
     const s = p.slides[i]; if (!s) return;
     const ctx = c.getContext("2d"); ctx.save(); ctx.setTransform(c.width / W, 0, 0, c.height / postH(p), 0, 0);
@@ -1680,6 +2882,24 @@ function bgPicker(p, scope, ref, label, note){
     ${lib ? `<span class="help">Or use one already in this post:</span>${lib}` : ""}
   </div>`;
 }
+/* the Template section: a gallery drawn with this slide's own photos and words, then the panel colours */
+const PAPERS = [{n:"White", c:"#FFFFFF"}, {n:"Cream", c:"#F6F1EA"}, {n:"Mist", c:"#EDF1F5"}, {n:"Blush", c:"#F6ECEB"}];
+function designSection(p, s, L){
+  const sh = s.tpl ? null : shapeOf(s), tones = [["", "Dark"], ["light", "White"], ["accent", "Day colour"]];
+  const names = L === "split" ? (sh === "chat" ? ["First bubble", "Second bubble"] : sh === "cards" ? ["Top card", "Bottom card"] : ["Top half", "Bottom half"])
+              : [sh === "card" ? "Card" : "Background"];
+  const sheet = SHEETED.includes(L), def = sheet ? CREAM : PAPER;   // the paper and the phone screen always take the colour
+  const light = sheet || s.tone === "light" || (L === "split" && s.tone2 === "light"), paper = (s.paper || def).toUpperCase();
+  return `<section class="grp"><h3>Template</h3>
+    <div class="tpl-grid">${DESIGNS[L].map(([k, name, set]) => `<button type="button" class="tpl${designIs(s, set) ? " on" : ""}" data-act="design" data-v="${k}"><canvas width="216" height="288" data-design="${k}"></canvas><span>${name}</span></button>`).join("")}</div>
+    <p class="help">A template changes the shapes and colours and keeps your photos and words. "Use this slide's look on every slide" copies it too.</p>
+    <div><span class="help">${names[0]}</span> ${seg("tone", tones, s.tone || "")}</div>
+    ${L === "split" ? `<div><span class="help">${names[1]}</span> ${seg("tone2", tones, s.tone2 || "")}</div>` : ""}
+    ${light ? `<div class="swatches"><span class="help">${L === "chat" ? "Phone screen colour" : L === "paper" ? "Paper colour" : "White panel colour"}</span>
+      ${PAPERS.map(b => `<button type="button" class="sw${paper === b.c ? " on" : ""}" style="--c:${b.c}" data-act="set-color" data-key="paper" data-c="${b.c === def ? "" : b.c}" aria-label="${b.n}" title="${b.n}"></button>`).join("")}
+      <input type="color" data-k="paper" value="${esc(s.paper || def)}" aria-label="Custom panel colour"></div>` : ""}
+  </section>`;
+}
 function inspSlide(){
   const p = cur(), s = curSlide();
   if (!p || !s) return `<p class="help">Open a post to edit its slides.</p>`;
@@ -1699,9 +2919,10 @@ function inspSlide(){
     <button type="button" class="btn sm ghost" data-act="save-preset">Save this look for new ${presetLabel(presetKey(p))}</button>
     ${state.presets[presetKey(p)] ? `<button type="button" class="link" data-act="clear-preset" style="align-self:flex-start">Forget the saved look for ${presetLabel(presetKey(p))}</button>` : ""}
   </section>`);
+  if (!reel && DESIGNS[L]) parts.push(designSection(p, s, L));
   const anyPhoto = hasPhoto(s);
   parts.push(`<section class="grp"><h3>${L === "split" ? "Photos" : "Photo"}</h3>
-    ${L === "split" ? picker(p, s, "img", "Top still") + picker(p, s, "img2", "Bottom still") : picker(p, s, "img", L === "step" ? "Background photo (faded)" : L === "cta" ? "Background photo (darkened)" : "Photo")}
+    ${L === "split" ? picker(p, s, "img", "Top still") + picker(p, s, "img2", "Bottom still") : picker(p, s, "img", L === "step" ? "Background photo (faded)" : L === "trivia" && !s.mc ? "Photo (in a circle above the question)" : L === "cta" && shapeOf(s) === "youtube" ? "Thumbnail (a 16:9 screenshot of the video)" : L === "cta" && shapeOf(s) ? "Profile picture (the host or the podcast)" : L === "cta" || ["quiz", "trivia", "dodont", "paper", "chat"].includes(L) ? "Background photo (darkened)" : "Photo")}
     ${anyPhoto ? `<div><span class="help">Black &amp; white</span> ${seg("bw", [["auto", "Day default"], ["on", "On"], ["off", "Off"]], s.bw === true ? "on" : s.bw === false ? "off" : "auto")}</div>
     ${L === "split" ? `<span class="help"><b>Top still</b></span>` : ""}
     ${slider("Fade", "fade", s.fade ?? 1, 0, 2, .01)}
@@ -1728,7 +2949,7 @@ function inspSlide(){
     ${(s.bgImg || p.bgImg) ? slider("Darken", "bgDim", s.bgDim ?? p.bgDim ?? .55, 0, 1, .01) : ""}
     <p class="help">Shows wherever the slide has no photo. To use one image on every slide, set it in Post → Background image.</p>
   </section>`);
-  if (L === "photo" || L === "step"){
+  if (L === "photo" || L === "step" || L === "paper" || L === "trivia"){
     const bf = s.badgeColor || themeOf(p).accent;
     parts.push(`<section class="grp"><h3>Badge</h3>
       ${field("Badge text", "badge", s.badge, {ph:"e.g. Exclusive"})}
@@ -1751,10 +2972,89 @@ function inspSlide(){
     txt.push(slider("Number opacity", "numAlpha", s.numAlpha ?? .22, 0, 1, .01) + slider("Number size", "numScale", s.numScale || 1, .4, 1.4, .01));
     txt.push(field("Step text", "headline", s.headline, {area:true, count:true, fmt:true}));
     txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+  } else if (L === "quiz"){
+    const kind = s.quiz || "", qn = quizQs(p).findIndex(x => x.id === s.id) + 1 || 1;
+    txt.push(`<div><span class="help">This slide is the</span> ${seg("quiz", QUIZ_KINDS, kind)}</div>`);
+    if (kind === "title"){
+      txt.push(field("Topic under the title", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+    } else if (kind === "answers"){
+      txt.push(field("Ask", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+      txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
+      txt.push(`<p class="help">One numbered box for each question slide in this post (${quizQs(p).length} now).</p>`);
+    } else {
+      txt.push(field("Label", "tag", s.tag, {ph:`Question ${qn}`}));
+      txt.push(field("Statement", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line under the options", "sub", s.sub, {area:true, rows:2, fmt:true}));
+    }
+    txt.push(`<div class="row2">${field("Option A", "optA", s.optA || "", {ph:quizOpt(p, {}, "optA")})}${field("Option B", "optB", s.optB || "", {ph:quizOpt(p, {}, "optB")})}</div>`);
+    txt.push(`<p class="help">Leave the options empty for True and False. A slide with no options of its own uses the first ones typed in this post.</p>`);
+  } else if (L === "trivia"){
+    const kind = s.mc || "", qn = mcQs(p).findIndex(x => x.id === s.id) + 1 || 1, ub = ubStudio();
+    txt.push(`<div><span class="help">This slide is the</span> ${seg("mc", MC_KINDS, kind)}</div>`);
+    if (kind === "title"){
+      txt.push(`<div class="swatches"><span class="help">Series</span>${MC_PRESETS.filter(x => x.ub === ub).map(x => `<button type="button" class="btn sm" data-act="mc-preset" data-v="${x.key}">${esc(x.name)}</button>`).join("")}</div>`);
+      txt.push(`<div class="row2">${field("First part", "tag", s.tag, {ph:"e.g. Konnected"})}${field("Big part", "tag2", s.tag2, {ph:"e.g. Trivia!"})}</div>`);
+      txt.push(field("Topic under it", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+    } else if (kind === "answers"){
+      txt.push(field("Ask", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+      txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
+      txt.push(`<p class="help">One numbered box for each question slide in this post (${mcQs(p).length} now).</p>`);
+    } else if (kind === "reveal"){
+      txt.push(field("Heading", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+      txt.push(`<p class="help">Lists each question's right answer, as picked on its slide. Put it last, or post it the next day.</p>`);
+    } else if (kind === "score"){
+      txt.push(field("Heading", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Score bands", "opts", s.opts, {area:true, rows:4, ph:"8-10: Soulmates\n5-7: Getting there\n0-4: Time for a date night"}));
+      txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
+      txt.push(`<p class="help">One band per line: the score, a colon, then what it means.</p>`);
+    } else {
+      const n = mcOpts(s).length;
+      txt.push(field("Label", "tag", s.tag, {ph:`Question ${qn}`}));
+      txt.push(field("Question", "headline", s.headline, {area:true, count:true, fmt:true}));
+      txt.push(field("Options (one per line, up to 4)", "opts", s.opts, {area:true, rows:4, fmt:true}));
+      txt.push(`<div><span class="help">Right answer (shown only on the Answers reveal)</span> ${seg("ans", [["", "Not set"], ...["A", "B", "C", "D"].slice(0, Math.max(2, n)).map(l => [l, l])], s.ans || "")}</div>`);
+      txt.push(field("Small line under it", "sub", s.sub, {area:true, rows:2, fmt:true}));
+      txt.push(`<p class="help">Points go in the Badge (e.g. ₵500). A photo shows in a circle above the question, for "Guess the guest".</p>`);
+    }
+  } else if (L === "dodont"){
+    txt.push(field("Don’t word", "tag", s.tag, {ph:"Don’t"}));
+    txt.push(field("Don’t line", "headline", s.headline, {area:true, count:true, fmt:true}));
+    txt.push(field("Do word", "tag2", s.tag2, {ph:"Do"}));
+    txt.push(field("Do line", "text2", s.text2, {area:true, count:true, fmt:true}));
+  } else if (L === "paper"){
+    txt.push(field("Tag at the top", "tag", s.tag, {ph:"e.g. Episode insights"}));
+    txt.push(field("Main text", "headline", s.headline, {area:true, count:true, fmt:true}));
+    txt.push(field("Paragraph", "sub", s.sub, {area:true, rows:4, fmt:true}));
+    txt.push(`<div class="row2">${field("Name at the bottom", "chip.name", s.chip.name, {ph:"Guest name"})}${field("Under the name", "chip.title", s.chip.title, {ph:"What they do"})}</div>`);
+    txt.push(`<p class="help">The badge (below) sits in a circle on the paper's corner.</p>`);
+  } else if (L === "chat"){
+    const lock = shapeOf(s) === "lock";
+    txt.push(field(lock ? "Time" : "Chat name", "tag", s.tag, {ph: lock ? "21:14" : "Us"}));
+    txt.push(field(lock ? "Notifications" : "Conversation", "headline", s.headline, {area:true, rows:7, fmt:true}));
+    txt.push(`<p class="help">One message per line, starting with who says it: <b>Her: Did you pay the light bill?</b> The first name sits on the left, the other on the right. A line with no name answers the one before it.</p>`);
+    txt.push(field(lock ? "Date line" : "Time line in the chat", "sub", s.sub, {ph: lock ? "Saturday, 2 Aug" : "Today 21:14"}));
   } else if (L === "cta"){
-    txt.push(field("Call to action", "headline", s.headline, {area:true, count:true, fmt:true}));
+    const mock = shapeOf(s);
+    txt.push(field(mock ? "The ask, above the mock-up" : "Call to action", "headline", s.headline, {area:true, count:true, fmt:true}));
+    if (mock === "youtube"){
+      txt.push(field("Video title (exact, as on YouTube)", "tag", s.tag, {ph:"The episode's exact YouTube title"}));
+      txt.push(`<div class="row2">${field("Line under the title", "tag2", s.tag2, {ph:CHANNEL.name + " · 12K views · 2 days ago"})}${field("Length", "num", s.num, {ph:"1:18:32"})}</div>`);
+    } else if (mock === "subscribe"){
+      txt.push(field("Channel name", "tag", s.tag, {ph:CHANNEL.name}));
+      txt.push(field("Numbers under it", "tag2", s.tag2, {ph:"217K subscribers · 536 videos"}));
+      txt.push(`<p class="help">Shows ${esc(CHANNEL.yt)} before the numbers. Numbers only show when you type them.</p>`);
+    } else if (mock){
+      txt.push(`<div class="row2">${field("Name", "tag", s.tag, {ph:CHANNEL.name})}${field("Handle", "handle", s.handle, {ph:CHANNEL.ig})}</div>`);
+      txt.push(field("Stats", "tag2", s.tag2, {ph: mock === "tiktok" ? "12 Following · 89.3K Followers · 1.2M Likes" : "1,928 posts · 89.3K followers · 12 following"}));
+      txt.push(field("Bio", "text2", s.text2, {area:true, rows:2, ph:"Africa's biggest business podcast"}));
+    }
     txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
-    txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
+    if (!mock) txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
   } else {
     txt.push(field("Tag above the text", "tag", s.tag, {ph:"e.g. The turning point"}));
     txt.push(field(reel || s.isCover ? "Cover hook" : "Main text", "headline", s.headline, {area:true, count:true, fmt:true}));
@@ -1836,9 +3136,10 @@ function inspPost(){
     ${p.format === "quote" ? `<p class="help">Quote card · one static image at ${W} × ${postH(p)}: a photo, the guest's words and who said them. Edit it in the Slide tab.</p>` : ""}
     ${p.format === "reel" ? `<p class="help">One static image at 1080 × 1440, the size your profile grid shows. Pick a cover template in the Slide tab.</p>` : ""}
   </section>
-  ${single(p) ? "" : `<section class="grp"><h3>Pillar label</h3>
+  ${single(p) ? "" : `<section class="grp"><h3>Label, counter and names</h3>
     ${field("Label on the slides", "label", p.label, {ph:d.pillar})}
     <label class="toggle"><input type="checkbox" data-pk="showCounter" ${p.showCounter ? "checked" : ""}> Show slide counter (01 / 07)</label>
+    <label class="toggle"><input type="checkbox" data-pk="nameCoverOnly" ${p.nameCoverOnly ? "checked" : ""}> Show the speaker's name only on the cover</label>
   </section>`}
   <section class="grp"><h3>Margins</h3>
     <label class="sl">Side margin<input type="range" data-pk="margin" data-num="1" min="60" max="170" step="2" value="${p.margin ?? MARGIN}"></label>
@@ -1877,7 +3178,7 @@ function renderInspector(){
   $("#tabPost").setAttribute("aria-selected", state.tab === "post");
   $("#insp").innerHTML = state.tab === "slide" ? inspSlide() : inspPost();
   foldSections();
-  if (document.querySelector("canvas[data-tpl]")) renderThumbs();
+  if (document.querySelector("canvas[data-tpl], canvas[data-design]")) renderThumbs();
   document.querySelectorAll("canvas[data-qtpl]").forEach(c => {
     const p = cur(), s0 = curSlide(); if (!p || !s0) return;
     const ctx = c.getContext("2d"); ctx.save(); ctx.setTransform(c.width / W, 0, 0, c.height / postH(p), 0, 0);
@@ -2368,6 +3669,9 @@ function wire(){
     const format = $("#newFormat").value;
     const slides = templateFor(day, format), look = state.presets[format === "carousel" ? day : format];
     if (look) slides.forEach(x => Object.assign(x, clone(look)));
+    // carousels show no pillar label (the pillar stays in the post's data for the team), set text left (Joseph, 2026-12-01)
+    // and start with the top shade off (Joseph, 2026-12-02)
+    if (format === "carousel") slides.forEach(x => { x.hideLabel = true; x.align = "left"; x.topFade = 0; });
     state.posts.set(id, normPost(id, {title: `${format === "carousel" ? DAYS[day].pillar : FORMAT_NAME[format]} · ${fmtDate(date)}`, format, date, day, status:"draft", slides, showCounter: format === "carousel" && day === "sun"}));
     $("#newForm").hidden = true; $("#newPostBtn").setAttribute("aria-expanded", "false");
     openPost(id); touch(id, true);
@@ -2391,7 +3695,10 @@ function wire(){
     }
     if (e.target.closest("#addSlideBtn")){
       const layout = $("#addLayout").value;
-      const s = S({layout, headline: layout === "cta" ? DAYS[p.day].cta : layout === "split" ? "Top text" : "New slide text", text2: layout === "split" ? "Bottom text" : "", tag: layout === "step" ? "Step" : "", num: layout === "step" ? String(p.slides.filter(x => x.layout === "step").length + 1) : ""});
+      const s = S({layout, headline: layout === "cta" ? DAYS[p.day].cta : layout === "split" ? "Top text" : layout === "quiz" ? "Write a statement people can answer true or false." : layout === "trivia" ? "Write the *question* here?" : layout === "dodont" ? "What not to do, in one line." : layout === "paper" ? "The *one line* people should remember." : layout === "chat" ? "Her: Did you pay the light bill?\nHim: I thought you did\nHer: So who has been paying it?" : "New slide text", text2: layout === "split" ? "Bottom text" : layout === "dodont" ? "What to do instead, in one line." : "", tag: layout === "step" ? "Step" : "", num: layout === "step" ? String(p.slides.filter(x => x.layout === "step").length + 1) : ""});
+      s.hideLabel = !p.slides.length || p.slides.every(x => x.hideLabel);   // a new slide follows the post: no label unless the post shows it
+      s.align = (p.slides[state.slideIdx] || {}).align || "left";            // and lines up like the slide you're on (left in a new post)
+      s.topFade = (p.slides[state.slideIdx] || {}).topFade ?? 0;             // with its top shade (off in a new post)
       const at = p.slides.length && p.slides[p.slides.length - 1].layout === "cta" && layout !== "cta" ? p.slides.length - 1 : p.slides.length;
       p.slides.splice(at, 0, s); state.slideIdx = at; renderStage(); renderInspector(); touch(p.id); return;
     }
@@ -2547,8 +3854,19 @@ function wire(){
       else if (key === "hlStyle"){ s.hlStyle = v; s.hlLast = v; }
       else if (key === "textOnly") s.textOnly = v === "true";
       else if (key === "bw") s.bw = v === "on" ? true : v === "off" ? false : null;
+      else if (key === "tone" || key === "tone2"){ s[key] = v || null; if (s.tpl) s.tpl = null; }
       else s[key] = v;
       if (key === "layout" && v === "step" && !s.num) { s.num = "1"; s.tag = s.tag || "Step"; }
+      if (key === "layout" && v === "quiz" && s.tag === "Step") s.tag = "";
+      if (key === "layout" && v === "trivia"){ if (s.tag === "Step") s.tag = ""; if (!s.opts) s.opts = "Option one\nOption two\nOption three\nOption four"; }
+      if (key === "mc"){
+        const blank = /^(|Write the \*question\* here\?|Comment your answers \*in order\*\.|The answers|How did you \*score\*\?)$/.test(String(s.headline || "").trim());
+        const fresh = {"": "Write the *question* here?", title: "", answers: "Comment your answers *in order*.", reveal: "The answers", score: "How did you *score*?"};
+        if (blank && v in fresh) s.headline = fresh[v];
+        if (v === "answers" && !s.sub) s.sub = "Like this: 1B, 2D, 3A";
+        if (v === "score" && /^(|Option one\nOption two\nOption three\nOption four)$/.test(s.opts || "")) s.opts = "5: Champion\n3-4: Not bad at all\n0-2: Time to listen again";
+      }
+      if (key === "quiz" && v === "answers" && /^(|Write a statement people can answer true or false\.)$/.test(String(s.headline || "").trim())) s.headline = "Type your answers *in order* in the comments.";
       renderInspector(); renderStage(); touch(p.id); return;
     }
     const a = e.target.closest("[data-act]"); if (!a) return;
@@ -2588,6 +3906,20 @@ function wire(){
     if (act === "set-color"){ s[a.dataset.key] = a.dataset.c || null; renderInspector(); scheduleRender(true); touch(p.id); return; }
     if (act === "qtpl"){ s.qTheme = a.dataset.v; s.textColor = null; if (QUOTE_STYLE === "kmp"){ s.fadeColor = null; s.boxColor = null; } renderInspector(); scheduleRender(true); touch(p.id); return; }
     if (act === "tpl"){ Object.assign(s, clone(REEL_TPLS[a.dataset.v].look), {tpl: a.dataset.v}); renderInspector(); scheduleRender(true); touch(p.id); return; }
+    if (act === "mc-preset"){
+      // a quiz series: its name on the title slide and its look on this slide
+      const P = MC_PRESETS.find(x => x.key === a.dataset.v); if (!P) return;
+      Object.assign(s, {tag: P.set.tag, tag2: P.set.tag2, design: P.set.design}); if (s.tpl) s.tpl = null;
+      renderInspector(); scheduleRender(true); touch(p.id); return;
+    }
+    if (act === "design"){
+      // a slide template sets only its shape and panel colours (and alignment for the left-set ones)
+      const T = (DESIGNS[s.layout] || []).find(d => d[0] === a.dataset.v); if (!T) return;
+      // a new shape moves the text, so text and name nudges made for the old one are reset (Undo brings them back)
+      if ((T[2].design || null) !== (s.design || null)) ["textX", "textY", "text2X", "text2Y", "chipAX", "chipAY", "chipBX", "chipBY"].forEach(k => { delete s[k]; });
+      DESIGN_KEYS.forEach(k => { s[k] = T[2][k] || null; }); if (T[2].align) s.align = T[2].align; if (s.tpl) s.tpl = null;
+      renderInspector(); scheduleRender(true); touch(p.id); return;
+    }
     if (act === "save-preset" || act === "clear-preset"){
       const key = presetKey(p), look = act === "save-preset" ? lookOf(s) : null;
       if (look) state.presets[key] = look; else delete state.presets[key];

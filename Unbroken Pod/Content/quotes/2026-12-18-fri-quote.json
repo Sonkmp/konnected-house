@@ -1,0 +1,33 @@
+{
+ "2026-12-18-fri-quote": {
+  "title": "Quote card · Kodzo N Doamekpor",
+  "format": "quote",
+  "date": "2026-12-18",
+  "day": "fri",
+  "status": "draft",
+  "label": "",
+  "guest": "Kodzo N Doamekpor",
+  "caption": "\"When it comes to money, I submit to her. Everything else, she submits to me.\"\n\nKodzo N Doamekpor on Unbroken.\n\nShe's better with money, so I let her lead there. Who leads on money in your home?\n\nWatch the full conversation on Unbroken Podcast: The Soulmate Myth EXPOSED",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "When it comes to *money*, I submit to her. Everything else, she submits to me.",
+    "sub": "- Kodzo N Doamekpor",
+    "qTheme": "light"
+   }
+  ]
+ }
+}

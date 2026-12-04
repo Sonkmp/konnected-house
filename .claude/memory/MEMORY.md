@@ -1,9 +1,9 @@
 - [Write in Ghanaian English](write-in-ghanaian-english.md) — slide/caption copy should sound like natural Ghanaian talk, not stiff paraphrase
 - [Carousel story flow](carousel-story-flow.md) — one story per carousel, slides flow logically; writer agent + separate QA agent loop until it passes
-- [KM Carousel Studio](km-carousel-studio.md) — the artifact where carousels are built; photos go in as assets, posts as db docs
+- [KM Carousel Studio](km-carousel-studio.md) — the artifact where carousels are built; photos go in as assets, posts as db docs; slide templates (design/tone/tone2/paper); True or false, Quiz game, Do & Don't, Paper note, Couples chat layouts
 - [Konnected Minds content sources](konnected-minds-content-sources.md) — Weekly Carousel Plan (the KMP plan) + DOAC audit (reference only) + "Konnected Minds Vault" NotebookLM notebook drive all KM carousel content
 - [Konnected House Studio site](konnected-house-studio-site.md) — planned standalone website (Firebase + Vercel, roles, Claude Code content sync) replacing the artifacts
-- [Unbroken content sources](unbroken-content-sources.md) — "Unbroken Vault" NotebookLM notebook + `Unbroken Pod/Weekly Carousel Plan (Unbroken).md` (7 confirmed pillars, calendar to 13 Dec)
+- [Unbroken content sources](unbroken-content-sources.md) — "Unbroken Vault" NotebookLM notebook + `Unbroken Pod/Weekly Carousel Plan (Unbroken).md` (7 confirmed pillars, calendar to 13 Dec); guest-name fixes: Boakyewaa Glover, Elizabeth-Irene & Ramy Baitie
 - [Unbroken Studio](unbroken-studio.md) — Unbroken Podcast carousel + reel cover artifact, forked from KM studio; handle @the.unbroken_podcast; pillars updated to the confirmed 7 on 2026-11-13
 - [Konnected House Reports](kh-report-builder.md) — weekly/monthly staff report builder artifact; source in Report Builder/
 - [KH Letterhead](kh-letterhead.md) — Classic design is the house standard; template + build source in Letterhead/
@@ -15,4 +15,8 @@
 - [Unbroken Media Kit](unbroken-media-kit.md) — 2026 sponsor deck redesign; build.js generator, wording must stay word-for-word
 - [Carousel archive & fresh start](carousel-archive-and-fresh-start.md) — old carousels in studios/{s}/archive; Joseph's own copy is pushed as given (Harrison's goes via the Writing desk)
 - [Derrick Abaitey (DA)](derrick-abaitey-da.md) — DA voice/brand bible + interview transcripts in KONNECTED HOUSE/DA; NotebookLM "Derrick Abaitey"
-- [Writing desk](writing-desk.md) — Harrison's Claude saves copy to /desk/ with tools/desk.py; he approves, it becomes the studio draft
+- [Writing desk / Content hub](writing-desk.md) — all new copy lands on the Content hub (/desk/) first (desk.py for Harrison, kh-admin.mjs desk for the heads); approving makes the studio draft
+- [Mixed weeks, no labels](mixed-weeks-no-labels.md) — from 3 Dec: fun + serious mix any day; pillars internal only (hideLabel on every slide); kmp-content-head / unbroken-content-head + Ghanaian reader panel write it
+- [Delegate to agents](delegate-to-agents.md) — hand work to the heads / task agents; new requests mid-work: do it or queue and pass on when they finish
+- [First person copy](first-person-copy.md) — guest speaks in first person on slides and captions; never "he says / she says" narration
+- [Carousel copy standard](carousel-copy-standard.md) — THE standard (3 Dec): DOAC-style cover promise, one takeaway, slide 2 pays off the cover at once (no rewinding; "5 things" → 1, 2, 3…), every slide a full sentence that stands alone, 10–16 words, first person; angles: one guest / several / general

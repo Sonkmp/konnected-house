@@ -1,0 +1,33 @@
+{
+ "2026-12-17-thu-quote": {
+  "title": "Quote card · Mama Cathy",
+  "format": "quote",
+  "date": "2026-12-17",
+  "day": "thu",
+  "status": "draft",
+  "label": "",
+  "guest": "Mama Cathy",
+  "caption": "\"Chemistry won't carry you through the hard days after the wedding.\"\n\nMama Cathy on Unbroken.\n\nJob loss, ego, bills. Chemistry doesn't prepare you for those. What does?\n\nWatch the full conversation on Unbroken Podcast: Why This \"Chemistry\" Destroys Marriages Yet Everyone Chases It",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "Chemistry won't carry you through the hard days *after* the wedding.",
+    "sub": "- Mama Cathy, married 34 years",
+    "qTheme": "light"
+   }
+  ]
+ }
+}

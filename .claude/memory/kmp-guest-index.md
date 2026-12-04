@@ -22,3 +22,5 @@ Built 2026-11-17 from the 171 YouTube links Joseph sent (every episode on the Ko
 **How to apply:** take every guest name and chip title from the index; never ask Joseph to confirm a name the index already has. Names fixed on 2026-11-17 from it: Olusola Olaleye (was "Ola"), Patrick Baah Bankwah, David Alorka (Sat 21's David, "Financial Secrets"), Benedicta Wugah, Coach Richard Akita, Kwabena Obeng Darko. Kept as is: Paul Mante, Capt. Kofi Amoabeng, Kingsley Opoku Simpeh ("Simpeh" isn't in the description).
 
 Related: [[konnected-minds-content-sources]], [[km-carousel-studio]]
+
+- **Auto-add (2026-12-01):** scheduled task `kmp-new-episode-to-vault` (Fri/Sat 9 am and 7 pm, this Mac, app open) reads the channel feed, skips Shorts, adds each new full episode to the vault and appends it to links.txt / episodes.json / guests.json (names marked "to confirm") and rebuilds the index. If NotebookLM auth fails it leaves `KMP/YouTube/PENDING-VAULT.md`.

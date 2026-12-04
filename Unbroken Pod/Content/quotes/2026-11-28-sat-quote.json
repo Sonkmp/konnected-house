@@ -1,0 +1,91 @@
+{
+ "2026-11-28-sat-quote": {
+  "title": "Quote card · Elizabeth-Irene Baitie",
+  "format": "quote",
+  "bgImg": null,
+  "bgDim": 0.55,
+  "date": "2026-12-12",
+  "day": "sat",
+  "status": "review",
+  "label": "",
+  "guest": "Ramy and Elizabeth-Irene",
+  "theme": {},
+  "showCounter": false,
+  "caption": "\"Take his good side, take the parts you don't like, and choose to be happy.\"\n\nElizabeth-Irene Baitie on Unbroken.\n\nMy mum’s advice before the wedding led me here. 31 years later, I still live by it. What have you chosen to accept?\n\nWatch the full conversation on Unbroken Podcast: The Marriage Advice That Kept Them Together for 31 Years",
+  "photos": [
+   {
+    "id": "bbd962accaab4d388e4a628a5837b92f"
+   }
+  ],
+  "slides": [
+   {
+    "id": "owdd3erk",
+    "layout": "photo",
+    "textOnly": false,
+    "isCover": false,
+    "hideLabel": true,
+    "tag": "",
+    "headline": "Take his good side, take the parts you don't like, and *choose* to be happy.",
+    "sub": "- Elizabeth-Irene Baitie, married 31 years",
+    "chip": {
+     "name": "Elizabeth-Irene & Ramy Baitie",
+     "title": "Married 31 years"
+    },
+    "chipPos": "above",
+    "img": {
+     "id": "bbd962accaab4d388e4a628a5837b92f"
+    },
+    "fx": 0.38112847222222224,
+    "fy": 0.10249999999999998,
+    "zoom": 1,
+    "img2": null,
+    "fx2": 0.5,
+    "fy2": 0.3,
+    "zoom2": 1,
+    "tag2": "",
+    "text2": "",
+    "num": "",
+    "handle": "@the.unbroken_podcast",
+    "bw": null,
+    "scale": 1.12,
+    "align": "left",
+    "font": "round",
+    "lh": 1,
+    "track": 0,
+    "fade": 1,
+    "fadeH": 0.64,
+    "shadow": 0,
+    "showLogo": null,
+    "arrow": false,
+    "arrowColor": null,
+    "coverArrow": false,
+    "boxColor": null,
+    "shadowColor": null,
+    "fadeColor": null,
+    "textPos": null,
+    "numAlpha": 0.22,
+    "numScale": 1,
+    "topFade": 0.55,
+    "hlStyle": "same",
+    "badge": "",
+    "badgeColor": null,
+    "badgePos": "above",
+    "bgImg": null,
+    "bgDim": null,
+    "weight": "700",
+    "caps": false,
+    "textColor": null,
+    "hiScale": 1,
+    "tpl": null,
+    "frame": false,
+    "frameColor": null,
+    "reelLabel": false,
+    "qTheme": "light",
+    "chipAX": 38,
+    "chipAY": -27,
+    "textX": 17,
+    "textY": 5
+   }
+  ]
+ }
+}

@@ -140,6 +140,8 @@ rep('round:"font-family:Poppins;font-weight:800",', 'round:"font-family:Poppins;
 # supporting canvas text (pills, tags, chip, numbers, handle, counter) moves to the brand's Poppins
 src = src.replace("px Montserrat, system-ui, sans-serif", "px Poppins, system-ui, sans-serif")
 rep("css:(w, px) => `${w} ${px}px Poppins, system-ui, sans-serif`}", "css:(w, px) => `${w} ${px}px Montserrat, system-ui, sans-serif`}")
+rep('const F = "Montserrat", maxW = x1 - x0 - 64', 'const F = "Poppins", maxW = x1 - x0 - 64')
+rep('const CHANNEL = {name: "Konnected Minds Podcast", yt: "@KonnectedMinds", ig: "@konnectedminds"};', 'const CHANNEL = {name: "Unbroken Podcast", yt: "@theunbrokenpodcast", ig: "@the.unbroken_podcast"};')   # CTA mock-ups   # the quote card's name chip
 
 # ---------- drawing ----------
 rep("function drawPhotoLayout(ctx, p, s, t){", """/* Unbroken frame: red border on the left, top and a footer, with the speech-bubble tail under the photo */
@@ -210,19 +212,19 @@ rep("""        const passes = shadow ? (SHADOW > .85 ? 3 : SHADOW > .5 ? 2 : 1) 
         const passes = shadow ? (SHADOW > .85 ? 3 : SHADOW > .5 ? 2 : 1) : 1;""")
 rep("const sc = s.scale || 1, items = [{k:\"logo\", h:118, gap:0}];", "const sc = s.scale || 1, items = [{k:\"logo\", h:150, gap:0}];")
 rep("""  SAFE_B = Math.max(160, M + 60);""", """  SAFE_B = Math.max(160, M + 60, s.frame ? FOOT + 60 : 0);""")
-rep("""  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
-  shadowOn(ctx, false);""", """  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
+rep("""  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout, quiz:drawQuizLayout, trivia:drawTriviaLayout, dodont:drawDoDontLayout, paper:drawPaperLayout, chat:drawChatLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
+  shadowOn(ctx, false);""", """  ({split:drawSplitLayout, step:drawStepLayout, cta:drawCtaLayout, quiz:drawQuizLayout, trivia:drawTriviaLayout, dodont:drawDoDontLayout, paper:drawPaperLayout, chat:drawChatLayout}[s.layout] || drawPhotoLayout)(ctx, p, s, t);
   shadowOn(ctx, false);
   if (s.frame) drawFrame(ctx, s, t);""")
-rep("""  if (logoOn && LOGO.complete && LOGO.naturalWidth){ const lh = 58, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LOGO, W - M - lw, Math.max(53, M - 33) + TOP_NUDGE, lw, lh); }
-  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Poppins, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn ? 166 : 97) + TOP_NUDGE, 2, "right"); }""",
+rep("""  if (logoOn && LOGO.complete && LOGO.naturalWidth){ const lh = 58, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LIGHT.top ? inked(LOGO, LIGHT.top) : LOGO, W - M - lw, Math.max(53, M - 33) + TOP_NUDGE, lw, lh); }
+  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Poppins, system-ui, sans-serif"; ctx.fillStyle = LIGHT.top ? hexA(LIGHT.top, .8) : "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn ? 166 : 97) + TOP_NUDGE, 2, "right"); }""",
 """  const ubLogo = isUb(s) && s.layout === "photo";
   if (logoOn && LOGO.complete && LOGO.naturalWidth){
     // Unbroken covers keep the Figma spot (top left, 295 px wide); everything else gets the small top-right logo
     if (ubLogo){ const lw = 295, lh = lw * LOGO.naturalHeight / LOGO.naturalWidth; ctx.drawImage(LOGO, 141, s.hideLabel ? 130 : 172, lw, lh); } // drops below the pillar label when it shows
-    else { const lh = 72, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LOGO, W - M - lw, Math.max(48, M - 40) + TOP_NUDGE, lw, lh); }
+    else { const lh = 72, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; ctx.drawImage(LIGHT.top ? inked(LOGO, LIGHT.top) : LOGO, W - M - lw, Math.max(48, M - 40) + TOP_NUDGE, lw, lh); }
   }
-  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Poppins, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn && !ubLogo ? 172 : 97) + TOP_NUDGE, 2, "right"); }""")
+  if (p.showCounter && !IS_REEL){ ctx.font = "700 24px Poppins, system-ui, sans-serif"; ctx.fillStyle = LIGHT.top ? hexA(LIGHT.top, .8) : "rgba(255,255,255,.88)"; spaced(ctx, `${pad2(i+1)} / ${pad2(n)}`, W - M, (logoOn && !ubLogo ? 172 : 97) + TOP_NUDGE, 2, "right"); }""")
 rep("""  const lh = 58, lw = LOGO.naturalWidth ? lh * LOGO.naturalWidth / LOGO.naturalHeight : 0;
   return lw ? {x: W - M - lw, y: Math.max(53, M - 33) + TOP_NUDGE, w: lw, h: lh} : null;""",
 """  if (!LOGO.naturalWidth) return null;
@@ -247,15 +249,9 @@ rep("""    txt.push(field("Tag above the text", "tag", s.tag, {ph:"e.g. The turn
     txt.push(field(reel || s.isCover ? "Cover hook" : "Main text", "headline", s.headline, {area:true, count:true, fmt:true}));
     txt.push(field("Small line under it", "sub", s.sub, {area:true, rows:2, fmt:true}));""")
 # the "} else {" that opened the generic branch is now the isUb branch's predecessor; drop the duplicate opener
-rep("""  } else if (L === "cta"){
-    txt.push(field("Call to action", "headline", s.headline, {area:true, count:true, fmt:true}));
-    txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
-    txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
+rep("""    if (!mock) txt.push(field("Handle", "handle", s.handle, {ph:"@konnectedminds"}));
   } else {
-  } else if (isUb(s)){""", """  } else if (L === "cta"){
-    txt.push(field("Call to action", "headline", s.headline, {area:true, count:true, fmt:true}));
-    txt.push(field("Small line", "sub", s.sub, {area:true, rows:2, fmt:true}));
-    txt.push(field("Handle", "handle", s.handle, {ph:"@the.unbroken_podcast"}));
+  } else if (isUb(s)){""", """    if (!mock) txt.push(field("Handle", "handle", s.handle, {ph:"@the.unbroken_podcast"}));
   } else if (isUb(s)){""")
 rep('txt.push(field("Top label", "tag", s.tag, {ph:"e.g. Derrick"}));', 'txt.push(field("Top label", "tag", s.tag, {ph:"e.g. Host"}));')
 rep("""    <div><span class="help">Font</span> ${seg("font", """, """    ${isUb(s) ? `<div><span class="help">Headline font</span> ${seg("headFont", Object.entries(FAMS).map(([k, F]) => [k, F.name]), FAMS[s.headFont] ? s.headFont : "serif")}</div>` : ""}

@@ -1,0 +1,130 @@
+{
+ "id": "2026-12-20-carousel-kwpb",
+ "label": "",
+ "guest": "",
+ "format": "carousel",
+ "topic": "What love really means, from 5 guests",
+ "day": "sun",
+ "versions": [
+  {
+   "title": "5 podcast guests explain what love really means",
+   "note": "Harrison's sample, words as he wrote them. Before approving: names on this post are the transcript spellings (Ramy Batty = Ramy Baitie elsewhere; Cojo Nanu = Kodzo N Doamekpor on the studio cards); the slide 2, 3 and 6 lines narrate (\"he believes\", \"He challenges\"), which the first-person rule replaces; no caption yet.",
+   "caption": "",
+   "slides": [
+    {
+     "layout": "photo",
+     "isCover": true,
+     "headline": "5 podcast guests explain what love *really* means."
+    },
+    {
+     "layout": "photo",
+     "headline": "“Love is choosing to live WITH your partner, not just alongside them.”",
+     "sub": "After 30 years of marriage, he believes love requires intentional effort, communication and consistently prioritising your partner.",
+     "chip": {
+      "name": "Ramy Batty",
+      "title": ""
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "“Love is two imperfect people trying to walk a journey and discover what makes them tick together.”",
+     "sub": "Feelings alone cannot sustain a relationship. Shared values, transparency and intimacy matter.",
+     "chip": {
+      "name": "Kofi Batting",
+      "title": ""
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "“Love is more than feelings or physical attraction.”",
+     "sub": "True love is a lifelong decision that requires wisdom, sacrifice and selflessness. It is something you consciously build, not just something you feel.",
+     "chip": {
+      "name": "Dr. Kelly Daniels",
+      "title": ""
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "“Love is more than simply liking someone.”",
+     "sub": "It is a deep emotional connection that goes beyond attraction and circumstances. It captures both your heart and mind.",
+     "chip": {
+      "name": "John Michael",
+      "title": ""
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "“Love should be anchored in something greater than yourself.”",
+     "sub": "He challenges the soulmate myth, explaining that lasting marital love should be built around a shared pursuit of God, purpose and spiritual alignment.",
+     "chip": {
+      "name": "Cojo Nanu",
+      "title": ""
+     }
+    },
+    {
+     "layout": "cta",
+     "headline": "Have we misunderstood what love *really* means?",
+     "sub": "Five guests. Five different perspectives. But one important question remains:"
+    }
+   ]
+  },
+  {
+   "title": "What is love, really?",
+   "note": "Copy-standard version: every guest slide is a full first-person line that stands on its own (Joseph, 3 Dec), in first person, in the guests' own meaning (checked in the Unbroken Vault). Kofi's line is his own: the \"two imperfect people\" line in Harrison's version is the host's. Names as on the studio cards. Kofi Batting's spelling is still to confirm.",
+   "caption": "Love is… what? 💛\n\nFive Unbroken guests answered. A feeling may start it, but choosing, daily effort and God at the centre keep a marriage going.\n\nSend this to the one you’re still choosing every day…\n\n#UnbrokenPodcast #WhatIsLove #MarriageAdvice #GhanaRelationships",
+   "slides": [
+    {
+     "layout": "photo",
+     "isCover": true,
+     "headline": "What is love, really? Five of our guests *answer*."
+    },
+    {
+     "layout": "photo",
+     "headline": "Love is a feeling I can’t always explain. I just know when I *love* someone.",
+     "chip": {
+      "name": "John Michael",
+      "title": "Married 14 years"
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "Love is not just a feeling. Love is a decision to stay together for *life*.",
+     "chip": {
+      "name": "Dr Kelly Daniels",
+      "title": "Relationship consultant"
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "Love is an effort we make daily: to forgive, to be there, to stay *committed*.",
+     "chip": {
+      "name": "Kofi Batting",
+      "title": "Lawyer, married 23 years"
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "Love is more than sharing a house. It’s living with my wife and holding her *tight*.",
+     "chip": {
+      "name": "Ramy Baitie",
+      "title": "Married 31 years"
+     }
+    },
+    {
+     "layout": "photo",
+     "headline": "Love is a triangle with God on top: closer to Him means closer to *each other*.",
+     "chip": {
+      "name": "Kodzo N Doamekpor",
+      "title": "Writer and entrepreneur"
+     }
+    },
+    {
+     "layout": "cta",
+     "headline": "send this to the one you’re still choosing *every day*…"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "updatedAt": 1796316484862
+}

@@ -1,0 +1,91 @@
+{
+ "2026-11-24-tue-quote": {
+  "title": "Quote card · John Michael",
+  "format": "quote",
+  "bgImg": null,
+  "bgDim": 0.55,
+  "date": "2026-12-08",
+  "day": "tue",
+  "status": "review",
+  "label": "",
+  "guest": "John Michael",
+  "theme": {},
+  "showCounter": false,
+  "caption": "\"Stay together early in your marriage. Living apart from the start leaves a weak foundation.\"\n\nJohn Michael on Unbroken.\n\nI’ve been married 14 years. Are you starting your marriage together or apart?\n\nWatch the full conversation on Unbroken Podcast: \"He's Going To CHEAT - And It's NOT Wrong\"",
+  "photos": [
+   {
+    "id": "5744363debf24927a55bba5171df3270"
+   }
+  ],
+  "slides": [
+   {
+    "id": "colzeymo",
+    "layout": "photo",
+    "textOnly": false,
+    "isCover": false,
+    "hideLabel": true,
+    "tag": "",
+    "headline": "Stay together early in your marriage. Living apart from the start leaves a *weak* foundation.",
+    "sub": "- John Michael, married 14 years",
+    "chip": {
+     "name": "John Michael",
+     "title": "Married 14 years"
+    },
+    "chipPos": "above",
+    "img": {
+     "id": "5744363debf24927a55bba5171df3270"
+    },
+    "fx": 0.44307291666666665,
+    "fy": 0.232890625,
+    "zoom": 1,
+    "img2": null,
+    "fx2": 0.5,
+    "fy2": 0.3,
+    "zoom2": 1,
+    "tag2": "",
+    "text2": "",
+    "num": "",
+    "handle": "@the.unbroken_podcast",
+    "bw": null,
+    "scale": 1.35,
+    "align": "left",
+    "font": "round",
+    "lh": 1,
+    "track": 0,
+    "fade": 1,
+    "fadeH": 0.64,
+    "shadow": 0,
+    "showLogo": null,
+    "arrow": false,
+    "arrowColor": null,
+    "coverArrow": false,
+    "boxColor": null,
+    "shadowColor": null,
+    "fadeColor": null,
+    "textPos": null,
+    "numAlpha": 0.22,
+    "numScale": 1,
+    "topFade": 0.55,
+    "hlStyle": "same",
+    "badge": "",
+    "badgeColor": null,
+    "badgePos": "above",
+    "bgImg": null,
+    "bgDim": null,
+    "weight": "700",
+    "caps": false,
+    "textColor": null,
+    "hiScale": 1,
+    "tpl": null,
+    "frame": false,
+    "frameColor": null,
+    "reelLabel": false,
+    "qTheme": "light",
+    "chipAX": 70,
+    "chipAY": -31,
+    "textX": 22,
+    "textY": -2
+   }
+  ]
+ }
+}

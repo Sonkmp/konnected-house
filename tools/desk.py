@@ -2,17 +2,20 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Writing desk: save copy to the Konnected House studio site, signed in as yourself.
+"""Content hub (formerly the Writing desk): save copy to the Konnected House studio site, signed in as yourself.
 
 Claude Code uses this on the content lead's computer to put carousel and quote card copy on the
-Writing desk (https://kh-design-studio.vercel.app/desk/). It signs in with the person's own site
-login, so the site's rules decide what it can do: it can only write to the desk. No admin key.
+Content hub (https://kh-design-studio.vercel.app/desk/). Everything new lands there first; Joseph or
+Harrison reads, copies and approves it, and only approving makes the design draft in the studio.
+It signs in with the person's own site login, so the site's rules decide what it can do: it can
+only write to the hub. No admin key. (On Joseph's Mac the content heads use the admin key instead:
+`node konnected-house-studio/tools/kh-admin.mjs desk <kmp|unbroken> <copy.json>`, same checks.)
 
   uv run tools/desk.py login [--email you@konnectedhouse.com]   once per computer (asks for the password)
   uv run tools/desk.py whoami
   uv run tools/desk.py check <copy.json>                         validate a file, offline
-  uv run tools/desk.py push <kmp|unbroken> <copy.json>           add it to the desk, or update it (same "id")
-  uv run tools/desk.py list [kmp|unbroken] [--all]               what's on the desk
+  uv run tools/desk.py push <kmp|unbroken> <copy.json>           add it to the hub, or update it (same "id")
+  uv run tools/desk.py list [kmp|unbroken] [--all]               what's on the hub
   uv run tools/desk.py get <kmp|unbroken> <id> [--out file.json] one item, to revise it
   uv run tools/desk.py logout
 
@@ -34,6 +37,23 @@ The copy file (one carousel or one quote card, with one or more versions):
   }
 
 Slides carry words only; the studio adds the design. Allowed slide keys: see WORDS below.
+Fun layouts (same fields as the studio's inspector):
+  quiz    True or false. "quiz": "title" (topic in headline) | leave out = a question (tag "Question 1",
+          headline = the statement) | "answers" (the comment ask). "optA"/"optB" rename the options
+          (e.g. "Myth"/"Fact"); the first slide that has them sets them for the post.
+  trivia  Quiz game. "mc": "title" (tag + tag2 = series name, headline = topic) | leave out = a question
+          (headline, "opts" = up to 4 options one per line, "ans" = "A".."D", badge = points) |
+          "answers" | "reveal" | "score" ("opts" = bands like "8-10: Soulmates"). "design": "panel" |
+          "speech" | "tilt" (leave out for quiz bubbles).
+  dodont  tag = the Don't word, headline = the Don't line, tag2 = the Do word, text2 = the Do line.
+  paper   tag at the top, headline, sub = paragraph, chip = name/title at the bottom, badge in the
+          corner circle. "design": "scallop" (leave out for spiral holes).
+  chat    headline = one "Name: message" per line (first name on the left), tag = chat name, sub = time
+          line. "design": "lock" = lock screen (tag = time, sub = date, each line a notification).
+  cta     headline = the ask, sub. "design": "youtube" (tag = exact video title, tag2 = line under it,
+          num = length) | "subscribe" (tag = channel, tag2 = numbers) | "follow" / "tiktok" (tag = name,
+          handle, tag2 = stats, text2 = bio). Leave design out for the plain closing slide.
+"design" is the only look a copy file may set, and only on those layouts (it decides what the words mean).
 The login (a refresh token, never the password) is kept in .secrets/desk-login.json, which git ignores.
 """
 import argparse, getpass, json, os, random, re, string, sys, time
@@ -50,9 +70,19 @@ LOGIN_FILE = os.path.join(ROOT, ".secrets", "desk-login.json")
 STUDIOS = ("kmp", "unbroken")
 FORMATS = ("carousel", "quote")
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
-LAYOUTS = ("photo", "split", "step", "cta")
-# the words Claude writes; everything else (fonts, colours, photos) is the designer's
-WORDS = ("layout", "isCover", "tag", "headline", "sub", "chip", "chip1", "tag2", "text2", "num", "badge")
+LAYOUTS = ("photo", "split", "step", "quiz", "trivia", "dodont", "paper", "chat", "cta")
+# the words Claude writes; everything else (fonts, colours, photos) is the designer's.
+# Keep in step with KH_WORDS in konnected-house-studio/tools/port.py (what the hub and the draft carry).
+WORDS = ("layout", "isCover", "tag", "headline", "sub", "chip", "chip1", "tag2", "text2", "num", "badge",
+         "handle", "quiz", "optA", "optB", "mc", "opts", "ans", "design")
+# quote cards keep the original words only
+QUOTE_WORDS = ("layout", "isCover", "tag", "headline", "sub", "chip", "chip1", "tag2", "text2", "num", "badge")
+# fields that belong to one layout only
+ONLY_ON = {"quiz": "quiz", "optA": "quiz", "optB": "quiz", "mc": "trivia", "opts": "trivia", "ans": "trivia"}
+KINDS = {"quiz": ("title", "answers"), "mc": ("title", "answers", "reveal", "score")}
+# "design" picks the mock-up / shape on these layouts; on every other layout the look is the designer's
+DESIGNS = {"trivia": ("panel", "speech", "tilt"), "paper": ("scallop",), "chat": ("lock",),
+           "cta": ("youtube", "subscribe", "follow", "tiktok")}
 ITEM_KEYS = ("id", "studio", "format", "topic", "date", "day", "label", "guest", "versions", "updatedAt")
 VERSION_KEYS = ("title", "note", "caption", "slides")
 
@@ -72,7 +102,7 @@ def check_item(item):
     extra = [k for k in item if k not in ITEM_KEYS]
     if extra: bad.append(f"Unknown fields: {', '.join(extra)}. Allowed: {', '.join(ITEM_KEYS)}.")
     if item.get("format") not in FORMATS: bad.append('"format" must be "carousel" or "quote".')
-    if not str(item.get("topic", "")).strip(): bad.append('"topic" is missing (the working title shown on the desk).')
+    if not str(item.get("topic", "")).strip(): bad.append('"topic" is missing (the working title shown on the hub).')
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(item.get("date", ""))): bad.append('"date" must look like 2026-12-08.')
     if item.get("day") not in DAYS: bad.append(f'"day" (the pillar) must be one of {", ".join(DAYS)}.')
     vs = item.get("versions")
@@ -88,13 +118,53 @@ def check_item(item):
         for j, s in enumerate(slides):
             where = f"{name}, slide {j + 1}"
             if not isinstance(s, dict): bad.append(f"{where} must be an object."); continue
-            style = [k for k in s if k not in WORDS]
-            if style: bad.append(f"{where}: {', '.join(style)} not allowed. Words only ({', '.join(WORDS)}); the studio does the design.")
-            if s.get("layout", "photo") not in LAYOUTS: bad.append(f"{where}: layout must be one of {', '.join(LAYOUTS)}.")
-            if not any(str(s.get(k, "")).strip() for k in ("headline", "text2")): bad.append(f"{where}: has no headline.")
-            for c in ("chip", "chip1"):
-                if c in s and not (isinstance(s[c], dict) and set(s[c]) <= {"name", "title"}):
-                    bad.append(f'{where}: "{c}" must be {{"name": ..., "title": ...}}.')
+            bad += check_slide(s, where, item.get("format") == "quote")
+    return bad
+
+
+def check_slide(s, where, quote=False):
+    bad, allowed = [], QUOTE_WORDS if quote else WORDS
+    style = [k for k in s if k not in allowed]
+    if style: bad.append(f"{where}: {', '.join(style)} not allowed. Words only ({', '.join(allowed)}); the studio does the design.")
+    L = s.get("layout", "photo")
+    if L not in LAYOUTS: return bad + [f"{where}: layout must be one of {', '.join(LAYOUTS)}."]
+    for k, v in s.items():
+        if k in ("chip", "chip1", "isCover") or (k == "num" and isinstance(v, int) and not isinstance(v, bool)): continue
+        if not isinstance(v, str): bad.append(f'{where}: "{k}" must be text.')
+    if "isCover" in s and not isinstance(s["isCover"], bool): bad.append(f'{where}: "isCover" must be true or false.')
+    for k, lay in ONLY_ON.items():
+        if k in s and L != lay: bad.append(f'{where}: "{k}" only goes on a "{lay}" slide.')
+    for k, ok in KINDS.items():
+        if s.get(k) and s[k] not in ok: bad.append(f'{where}: "{k}" must be one of {", ".join(ok)} (or left out for a question).')
+    if "design" in s:
+        ok = DESIGNS.get(L)
+        if not ok: bad.append(f'{where}: "design" is the designer\'s choice on a "{L}" slide. Leave it out.')
+        elif s["design"] not in ok: bad.append(f'{where}: "design" on a "{L}" slide must be one of {", ".join(ok)} (or left out).')
+    text = lambda k: str(s.get(k) or "").strip()
+    kind = s.get("quiz") if L == "quiz" else s.get("mc") if L == "trivia" else None
+    if L == "trivia" and isinstance(s.get("opts"), str):
+        opts = [x for x in (y.strip() for y in s["opts"].split("\n")) if x]
+        if not kind and len(opts) > 4: bad.append(f"{where}: a question has up to 4 options (one per line).")
+        if not kind and len(opts) < 2: bad.append(f'{where}: a question needs "opts", 2 to 4 options, one per line.')
+        if s.get("ans") and ("ABCD".find(s["ans"]) < 0 or "ABCD".find(s["ans"]) >= len(opts)):
+            bad.append(f'{where}: "ans" must be the letter of one of its options (A to {"ABCD"[max(0, min(len(opts), 4) - 1)]}).')
+        if kind == "score" and not opts: bad.append(f'{where}: a score guide needs "opts", one band per line ("8-10: Soulmates").')
+    elif L == "trivia" and not kind: bad.append(f'{where}: a question needs "opts", 2 to 4 options, one per line.')
+    if s.get("ans") and kind: bad.append(f'{where}: "ans" only goes on a question slide.')
+    if L == "dodont":
+        if not text("headline"): bad.append(f"{where}: a Do & Don't slide needs the Don't line (headline).")
+        if not text("text2"): bad.append(f"{where}: a Do & Don't slide needs the Do line (text2).")
+    elif L == "chat":
+        lines = [x for x in text("headline").split("\n") if x.strip()]
+        if not lines: bad.append(f'{where}: a chat needs messages in "headline", one "Name: message" per line.')
+        elif ":" not in lines[0]: bad.append(f'{where}: the first chat line must start with who says it ("Her: …").')
+    elif L == "quiz" and kind in ("title", "answers"): pass   # drawn from the options and the question slides
+    elif L == "trivia" and kind: 
+        if kind == "title" and not (text("tag") or text("tag2") or text("headline")): bad.append(f"{where}: the title needs the series name (tag + tag2) or a topic (headline).")
+    elif not any(text(k) for k in ("headline", "text2")): bad.append(f"{where}: has no headline.")
+    for c in ("chip", "chip1"):
+        if c in s and not (isinstance(s[c], dict) and set(s[c]) <= {"name", "title"}):
+            bad.append(f'{where}: "{c}" must be {{"name": ..., "title": ...}}.')
     return bad
 
 
@@ -149,7 +219,7 @@ def explain(code, text):
     if "TOKEN_EXPIRED" in text or "INVALID_REFRESH_TOKEN" in text or "USER_DISABLED" in text:
         return "The saved login has expired. Run: uv run tools/desk.py login"
     if code == 403 or "PERMISSION_DENIED" in text:
-        return "The site's rules don't allow that for this login. Only the content lead and admins can use the desk (and the desk rules must be deployed)."
+        return "The site's rules don't allow that for this login. Only the content lead and admins can use the Content hub."
     return f"The site said: {text} ({code})"
 
 def login(email=None):
@@ -162,7 +232,7 @@ def login(email=None):
         json.dump({"email": r["email"], "uid": r["localId"], "refreshToken": r["refreshToken"]}, f)
     try: os.chmod(LOGIN_FILE, 0o600)
     except OSError: pass
-    print(f"Signed in as {r['email']}. Claude can now use the Writing desk on this computer.")
+    print(f"Signed in as {r['email']}. Claude can now use the Content hub on this computer.")
 
 def session():
     if not os.path.exists(LOGIN_FILE):
@@ -192,11 +262,11 @@ def push(studio, item):
     id = item.pop("id", None)
     now = int(time.time() * 1000)
     old = get_item(studio, id, token) if id else None
-    if id and not old: raise DeskError(f'No desk item "{id}" in {studio}. Leave "id" out to add a new one.')
+    if id and not old: raise DeskError(f'No hub item "{id}" in {studio}. Leave "id" out to add a new one.')
     # Harrison can fix words by hand on the desk: never push an older copy over his edits
     if old and item.get("updatedAt") != old.get("updatedAt"):
         who = old.get("updatedBy") or old.get("by") or "someone"
-        raise DeskError(f'"{id}" changed on the desk since this file was fetched (last saved by {who}). '
+        raise DeskError(f'"{id}" changed on the hub since this file was fetched (last saved by {who}). '
                         f'Fetch it again with: uv run tools/desk.py get {studio} {id} --out <file.json>, make your change in that file, then push it.')
     item.pop("updatedAt", None)
     if old and old.get("status") == "approved":
@@ -207,7 +277,7 @@ def push(studio, item):
             "createdAt": (old or {}).get("createdAt", now), "updatedAt": now, "updatedBy": email}
     http("PATCH", f"{DOCS}/studios/{studio}/desk/{urllib.parse.quote(id)}", {"fields": {k: enc(v) for k, v in data.items()}}, token=token)
     n = len(item["versions"])
-    print(f'{"Updated" if old else "Added"} "{item["topic"]}" ({n} version{"s" if n != 1 else ""}) on the {studio.upper()} desk.')
+    print(f'{"Updated" if old else "Added"} "{item["topic"]}" ({n} version{"s" if n != 1 else ""}) on the {studio.upper()} Content hub.')
     print(f"ID:   {id}")
     print(f"Open: {desk_url(studio, id)}")
 
@@ -218,14 +288,14 @@ def list_items(studios, show_all):
         rows = [doc_out(d) for d in r.get("documents", [])]
         if not show_all: rows = [x for x in rows if x.get("status", "writing") == "writing"]
         rows.sort(key=lambda x: (x.get("date", ""), x.get("id")))
-        print(f"{st.upper()} desk: {len(rows)} item{'s' if len(rows) != 1 else ''}{'' if show_all else ' waiting'}")
+        print(f"{st.upper()} Content hub: {len(rows)} item{'s' if len(rows) != 1 else ''}{'' if show_all else ' waiting'}")
         for x in rows:
             n = len(x.get("versions") or [])
             extra = f'  [{x.get("status")}' + (f', version {chr(65 + x["chosen"])} → {x.get("postId")}' if x.get("status") == "approved" else "") + "]" if show_all else ""
             print(f'  {x["id"]}  {x.get("date", "")}  {x.get("format", "")}  {n}v  {x.get("topic", "")}{extra}')
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="desk.py", description="Put copy on the Konnected House Writing desk.")
+    ap = argparse.ArgumentParser(prog="desk.py", description="Put copy on the Konnected House Content hub.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("login"); p.add_argument("--email")
     sub.add_parser("logout"); sub.add_parser("whoami")
@@ -249,7 +319,7 @@ def main(argv=None):
         elif a.cmd == "list": list_items([a.studio] if a.studio else STUDIOS, a.all)
         elif a.cmd == "get":
             x = get_item(a.studio, a.id, session()[1])
-            if not x: raise DeskError(f'No desk item "{a.id}" in {a.studio}.')
+            if not x: raise DeskError(f'No hub item "{a.id}" in {a.studio}.')
             # updatedAt stays: push uses it to make sure nobody changed the item in between
             for k in ("status", "chosen", "postId", "by", "createdAt", "updatedBy", "approvedAt", "approvedBy"): x.pop(k, None)
             text = json.dumps(x, ensure_ascii=False, indent=2)

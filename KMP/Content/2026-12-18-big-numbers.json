@@ -1,0 +1,74 @@
+{
+ "format": "carousel",
+ "topic": "Top 5 big numbers our guests shared on the show",
+ "date": "2026-12-18",
+ "day": "tue",
+ "versions": [
+  {
+   "title": "5 money numbers our guests shared that made us stop",
+   "note": "Joseph, 3 Dec: 'top 5 big figures mentioned by our guests, then the context'. Countdown 5 to 1 by size; the figure is the big number, the guest gives the context in first person. All from the Konnected Minds Vault (sources: KMP/Content/2026-12-18-big-numbers.sources.md). Readers and QA passed after fixes; Aldis Ozols (€25M, then €7M debt) swapped for Dr. Charles Yeboah to keep it Ghanaian and in dollars. Heads-up: UT Bank's 2017 collapse may come up in comments.",
+   "caption": "5 money numbers our guests shared that made us stop 💰\n\nFrom a $20,000 school to a billion-dollar net worth, big money moves both ways, so build carefully.\n\nWhich number shocked you the most? Tell us below 👇\n\nDr. Charles Yeboah, Capt. Prince Kofi Amoabeng (@kofi_amoabeng_), @[Edward Effah], Paul Kofi Mante (@paulkofimante) and McDan (@drdanielmckorley)",
+   "slides": [
+    {
+     "layout": "photo",
+     "isCover": true,
+     "headline": "5 money numbers our guests shared that *made us stop*…"
+    },
+    {
+     "layout": "step",
+     "tag": "No. 5",
+     "num": "$30 million+",
+     "headline": "We started our school with about $20,000, and it has now raised and reinvested *over $30 million*.",
+     "chip": {
+      "name": "Dr. Charles Yeboah",
+      "title": "Founder, International Community School"
+     }
+    },
+    {
+     "layout": "step",
+     "tag": "No. 4",
+     "num": "$90 million",
+     "headline": "I started UT with under $20,000 and listed it on the stock exchange at *$90 million*.",
+     "chip": {
+      "name": "Capt. Prince Kofi Amoabeng",
+      "title": "Founder, UT Bank"
+     }
+    },
+    {
+     "layout": "step",
+     "tag": "No. 3",
+     "num": "$400 million",
+     "headline": "During dumsor in 2016, $400 million we lent to energy firms got stuck, more than *our capital*.",
+     "chip": {
+      "name": "Edward Effah",
+      "title": "Founder, Fidelity Bank Ghana"
+     }
+    },
+    {
+     "layout": "step",
+     "tag": "No. 2",
+     "num": "Almost $1 billion",
+     "headline": "During the government's haircut, our funds fell to $350 million. Today we manage *almost a billion again*.",
+     "chip": {
+      "name": "Paul Kofi Mante",
+      "title": "$1B fund manager"
+     }
+    },
+    {
+     "layout": "step",
+     "tag": "No. 1",
+     "num": "$1 billion+",
+     "headline": "People ask if I'll make the Forbes list, but my net worth has *already passed a billion*.",
+     "chip": {
+      "name": "Dr. Daniel McKorley",
+      "title": "Founder, McDan Group"
+     }
+    },
+    {
+     "layout": "cta",
+     "headline": "which number shocked you the most? *tell us below*…"
+    }
+   ]
+  }
+ ]
+}

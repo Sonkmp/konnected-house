@@ -1,0 +1,33 @@
+{
+ "2026-12-20-sun-quote": {
+  "title": "Quote card · Christy Trina",
+  "format": "quote",
+  "date": "2026-12-20",
+  "day": "sun",
+  "status": "draft",
+  "label": "",
+  "guest": "Christy Trina",
+  "caption": "\"Be with someone who will stay with you at your lowest.\"\n\nChristy Trina on Unbroken.\n\nMy dad gave me this advice. Years later I had breast cancer, and a doctor friend nursed me through it. Then he asked me to marry him. Send this to someone who stayed.\n\nWatch the full conversation on Unbroken Podcast: He Saw Me At My WORST - Bald, Broken, Fighting Cancer… And Still Asked Me To Marry Him",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "Be with someone who will stay with you at your *lowest*.",
+    "sub": "- Christy Trina, married 14 years",
+    "qTheme": "light"
+   }
+  ]
+ }
+}

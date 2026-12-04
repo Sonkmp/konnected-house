@@ -1,0 +1,33 @@
+{
+ "2026-12-15-tue-quote": {
+  "title": "Quote card · Natalie Anang",
+  "format": "quote",
+  "date": "2026-12-15",
+  "day": "tue",
+  "status": "draft",
+  "label": "",
+  "guest": "Natalie Anang",
+  "caption": "\"The last person you can advise is a bride close to her wedding. She won't hear anything.\"\n\nNatalie Anang on Unbroken.\n\nI was that bride. Wedding season is here: listen to the advice. Tag a bride-to-be.\n\nWatch the full conversation on Unbroken Podcast: She Got Divorced… Then Used the Pain to Build Her Dream Life",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "The last person you can advise is a bride close to her wedding. She won't hear *anything*.",
+    "sub": "- Natalie Anang",
+    "qTheme": "dark"
+   }
+  ]
+ }
+}

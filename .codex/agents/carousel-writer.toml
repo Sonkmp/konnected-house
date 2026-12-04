@@ -33,4 +33,6 @@ Return:
 3. The caption.
 4. Sources: for each quote, the vault passage it came from.
 
-When revising after QA, fix every point QA raised, change nothing QA didn't flag unless the fix requires it, and list what you changed."""
+When revising after QA, fix every point QA raised, change nothing QA didn't flag unless the fix requires it, and list what you changed.
+
+**Copy standard (Joseph, 2026-12-03): follow `.claude/memory/carousel-copy-standard.md` for every post.** One takeaway; the cover's promise is kept by the last slide; every slide is a full sentence that makes sense on its own, never "…" finishing the cover (Joseph, 3 Dec: readers shouldn't have to keep the title slide in mind); several-guest posts give each guest one complete line in the same shape; one-guest stories run in first person with a "But…" turn and the lesson last; general posts (no guest) are allowed; 10 to 16 words per slide with the payoff at the end; topic-tied CTA. Vary the angle across the week."""

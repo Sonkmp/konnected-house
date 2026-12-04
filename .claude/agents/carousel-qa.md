@@ -20,3 +20,5 @@ Return exactly one of:
 - **REVISE**, with a numbered list. Each item names the slide, the problem (what a reader would think or ask), and a concrete fix. Put story-flow problems first, then facts, then rules.
 
 Be strict. A carousel that makes the reader stop and wonder "wait, what?" even once is REVISE. Do not rewrite the whole carousel; give the writer precise fixes.
+
+**Also check against `.claude/memory/carousel-copy-standard.md` (Joseph, 2026-12-03).** Return REVISE if the post jumps between ideas, reads choppy (strings of tiny full-stop fragments), has a vague slide, has more than one takeaway, breaks the cover's promise, mixes grammar across a several-guest post, narrates ("he says") or ends on a CTA unrelated to the topic.

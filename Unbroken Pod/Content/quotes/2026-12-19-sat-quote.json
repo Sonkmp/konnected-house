@@ -1,0 +1,33 @@
+{
+ "2026-12-19-sat-quote": {
+  "title": "Quote card · Dr Alex Glover-Quartey",
+  "format": "quote",
+  "date": "2026-12-19",
+  "day": "sat",
+  "status": "draft",
+  "label": "",
+  "guest": "Dr Alex Glover-Quartey",
+  "caption": "\"I get upset over small things, but I stay calm about the big ones.\"\n\nDr Alex Glover-Quartey on Unbroken.\n\nI get upset when I can't find my brush, but I stay calm when someone is rude to me. Are you like that, or is it your spouse?\n\nWatch the full conversation on Unbroken Podcast: She Said 'NO SEX Before Marriage.' I Almost Walked Away!",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "I get upset over small things, but I stay *calm* about the big ones.",
+    "sub": "- Dr Alex Glover-Quartey",
+    "qTheme": "dark"
+   }
+  ]
+ }
+}

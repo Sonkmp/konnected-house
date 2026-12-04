@@ -1,0 +1,124 @@
+{
+ "2026-12-19-sat": {
+  "title": "Coffee time ☕ “When last did we talk about us?”",
+  "format": "carousel",
+  "date": "2026-12-19",
+  "day": "sat",
+  "status": "draft",
+  "label": "Married X Years",
+  "guest": "Ramy Baitie",
+  "theme": {},
+  "showCounter": false,
+  "caption": "“When last did we talk about us?” ☕\n\nPaying the bills together isn’t the same as living together, so kiss, never sleep apart and keep date night.\n\nSend this to the one you share your morning coffee with…\n\nRamy Baitie, married 31 years, on Unbroken Podcast\nFull episode on YouTube: “30 Years Married: Why Most Couples Are Living TOGETHER But Don't Know Each Other”\n\n#UnbrokenPodcast #CoffeeTime #MarriedLife #GhanaRelationships",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "Coffee time ☕ “When last did we talk about ==us==?”",
+    "sub": "A Saturday morning chat every couple should have.",
+    "isCover": true,
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   },
+   {
+    "layout": "chat",
+    "tag": "My Love ☕",
+    "sub": "Saturday, 7:40 AM",
+    "headline": "Her: Morning, love ☕ Your coffee is on the table\nHim: Thank you 😊 Did you pay the light bill?\nHer: Yes. And the school fees too\nHim: Great. The car needs servicing this week\nHer: Okay… When last did we talk about us? 🙈\nHim: We talk every day!",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   },
+   {
+    "layout": "chat",
+    "tag": "My Love ☕",
+    "sub": "Saturday, 7:46 AM",
+    "headline": "Her: About bills, school fees and the car\nHer: That’s running a house. I miss YOU\nHim: Hmm. You’re right 😅\nHim: Friday night. Just the two of us. My treat ❤️\nHer: Deal. And kiss me before you leave for work 😘",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "I call it living beside each other: same house, same goals, but not ==together==.",
+    "sub": "",
+    "isCover": false,
+    "chip": {
+     "name": "Ramy Baitie",
+     "title": "Married 31 years"
+    },
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "Food on the table, bills paid, homework done, and still you can ==drift apart==.",
+    "sub": "",
+    "isCover": false,
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   },
+   {
+    "layout": "step",
+    "num": "1",
+    "tag": "",
+    "headline": "Kiss before you leave, even after a quarrel, because it melts the ==tension==.",
+    "sub": "",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0,
+    "chip": {
+     "name": "Ramy Baitie",
+     "title": "Married 31 years"
+    }
+   },
+   {
+    "layout": "step",
+    "num": "2",
+    "tag": "",
+    "headline": "Angry? Turn your back if you must, but never sleep ==apart==.",
+    "sub": "",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0,
+    "chip": {
+     "name": "Ramy Baitie",
+     "title": "Married 31 years"
+    }
+   },
+   {
+    "layout": "step",
+    "num": "3",
+    "tag": "",
+    "headline": "Make date night a habit: over 30 years in, my wife still pushes for ==it==.",
+    "sub": "",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0,
+    "chip": {
+     "name": "Ramy Baitie",
+     "title": "Married 31 years"
+    }
+   },
+   {
+    "layout": "cta",
+    "design": "youtube",
+    "headline": "send this to the one you share your morning ==coffee== with…",
+    "sub": "",
+    "tag": "30 Years Married: Why Most Couples Are Living TOGETHER But Don't Know Each Other",
+    "tag2": "Unbroken Podcast · Ramy Baitie, married 31 years",
+    "num": "41:21",
+    "handle": "@the.unbroken_podcast",
+    "hideLabel": true,
+    "align": "left",
+    "topFade": 0
+   }
+  ]
+ }
+}

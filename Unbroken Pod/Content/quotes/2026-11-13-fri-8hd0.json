@@ -1,0 +1,103 @@
+{
+ "2026-11-13-fri-8hd0": {
+  "title": "Quote card · Richard Akita (host)",
+  "format": "quote",
+  "bgImg": null,
+  "bgDim": 0.55,
+  "date": "2026-12-04",
+  "day": "fri",
+  "status": "review",
+  "label": "",
+  "guest": "Richard Akita (host)",
+  "theme": {},
+  "showCounter": false,
+  "caption": "\"Love is not a feeling. It is a decision you make every day.\"\n\nRichard Akita, host of Unbroken Podcast.\n\nFeeling or decision? Tell us what you think 👇",
+  "photos": [
+   {
+    "id": "4ec9989fc9a94f7cb0fc129aa5525f60"
+   },
+   {
+    "id": "f5d1a945ad3f49358f04d9e856dd107c"
+   },
+   {
+    "id": "42a48053443b4eff9f375483fadb3f9a"
+   },
+   {
+    "id": "99da479b8133413db8b30878b7120012"
+   }
+  ],
+  "slides": [
+   {
+    "id": "x07d9nme",
+    "layout": "photo",
+    "textOnly": false,
+    "isCover": false,
+    "hideLabel": true,
+    "tag": "",
+    "headline": "Love is not a feeling. It is a *decision* you make every day.",
+    "sub": "- Richard Akita",
+    "chip": {
+     "name": "",
+     "title": ""
+    },
+    "chipPos": "above",
+    "img": {
+     "id": "42a48053443b4eff9f375483fadb3f9a"
+    },
+    "fx": 0.9196839080459771,
+    "fy": 0.11848659003831413,
+    "zoom": 1,
+    "img2": null,
+    "fx2": 0.5,
+    "fy2": 0.3,
+    "zoom2": 1,
+    "tag2": "",
+    "text2": "",
+    "num": "",
+    "handle": "@the.unbroken_podcast",
+    "bw": null,
+    "scale": 1.32,
+    "align": "center",
+    "font": "sans",
+    "lh": 1,
+    "track": 0,
+    "fade": 1,
+    "fadeH": 0.64,
+    "shadow": 0,
+    "showLogo": false,
+    "arrow": false,
+    "arrowColor": null,
+    "coverArrow": false,
+    "boxColor": null,
+    "shadowColor": null,
+    "fadeColor": null,
+    "textPos": null,
+    "numAlpha": 0.22,
+    "numScale": 1,
+    "topFade": 0.55,
+    "hlStyle": "same",
+    "badge": "Host",
+    "badgeColor": null,
+    "badgePos": "above",
+    "bgImg": null,
+    "bgDim": null,
+    "weight": "700",
+    "caps": false,
+    "textColor": null,
+    "hiScale": 1,
+    "tpl": null,
+    "frame": false,
+    "frameColor": null,
+    "reelLabel": false,
+    "chipAY": -66,
+    "chipAX": 161,
+    "qTheme": "dark",
+    "sharp": 0.78,
+    "contr": 0.11
+   }
+  ],
+  "reviewedAt": 1795436851575,
+  "reviewedByName": "Harrison",
+  "reviewedBy": "newton@konnectedhouse.com"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "2026-12-09-wed": {
+  "title": "PLACEHOLDER: 9 Dec new episode teaser (waiting for the transcript)",
+  "format": "carousel",
+  "date": "2026-12-09",
+  "day": "wed",
+  "status": "draft",
+  "label": "Out Today",
+  "guest": "",
+  "theme": {},
+  "showCounter": false,
+  "caption": "[Write when the 9 Dec episode is in the Unbroken Vault. Use NotebookLM prompt 1 (Out Today) in the plan doc. Exact YouTube title at the end.]",
+  "photos": [],
+  "slides": [
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Episode’s big promise, 8 words or fewer]",
+    "sub": "[Guest name and why to listen]",
+    "chip": {
+     "name": "[Guest name]",
+     "title": "[Credibility line]"
+    },
+    "isCover": true,
+    "badge": "NEW EPISODE",
+    "hideLabel": true
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Teaser 1: one topic, 15 words or fewer, tease don’t tell]",
+    "sub": "",
+    "hideLabel": true,
+    "isCover": false
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Teaser 2]",
+    "sub": "",
+    "hideLabel": true,
+    "isCover": false
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Teaser 3]",
+    "sub": "",
+    "hideLabel": true,
+    "isCover": false
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Teaser 4]",
+    "sub": "",
+    "hideLabel": true,
+    "isCover": false
+   },
+   {
+    "layout": "photo",
+    "tag": "",
+    "headline": "[Teaser 5]",
+    "sub": "",
+    "hideLabel": true,
+    "isCover": false
+   },
+   {
+    "layout": "cta",
+    "headline": "New episode today at ==10 AM== on YouTube.",
+    "sub": "Search “Unbroken Podcast” and turn on notifications.",
+    "handle": "@the.unbroken_podcast",
+    "hideLabel": true,
+    "isCover": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "2026-12-14-mon-quote": {
+  "title": "Quote card · PG Sebastian",
+  "format": "quote",
+  "date": "2026-12-14",
+  "day": "mon",
+  "status": "draft",
+  "label": "",
+  "guest": "PG Sebastian",
+  "caption": "\"If your wife earns more, kill the ego. It all goes to your children.\"\n\nPG Sebastian on Unbroken.\n\nMy wife earned more than me. Husbands, would that bother you? Be honest.\n\nWatch the full conversation on Unbroken Podcast: Marriage Counselor's SHOCKING Truth: \"My Wife Earned MORE & Lived Miles Away\" - How We Made It Work",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "If your wife earns more, kill the ego. It all goes to your *children*.",
+    "sub": "- PG Sebastian, family counsellor",
+    "qTheme": "dark"
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "2026-12-16-wed-quote": {
+  "title": "Quote card · Dr Kelly Daniels",
+  "format": "quote",
+  "date": "2026-12-16",
+  "day": "wed",
+  "status": "draft",
+  "label": "",
+  "guest": "Dr Kelly Daniels",
+  "caption": "\"Your marriage is a new family. Neither side's family should control it.\"\n\nDr Kelly Daniels on Unbroken.\n\nChristmas visits are coming. Who makes the decisions in your home?\n\nWatch the full conversation on Unbroken Podcast: \"An Average Man Strips A Woman Naked The Moment He Sees Her\"",
+  "slides": [
+   {
+    "layout": "photo",
+    "hideLabel": true,
+    "isCover": false,
+    "coverArrow": false,
+    "arrow": false,
+    "font": "round",
+    "weight": "700",
+    "badge": "",
+    "tag": "",
+    "shadow": 0,
+    "scale": 1,
+    "lh": 1,
+    "align": "center",
+    "fy": 0.35,
+    "headline": "Your marriage is a new family. Neither side's family should *control* it.",
+    "sub": "- Dr Kelly Daniels, relationship consultant",
+    "qTheme": "light"
+   }
+  ]
+ }
+}
