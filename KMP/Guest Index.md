@@ -1,6 +1,6 @@
 # Konnected Minds Guest Index
 
-Every episode on the Konnected Minds Podcast YouTube channel, 171 videos from 2024-01-18 to 2026-11-13.
+Every episode on the Konnected Minds Podcast YouTube channel, 174 videos from 2024-01-18 to 2026-12-04.
 Names and spellings come from each video's YouTube description, which is more reliable than the vault's auto-captions.
 The chip title is a short description that fits a guest chip on a slide.
 
@@ -36,6 +36,10 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Moreto Dela**: title says More to Dela (2024-05-09)
 - **(photographer, name not given)**: worked with Stonebwoy (2024-04-12)
 - **Delppy**: spelt Delpy in the description (2024-02-03)
+- **Seyram Aku Ofori-Atta Ndinya**: to confirm: name and business from the description (Guest / Business lines); Co-founder title from the existing Guest Index entry (2026-11-20)
+- **Edward Effah**: to confirm: name from the description (Mr Edward Effah), founder of Fidelity Bank per description (2026-11-27)
+- **Coach Richard Akita**: to confirm: name from the description (Guests: Richard Akita x Mama Cathy), IG @akitarichard in description; title kept from his earlier episode (description calls both relationship and marriage counselors) (2026-12-04)
+- **Mama Cathy**: to confirm: name from the description (Mama Cathy); title kept from her earlier episode (2026-12-04)
 
 ## Guests A to Z
 
@@ -72,7 +76,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Cwesi Oteng Desmond**, CEO, COD Homes: [From $5,000 to Millionaire: The Real Estate Secret Diasporans and Locals Must Know About Ghana](https://www.youtube.com/watch?v=Tquk95sEqaM) (2025-11-28); [NEW MONEY TRICK: Everything you need to make millions in real estate - Cwesi Oteng Desmond](https://www.youtube.com/watch?v=NyUcXUJaV8o) (2024-08-16)
 - **DanceGod Lloyd**, Dancer, Dance Grow Live Academy: [Millionaire Dancer Exposes why Ghanaian musicians don't pay other creatives](https://www.youtube.com/watch?v=ssx2JxFATqc) (2025-05-30)
 - **Daniel Asante** (IG @mr.dasante), Fashion content creator: [The Poor Ghana boy who made Millions with the internet - Daniel Asante](https://www.youtube.com/watch?v=Oq_DXv_klJc) (2025-08-29)
-- **Dr. Daniel Fahene Acquaye**, Founder, Agri-Impact Group: [How to Turn $40,000 Into Consistent Income with Smart Greenhouse Farming IN AFRICA](https://www.youtube.com/watch?v=Fjg5b1858_o) (2026-11-13)
+- **Dr. Daniel Fahene Acquaye**, Founder, Agri-Impact Group: [Why this Agric 'SECRET' Makes More Money Than Farming in Africa](https://www.youtube.com/watch?v=Fjg5b1858_o) (2026-11-13)
 - **Dr. Daniel McKorley** (IG @drdanielmckorley), Founder, McDan Group: [How to Start a Business in Africa Without Money -  Ghanaian Billionaire McDan](https://www.youtube.com/watch?v=HpJfN_Wui7g) (2025-09-12)
 - **Danny Angels** (IG @danny_angels1), Real estate lawyer: [The "Secret" to Real Estate Millions in Ghana No One Tells You](https://www.youtube.com/watch?v=g0Y0zFb58h0) (2026-06-12)
 - **David Alorka** (IG @davidalorka), Investor: [Financial Secrets for Success in Ghana; A Must Watch Episode](https://www.youtube.com/watch?v=g6NkNYfNDzA) (2025-01-31)
@@ -86,6 +90,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Dre Taylor** (IG @dretaylor51), Real estate developer: [African American: How to Build Your Dream Life Ghana! You can do it too](https://www.youtube.com/watch?v=o6P4qUfeefk) (2024-09-20)
 - **Ebenezer Saka Addo-Mensah**, Real estate entrepreneur: [The Man Who Owns 6 Businesses Reveals The One Skill That Made Him Millions](https://www.youtube.com/watch?v=D3qOFavKLp4) (2026-04-10)
 - **Edna Frimpong**, Entrepreneur: [How I Started My Business in Ghana With ZERO Money! - Edna Frimpong,](https://www.youtube.com/watch?v=0lBiirGA9Cs) (2025-05-23)
+- **Edward Effah** (IG @fidelitybankgh), Founder, Fidelity Bank: [The Man Who Left London to Build a Bank in Ghana… Then Nearly Lost Everything | Edward Effah](https://www.youtube.com/watch?v=hCQIYl3S8HE) (2026-11-27)
 - **Edward Nana Poku Osei**, Music producer (Hammer of The Last Two): [I Made MORE Money Selling BREAD Than Making MUSIC | Hammer's Success Story](https://www.youtube.com/watch?v=EOBCeBjjJuM) (2026-11-06)
 - **Efia Odo**, Actress & influencer: [Ex Slay Queen to Saved: Efia Odo Shares Her Powerful Testimony](https://www.youtube.com/watch?v=EAdnDANswAs) (2024-11-22)
 - **Coach Ekow Eshun** (IG @coachekoweshun), Business & money coach: [Why this 'SECRET' is keeping you poor - No Fluff, No Excuses](https://www.youtube.com/watch?v=8bZMPhsqYUo) (2026-08-28); ["I made $10,000 in 2 weeks in Ghana" I'll Show you my Success Strategy for 2025 - Ekow Eshun](https://www.youtube.com/watch?v=uZ8XSruNyAk) (2024-12-27)
@@ -142,7 +147,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Laud Morgan**, Entrepreneur: [Why you need this to become a Millionaire in Ghana - Laud Morgan](https://www.youtube.com/watch?v=xWmLeKCUUHw) (2025-08-22)
 - **Leslie Brobbey** (IG @ocean_b_property_ltd), Ocean B Properties: [Real Estate Expert Exposes why you might Lose your property in Ghana](https://www.youtube.com/watch?v=STRlYJPqXJs) (2025-05-16)
 - **Ludwig Jr.**, Entrepreneur & educator: [Moving to Ghana Expert: I Set Up a School in Ghana](https://www.youtube.com/watch?v=zmN67uDnhx0) (2024-01-23)
-- **Mama Cathy**, Founder, Family Renaissance International: [33 Years Married: Why Money & Gender roles destroys Marriages](https://www.youtube.com/watch?v=YQPc-6pfCHI) (2026-02-13)
+- **Mama Cathy** (IG @mama_cathy_onwioduokit), Founder, Family Renaissance International: [33 Years Married: Why Money & Gender roles destroys Marriages](https://www.youtube.com/watch?v=YQPc-6pfCHI) (2026-02-13); [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04)
 - **Marvin Walker** (IG @shark_island_gh), Real estate developer, Shark Island: [I moved to Ghana to build a Multimillion Dollar Real Estate Shark Island - MARVIN WALKER](https://www.youtube.com/watch?v=yQ8rtzQS3s8) (2024-08-02)
 - **Maya Gilliam** (IG @maatispagh), Founder, Ma'ati Spa: [Millionaire Exposes Why African Americans Become Millionaires in Ghana](https://www.youtube.com/watch?v=rlGR4AkAdTk) (2025-05-02)
 - **Meghan McCormick**, Founder, Oze: [Here’s how to save any business from failing -  Meghan McCormick](https://www.youtube.com/watch?v=Uc_fiOtV-jo) (2024-11-29)
@@ -168,13 +173,13 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Prophet Prakash Pyne** (IG @prophetprakashpyne), Pastor: [If you can’t make it in GHANA, you can’t make it ANYWHERE!](https://www.youtube.com/watch?v=7Lc6qBzvYHo) (2025-02-21)
 - **Raphael Ayitey**, CEO, Coconut Grove Hotels: [How to Create Success (Even Without Starting a Business) in Ghana](https://www.youtube.com/watch?v=C-RI_psurnI) (2025-10-03)
 - **Redeemer "Scanty"** (IG @eiiscanty__), Content creator: [He Died at Birth, Lost His Dad at 10… Now He Inspires Millions | Scanty Explores or KSS?](https://www.youtube.com/watch?v=z-aXbG8nQ-0) (2025-04-11)
-- **Coach Richard Akita** (IG @akitarichard), Marriage & relationship coach: [Why Money Is Destroying Marriages and What to do Right](https://www.youtube.com/watch?v=3W7KQXOkFQw) (2025-02-14)
+- **Coach Richard Akita** (IG @akitarichard), Marriage & relationship coach: [Why Money Is Destroying Marriages and What to do Right](https://www.youtube.com/watch?v=3W7KQXOkFQw) (2025-02-14); [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04)
 - **Richie Mensah** (IG @richiemensahgh), Founder, Lynx Entertainment: [Make Money in Ghana with these Mindset tricks](https://www.youtube.com/watch?v=lNBZj6eYAN4) (2025-09-05)
 - **Rush Asare**, Real estate developer: [From $5,000 to Millionaire: The Real Estate Secret Diasporans and Locals Must Know About Ghana](https://www.youtube.com/watch?v=Tquk95sEqaM) (2025-11-28); [Ghanaian American Moved Here to Build Homes - Rush Asare](https://www.youtube.com/watch?v=RWWzzIwyKFg) (2024-06-07)
 - **Sammy Adjei** (IG @_sammyadjei), Founder, GigMann Medicals: [How a 17-Year-Old Made Over GHS 1 Million During COVID and Never Went Broke Again](https://www.youtube.com/watch?v=mqEYHOuacS4) (2026-06-06)
 - **Samuel Agyapong**, Founder, Banana Bread GH: [He Started A Business With 600 Cedis After University & Now Has 2 Bakeries](https://www.youtube.com/watch?v=BWx02DoukEc) (2026-04-03)
 - **Seth Boakye-Dankwah**, Agribusiness investor: [27 Years In Corporate, $2M Invested - Why This Ghanaian Left It All For Farming](https://www.youtube.com/watch?v=ktpYxAy90hc) (2026-03-20)
-- **Seyram Aku Ofori-Atta Ndinya** (IG @investment_friend, the business account), Co-founder, Investment Friend: [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) (2026-11-20)
+- **Seyram Aku Ofori-Atta Ndinya** (IG @investment_friend), Co-founder, Investment Friend: [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) (2026-11-20)
 - **Shalimar Abbiusi**, Former spokesperson, The New Force: ["I Was NEVER Paid For That Video" - Shalimar Abbiusi FINALLY Speaks On Her Arrest and Deportation](https://www.youtube.com/watch?v=jJArgu846o0) (2026-05-15)
 - **Shaunn Armah**, Entrepreneur: [The REAL Reason Young Ghanaians Are Struggling - Money, Girls & Internet Scams Exposed](https://www.youtube.com/watch?v=HqasId1U_Jk) (2026-01-16)
 - **Stephanie Adu** (IG @stephanieadumudikongo), Founder, Colourbox: [This conversation will shift your mindset about business and success  - Stephanie Adu](https://www.youtube.com/watch?v=oLmN0Dnbsc8) (2024-09-13)
@@ -191,12 +196,11 @@ The descriptions spell these two ways, or a nickname is used on screen.
 
 | Date | Episode | Guest (chip title) | Length |
 | --- | --- | --- | --- |
-| 2026-11-20 | [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) | Seyram Aku Ofori-Atta Ndinya (Co-founder, Investment Friend) @investment_friend | |
-| 2026-11-13 | [How to Turn $40,000 Into Consistent Income with Smart Greenhouse Farming IN AFRICA](https://www.youtube.com/watch?v=Fjg5b1858_o) | Dr. Daniel Fahene Acquaye (Founder, Agri-Impact Group) | 1h45 |
-| 2026-11-06 | [I Made MORE Money Selling BREAD Than Making MUSIC \| Hammer's Success Story](https://www.youtube.com/watch?v=EOBCeBjjJuM) | Edward Nana Poku Osei (Music producer (Hammer of The Last Two)) | 58m |
-| 2026-10-30 | [From Farm Accountant to Building a $5 MILLION Gym Business \| The Story of i-Fitness CEO](https://www.youtube.com/watch?v=Nv8v9XSn_Lo) | Folusho Ogunmola (Founder, i-Fitness) | 1h05 |
+| 2026-11-13 | [Why this Agric 'SECRET' Makes More Money Than Farming in Africa](https://www.youtube.com/watch?v=Fjg5b1858_o) | Dr. Daniel Fahene Acquaye (Founder, Agri-Impact Group) | 1h45 |
+| 2026-11-06 | [I Made MORE Money Selling BREAD Than Making MUSIC / Hammer's Success Story](https://www.youtube.com/watch?v=EOBCeBjjJuM) | Edward Nana Poku Osei (Music producer (Hammer of The Last Two)) | 58m |
+| 2026-10-30 | [From Farm Accountant to Building a $5 MILLION Gym Business / The Story of i-Fitness CEO](https://www.youtube.com/watch?v=Nv8v9XSn_Lo) | Folusho Ogunmola (Founder, i-Fitness) | 1h05 |
 | 2026-10-23 | [From $11/Month to Millionaire at 23: 5 high income Skills Every Poor African Must Learn](https://www.youtube.com/watch?v=DcSOlOcbpNA) | Uzoma Oranebo (Digital skills educator) | 57m |
-| 2026-10-16 | [$1 Billion Fund Manager Reveals the Secrets to Building Wealth, No Fluff, No Excuses \| Paul Mante](https://www.youtube.com/watch?v=W5oouqOkMRs) | Paul Kofi Mante ($1B fund manager) @paulkofimante | 1h20 |
+| 2026-10-16 | [$1 Billion Fund Manager Reveals the Secrets to Building Wealth, No Fluff, No Excuses / Paul Mante](https://www.youtube.com/watch?v=W5oouqOkMRs) | Paul Kofi Mante ($1B fund manager) @paulkofimante | 1h20 |
 | 2026-10-09 | [Why Travelling Abroad Is NOT Your Golden Ticket to Success - McDonald’s Owner Tells the Truth](https://www.youtube.com/watch?v=dl837xmoZLA) | Joey Antwi-Kusi (Entrepreneur, McDonald's franchise owner) @myjoey | 1h01 |
 | 2026-10-02 | [Christianity Expert: Why FAVOUR Is the SECRET to Making Money – Bishop Kakra Baiden](https://www.youtube.com/watch?v=i8iqTNrvecQ) | Bishop Kakra Baiden (Pastor & author) @kakrabaiden | 1h09 |
 | 2026-09-25 | [Lebanese Businessman: Why Foreigners Own Ghana's Biggest Businesses While Ghanaians Complain](https://www.youtube.com/watch?v=0gCROK5_f_o) | Fouad Chalabi (Lebanese-Ghanaian businessman) | 1h23 |
@@ -210,8 +214,8 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2026-07-24 | [She Revealed the 'SECRETS' That Can Make Anyone Rich In Ghana](https://www.youtube.com/watch?v=gGp7Vzj6fqw) | Aisha Bengai (Importation coach) @aishabengai | 17m |
 | 2026-07-17 | [Why 80% of African Businesses fail in the first 5 years](https://www.youtube.com/watch?v=8kjlDVRkdoQ) | Kofi Abunu (CEO, Food Concepts (Chicken Republic)) | 58m |
 | 2026-07-10 | [Why African Americans Are Choosing Africa Over America](https://www.youtube.com/watch?v=b_7UfgYzgB8) | Diallo Sumbry (CEO, The Adinkra Group) @therealnanaone | 1h11 |
-| 2026-07-03 | [Why Ghana Can't Memorize Its Way Out of Poverty - The "TRUTH" About Our Education \| Dr. Yaw Adutwum](https://www.youtube.com/watch?v=pQ5Z5-7LDfw) | Hon. Dr. Yaw Osei Adutwum (Former Minister for Education) @yoadutwum | 1h36 |
-| 2026-06-26 | [Why Africa Has More Female Entrepreneurs but FEWER Millionaires \| Tara Fela-Durotoye](https://www.youtube.com/watch?v=257AzSEnjvw) | Tara Fela-Durotoye (Founder, House of Tara) @taradurotoye | 1h06 |
+| 2026-07-03 | [Why Ghana Can't Memorize Its Way Out of Poverty - The "TRUTH" About Our Education / Dr. Yaw Adutwum](https://www.youtube.com/watch?v=pQ5Z5-7LDfw) | Hon. Dr. Yaw Osei Adutwum (Former Minister for Education) @yoadutwum | 1h36 |
+| 2026-06-26 | [Why Africa Has More Female Entrepreneurs but FEWER Millionaires / Tara Fela-Durotoye](https://www.youtube.com/watch?v=257AzSEnjvw) | Tara Fela-Durotoye (Founder, House of Tara) @taradurotoye | 1h06 |
 | 2026-06-19 | [Why He Lost €25 MILLION & Went -€7M… Then GHANA Saved Him](https://www.youtube.com/watch?v=TSXBZe9B66g) | Aldis Ozols (Founder, Zefix) | 1h16 |
 | 2026-06-12 | [The "Secret" to Real Estate Millions in Ghana No One Tells You](https://www.youtube.com/watch?v=g0Y0zFb58h0) | Danny Angels (Real estate lawyer) @danny_angels1 | 1h08 |
 | 2026-06-06 | [How a 17-Year-Old Made Over GHS 1 Million During COVID and Never Went Broke Again](https://www.youtube.com/watch?v=mqEYHOuacS4) | Sammy Adjei (Founder, GigMann Medicals) @_sammyadjei | 1h24 |
@@ -221,15 +225,15 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2026-05-15 | ["I Was NEVER Paid For That Video" - Shalimar Abbiusi FINALLY Speaks On Her Arrest and Deportation](https://www.youtube.com/watch?v=jJArgu846o0) | Shalimar Abbiusi (Former spokesperson, The New Force) | 41m |
 | 2026-05-08 | [Africa's #1 Event Planner: "Marry The Wrong Man And You'll Lose Your Dreams"](https://www.youtube.com/watch?v=k9QP-JuaeTk) | Funke Bucknor-Obrute (Founder, Zapphaire Events) @funkebucknor | 1h04 |
 | 2026-05-01 | ["I Turned Down $3 Million" - The Truth About Raising Money In Ghana](https://www.youtube.com/watch?v=wV0dd8DHbrA) | Diane Akuffo (Founder, Fundvestor) @dianeakuffo | 1h06 |
-| 2026-04-24 | [The REAL Reason African Businesses Don't Scale \| Nobody Wants To Hear This](https://www.youtube.com/watch?v=Roeudl-7rDA) | Ayodeji Razaq (CEO, Red Africa) @dejizaq | 1h02 |
+| 2026-04-24 | [The REAL Reason African Businesses Don't Scale / Nobody Wants To Hear This](https://www.youtube.com/watch?v=Roeudl-7rDA) | Ayodeji Razaq (CEO, Red Africa) @dejizaq | 1h02 |
 | 2026-04-17 | ["I Spent 20 Years Building Ghana's Most Influential Blog" - And I Still Don't Have A Retirement Plan](https://www.youtube.com/watch?v=DXAVFMbWjZs) | Ameyaw Debrah (Blogger & media entrepreneur) | 1h02 |
 | 2026-04-10 | [The Man Who Owns 6 Businesses Reveals The One Skill That Made Him Millions](https://www.youtube.com/watch?v=D3qOFavKLp4) | Ebenezer Saka Addo-Mensah (Real estate entrepreneur) | 56m |
 | 2026-04-03 | [He Started A Business With 600 Cedis After University & Now Has 2 Bakeries](https://www.youtube.com/watch?v=BWx02DoukEc) | Samuel Agyapong (Founder, Banana Bread GH) | 1h06 |
 | 2026-03-27 | [He Built Nigeria's Biggest Creator Business from $0 to Multimillion Dollars](https://www.youtube.com/watch?v=FQTMt7RqY-M) | Best Amakhian (Founder, Glitch Africa) | 1h08 |
 | 2026-03-20 | [27 Years In Corporate, $2M Invested - Why This Ghanaian Left It All For Farming](https://www.youtube.com/watch?v=ktpYxAy90hc) | Seth Boakye-Dankwah (Agribusiness investor) | 1h09 |
-| 2026-03-18 | [How the 'Youth' can Make Money in Ghana Today \| Simple Hacks](https://www.youtube.com/watch?v=zUv549FHvIg) | Priscilla Atta Peters (Entrepreneur) | 57m |
+| 2026-03-18 | [How the 'Youth' can Make Money in Ghana Today / Simple Hacks](https://www.youtube.com/watch?v=zUv549FHvIg) | Priscilla Atta Peters (Entrepreneur) | 57m |
 | 2026-03-13 | [The farmer's son became a Millionaire in Africa using 'The Shark Mentality'](https://www.youtube.com/watch?v=J52vmTBpqBs) | Christian Zen Amoh (Entrepreneur) | 1h04 |
-| 2026-03-06 | [How to Make Easy Money in Ghana \| Ama Burland](https://www.youtube.com/watch?v=xwLrHUwGtJM) | Ama Burland (Influencer, founder of Diya Organics) @princess_burland | 1h17 |
+| 2026-03-06 | [How to Make Easy Money in Ghana / Ama Burland](https://www.youtube.com/watch?v=xwLrHUwGtJM) | Ama Burland (Influencer, founder of Diya Organics) @princess_burland | 1h17 |
 | 2026-02-27 | ["I Lost £400,000 In One Day"  - The Truth About Building Million Dollar Company - Akwaaba UK](https://www.youtube.com/watch?v=cpOlNdXQlxY) | Dennis Tawiah (Founder, Akwaaba UK) | 1h29 |
 | 2026-02-20 | [How I Made 800K on TikTok Selling Products in Ghana](https://www.youtube.com/watch?v=o0jB6yttOv0) | Charity Boateng (Social selling entrepreneur) | 1h11 |
 | 2026-02-13 | [33 Years Married: Why Money & Gender roles destroys Marriages](https://www.youtube.com/watch?v=YQPc-6pfCHI) | Mama Cathy (Founder, Family Renaissance International) | 1h42 |
@@ -276,7 +280,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2025-04-25 | [How I Built a ₵90,000/Month Poultry Business in Ghana 🇬🇭](https://www.youtube.com/watch?v=Sunqf_DRh_U) | Adu Ababio (Poultry farm CEO) | 1h10 |
 | 2025-04-23 | [Fibroid Expert: Exposes the Truth about fibroids in black women](https://www.youtube.com/watch?v=o7iaN5eXkgY) | Coach Phyllis (The Fibroid Queen) @fibroidqueen | 53m |
 | 2025-04-18 | [Why Successful People Feel Empty](https://www.youtube.com/watch?v=jo_1-I6vouI) | Jahara Osman (Therapist & entrepreneur) | 47m |
-| 2025-04-11 | [He Died at Birth, Lost His Dad at 10… Now He Inspires Millions \| Scanty Explores or KSS?](https://www.youtube.com/watch?v=z-aXbG8nQ-0) | Redeemer "Scanty" (Content creator) @eiiscanty__ | 55m |
+| 2025-04-11 | [He Died at Birth, Lost His Dad at 10… Now He Inspires Millions / Scanty Explores or KSS?](https://www.youtube.com/watch?v=z-aXbG8nQ-0) | Redeemer "Scanty" (Content creator) @eiiscanty__ | 55m |
 | 2025-04-04 | [why americans are moving to Ghana 🇬🇭](https://www.youtube.com/watch?v=p1zBA6sFseQ) | Tim Swain (American living in Ghana) | 1h02 |
 | 2025-03-28 | [Airbnb Millionaire: Tells how he makes $50,000 a month in Ghana](https://www.youtube.com/watch?v=nPgOBZRYISs) | Adnan Saani Dangote (Airbnb host) | 55m |
 | 2025-03-21 | [“I was approached to take DRUGS to Europe” Junia from Home Sweet Home - Dr John Apea](https://www.youtube.com/watch?v=KZKJiNZG0dQ) | Dr. John Apea (CEO, eTranzact; actor) | 1h18 |
@@ -315,26 +319,26 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2024-07-26 | [Ghana's Biggest Influencer: Success on Youtube, Kwadwo Sheldon](https://www.youtube.com/watch?v=K-srbmEzc-c) | Kwadwo Sheldon (YouTuber) | 1h03 |
 | 2024-07-12 | [Forex Millionaire: Why trading can make you financially independent](https://www.youtube.com/watch?v=Up0R_d65AsY) | Kojo Forex (Forex trader) | 1h02 |
 | 2024-07-05 | [GLOBAL BOGA: I Was Numb When Nicole Thea Passed Away](https://www.youtube.com/watch?v=lqkb1v7gG9U) | Global Boga (Artist) | 44m |
-| 2024-06-28 | [He Left the U.S. to Build Ghana’s Biggest Festival \| Ken Agyapong Jr.](https://www.youtube.com/watch?v=p0kMwAUptFA) | Ken Agyapong Jr. (Festival founder) @kennyagy | 46m |
+| 2024-06-28 | [He Left the U.S. to Build Ghana’s Biggest Festival / Ken Agyapong Jr.](https://www.youtube.com/watch?v=p0kMwAUptFA) | Ken Agyapong Jr. (Festival founder) @kennyagy | 46m |
 | 2024-06-21 | [He Changed Africa’s Image With a Camera – Wode Maya’s Untold Story the Ghanaian YouTuber](https://www.youtube.com/watch?v=d7rAzQsQG1Y) | Wode Maya (YouTuber) @mrghanababy | 56m |
 | 2024-06-14 | [Breaking the Chains of People-Pleasing: A Path to Authenticity](https://www.youtube.com/watch?v=lECxvpFnZgc) | Keachia Bowers (Coach) @movements_for_change | 43m |
 | 2024-06-07 | [Ghanaian American Moved Here to Build Homes - Rush Asare](https://www.youtube.com/watch?v=RWWzzIwyKFg) | Rush Asare (Real estate developer) | 53m |
 | 2024-05-31 | [I Wanted a break from LIFE; the UK was too much for me - MzDru](https://www.youtube.com/watch?v=XM9dfFBAC7g) | MzDru (YouTuber) | 45m |
 | 2024-05-24 | [I will fix your bad breath - Dr Michael Awua](https://www.youtube.com/watch?v=wkvCjNtHdTY) | Dr. Michael Awua (Dentist) | 42m |
-| 2024-05-21 | [He Became the SRC President by Chance! Frank Tsikata \|  Segment #2](https://www.youtube.com/watch?v=cEyBqelpZDE) | Frank Tsikata (SRC President) | 28m |
+| 2024-05-21 | [He Became the SRC President by Chance! Frank Tsikata /  Segment #2](https://www.youtube.com/watch?v=cEyBqelpZDE) | Frank Tsikata (SRC President) | 28m |
 | 2024-05-17 | [Influential Young Ghanaian speaks on success and the power of networking - Twinsdntbeg](https://www.youtube.com/watch?v=HXnzbzRPMrc) | Twinsdntbeg (Photographers & creatives) | 40m |
 | 2024-05-09 | [Ghanaian Youtuber More to Dela Shares Lessons from her Divorce and Moving to Ghana!](https://www.youtube.com/watch?v=QyrKmdDvSvY) | Moreto Dela (YouTuber (Natural Ghana Girl)) | 43m |
 | 2024-04-26 | [I started a Charity in Ghana to Train and Educate Girls! Dr Khadija Owusu](https://www.youtube.com/watch?v=fL2Nnym6d4g) | Dr. Khadija Owusu (Akaya Foundation) | 44m |
-| 2024-04-19 | [I saved money to invest in my tech business in Ghana \| Isidore Kpotufe](https://www.youtube.com/watch?v=c-hbCdY9U9Y) | Isidore Kpotufe (Tech entrepreneur) | 40m |
+| 2024-04-19 | [I saved money to invest in my tech business in Ghana / Isidore Kpotufe](https://www.youtube.com/watch?v=c-hbCdY9U9Y) | Isidore Kpotufe (Tech entrepreneur) | 40m |
 | 2024-04-12 | [Everything started from an instagram message from Stonebowy](https://www.youtube.com/watch?v=f9s5FWvur2k) | (photographer, name not given) (Photographer & videographer) | 34m |
 | 2024-04-05 | [Save Yourself from Land and building Scam in Ghana - Hanna Atiase](https://www.youtube.com/watch?v=W6xpXC8sF3o) | Hanna Atiase (Moved to Ghana from the UK) | 39m |
 | 2024-03-29 | [Best Gold Trader in Ghana 🇬🇭 Replacing your Income, STARTs HERE! Eyram Dela](https://www.youtube.com/watch?v=u_mERw-5KSI) | Eyram Dela (Gold & forex trader) | 38m |
 | 2024-03-22 | [I worked for Microsoft and this is how to get a tech job - Kevin Kissi](https://www.youtube.com/watch?v=AFY9BChiLlU) | Kevin Kissi (Former Microsoft engineering manager) | 46m |
-| 2024-03-14 | [I was a victim of domestic violence; it didn't stop me from becoming successful \| Gloria Banks](https://www.youtube.com/watch?v=yNtJNAGRjGI) | Dr. Gloria Mayfield Banks (Success strategist) | 31m |
+| 2024-03-14 | [I was a victim of domestic violence; it didn't stop me from becoming successful / Gloria Banks](https://www.youtube.com/watch?v=yNtJNAGRjGI) | Dr. Gloria Mayfield Banks (Success strategist) | 31m |
 | 2024-03-12 | [He made Millions in Construction, Ken Banks Speaks on the Ghanaian Podcast](https://www.youtube.com/watch?v=TSEOFJtz46M) | Ken Banks (Construction & real estate) | 26m |
 | 2024-02-29 | [I Made 100k in sales as a Barber in Ghana! Barber With Degree](https://www.youtube.com/watch?v=SqlzaVGJE6s) | Godwin Tetteh (Barber With Degree) | 55m |
 | 2024-02-23 | [Ghanaian 🇬🇭 Counselling Psychologist: Decoding CHILDHOOD TRAUMA & MENTAL HEALTH - Natalia Andoh](https://www.youtube.com/watch?v=x0f0eGKN79s) | Natalia Andoh (Counselling psychologist) | 44m |
-| 2024-02-19 | [Ghanaian Diasporan Created A Grocery Delivery App Konzoom \| Cecilia Afutu](https://www.youtube.com/watch?v=RaXjq9Pph7k) | Cecilia Afutu (Founder, Konzoom) | 44m |
+| 2024-02-19 | [Ghanaian Diasporan Created A Grocery Delivery App Konzoom / Cecilia Afutu](https://www.youtube.com/watch?v=RaXjq9Pph7k) | Cecilia Afutu (Founder, Konzoom) | 44m |
 | 2024-02-16 | [Jackie Appiah's Stylist on How to Standout from the crowd: BVEY](https://www.youtube.com/watch?v=M09yJmVC-EQ) | Bubune Worshie (Stylist (BVEY)) | 57m |
 | 2024-02-10 | [Moved to Ghana to set up Food Delivery App! Alex Darko](https://www.youtube.com/watch?v=sjQ7kX_MUjk) | Alex Darko (Food delivery app founder) | 49m |
 | 2024-02-03 | [I Make Money Online by Reviewing Tech Products - Delppy](https://www.youtube.com/watch?v=SIYPbEHyrLk) | Delppy (Tech reviewer) | 46m |
@@ -342,6 +346,9 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2024-01-25 | [I Can't be With a Man Who Doesn't Work! Eunice Asiedu](https://www.youtube.com/watch?v=cP-UA41rVRo) | Eunice Asiedu (Entrepreneur) | 46m |
 | 2024-01-23 | [Moving to Ghana Expert: I Set Up a School in Ghana](https://www.youtube.com/watch?v=zmN67uDnhx0) | Ludwig Jr. (Entrepreneur & educator) | 58m |
 | 2024-01-18 | [The Afrobeats Music Expert: This One Thing is What Stops Artists from Making it in the Industry](https://www.youtube.com/watch?v=LPrLrao-Sb8) | Niisaul Mettle (CEO, Afrisounds) | 40m |
+| 2026-11-20 | [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) | Seyram Aku Ofori-Atta Ndinya (Co-founder, Investment Friend) @investment_friend | 1h08 |
+| 2026-11-27 | [The Man Who Left London to Build a Bank in Ghana… Then Nearly Lost Everything / Edward Effah](https://www.youtube.com/watch?v=hCQIYl3S8HE) | Edward Effah (Founder, Fidelity Bank) @fidelitybankgh | 1h15 |
+| 2026-12-04 | [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) | Coach Richard Akita (Marriage & relationship coach) @akitarichard<br>Mama Cathy (Founder, Family Renaissance International) @mama_cathy_onwioduokit | 1h23 |
 
 ## Solo videos and trailers (no guest)
 
