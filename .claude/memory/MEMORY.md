@@ -20,3 +20,6 @@
 - [Delegate to agents](delegate-to-agents.md) — hand work to the heads / task agents; new requests mid-work: do it or queue and pass on when they finish
 - [First person copy](first-person-copy.md) — guest speaks in first person on slides and captions; never "he says / she says" narration
 - [Carousel copy standard](carousel-copy-standard.md) — THE standard (3 Dec): DOAC-style cover promise, one takeaway, slide 2 pays off the cover at once (no rewinding; "5 things" → 1, 2, 3…), every slide a full sentence that stands alone, 10–16 words, first person; angles: one guest / several / general
+- [Affinity designs workflow](affinity-designs-workflow.md) — planned: Designs/{KMP,Unbroken Podcast}/ with Sample Carousel Designs, Affinity Carousels, Images; Affinity templates from samples, guest YouTube screenshots named by guest
+- [Carousel SOP](carousel-sop.md) — Haiku 5.5 writes; run all checks in one pass; plain-content output; simple copy; question CTAs
+- [Approved carousels vault](../../KMP/Approved%20Carousels/README.md) — final carousels Joseph approved; read the latest few before writing new copy

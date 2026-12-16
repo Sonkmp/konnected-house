@@ -24,8 +24,9 @@ for i, e in enumerate(eps):
 json.dump(eps, open(os.path.join(here, "episodes.json"), "w"), ensure_ascii=False, indent=1)
 
 def mins(s): return f"{s // 3600}h{s % 3600 // 60:02d}" if s >= 3600 else f"{s // 60}m"
-full = [e for e in eps if e["guests"]]
-solo = [e for e in eps if not e["guests"]]
+newest = sorted(eps, key=lambda e: e["published"], reverse=True)
+full = [e for e in newest if e["guests"]]
+solo = [e for e in newest if not e["guests"]]
 out = ["# Konnected Minds Guest Index", "",
        f"Every episode on the Konnected Minds Podcast YouTube channel, {len(eps)} videos from {min(e['published'] for e in eps)} to {max(e['published'] for e in eps)}.",
        "Names and spellings come from each video's YouTube description, which is more reliable than the vault's auto-captions.",

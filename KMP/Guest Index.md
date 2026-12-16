@@ -1,6 +1,6 @@
 # Konnected Minds Guest Index
 
-Every episode on the Konnected Minds Podcast YouTube channel, 174 videos from 2024-01-18 to 2026-12-04.
+Every episode on the Konnected Minds Podcast YouTube channel, 175 videos from 2024-01-18 to 2026-12-11.
 Names and spellings come from each video's YouTube description, which is more reliable than the vault's auto-captions.
 The chip title is a short description that fits a guest chip on a slide.
 
@@ -13,6 +13,11 @@ Instagram handles come from the links in each description (or `YouTube/handles.j
 
 The descriptions spell these two ways, or a nickname is used on screen.
 
+- **BigGodwin Martey**: to confirm: name from the description (BigGodwin Martey, also #BigGodwinMartey); description says he has run Websoft Solutions for almost 20 years, no role given (2026-12-11)
+- **Coach Richard Akita**: to confirm: name from the description (Guests: Richard Akita x Mama Cathy), IG @akitarichard in description; title kept from his earlier episode (description calls both relationship and marriage counselors) (2026-12-04)
+- **Mama Cathy**: to confirm: name from the description (Mama Cathy); title kept from her earlier episode (2026-12-04)
+- **Edward Effah**: to confirm: name from the description (Mr Edward Effah), founder of Fidelity Bank per description (2026-11-27)
+- **Seyram Aku Ofori-Atta Ndinya**: to confirm: name and business from the description (Guest / Business lines); Co-founder title from the existing Guest Index entry (2026-11-20)
 - **Dr. Daniel Fahene Acquaye**: Dr. Dan; description: Dr. (h.c.) Daniel Fahene Acquaye (2026-11-13)
 - **Edward Nana Poku Osei**: known as Hammer (2026-11-06)
 - **Folusho Ogunmola**: Guest line says Foluso Ogunwale, body says Folusho Ogunmola (2026-10-30)
@@ -36,10 +41,6 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Moreto Dela**: title says More to Dela (2024-05-09)
 - **(photographer, name not given)**: worked with Stonebwoy (2024-04-12)
 - **Delppy**: spelt Delpy in the description (2024-02-03)
-- **Seyram Aku Ofori-Atta Ndinya**: to confirm: name and business from the description (Guest / Business lines); Co-founder title from the existing Guest Index entry (2026-11-20)
-- **Edward Effah**: to confirm: name from the description (Mr Edward Effah), founder of Fidelity Bank per description (2026-11-27)
-- **Coach Richard Akita**: to confirm: name from the description (Guests: Richard Akita x Mama Cathy), IG @akitarichard in description; title kept from his earlier episode (description calls both relationship and marriage counselors) (2026-12-04)
-- **Mama Cathy**: to confirm: name from the description (Mama Cathy); title kept from her earlier episode (2026-12-04)
 
 ## Guests A to Z
 
@@ -59,6 +60,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Benedicta Wugah** (IG @benedicta_wugah), Insurance consultant: [Insurance Expert Exposes why Ghanaians take Loans for Funerals](https://www.youtube.com/watch?v=sR0QJ25izlY) (2025-06-06)
 - **Benjamin Anane-Asamoah** (IG @pickinshub), Investment advisor: [How to Invest your MONEY in Ghana 🇬🇭](https://www.youtube.com/watch?v=dOs05Fou3q4) (2025-03-14)
 - **Best Amakhian**, Founder, Glitch Africa: [He Built Nigeria's Biggest Creator Business from $0 to Multimillion Dollars](https://www.youtube.com/watch?v=FQTMt7RqY-M) (2026-03-27)
+- **BigGodwin Martey**, Runs Websoft Solutions (20 years): [Why People Who Grew Up POOR Destroy Their Own Success](https://www.youtube.com/watch?v=BsngDSGCgq0) (2026-12-11)
 - **Bishop Kakra Baiden** (IG @kakrabaiden), Pastor & author: [Christianity Expert: Why FAVOUR Is the SECRET to Making Money – Bishop Kakra Baiden](https://www.youtube.com/watch?v=i8iqTNrvecQ) (2026-10-02)
 - **Blessing Onwukwe Hanson** (IG @blessing.onwukwe_), Entrepreneur & coach: [Why Most Businesses FAIL (And How to Start Without Money) in Ghana 🇬🇭](https://www.youtube.com/watch?v=sVzV8nudh4s) (2025-09-26)
 - **Bubune Worshie**, Stylist (BVEY): [Jackie Appiah's Stylist on How to Standout from the crowd: BVEY](https://www.youtube.com/watch?v=M09yJmVC-EQ) (2024-02-16)
@@ -147,7 +149,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Laud Morgan**, Entrepreneur: [Why you need this to become a Millionaire in Ghana - Laud Morgan](https://www.youtube.com/watch?v=xWmLeKCUUHw) (2025-08-22)
 - **Leslie Brobbey** (IG @ocean_b_property_ltd), Ocean B Properties: [Real Estate Expert Exposes why you might Lose your property in Ghana](https://www.youtube.com/watch?v=STRlYJPqXJs) (2025-05-16)
 - **Ludwig Jr.**, Entrepreneur & educator: [Moving to Ghana Expert: I Set Up a School in Ghana](https://www.youtube.com/watch?v=zmN67uDnhx0) (2024-01-23)
-- **Mama Cathy** (IG @mama_cathy_onwioduokit), Founder, Family Renaissance International: [33 Years Married: Why Money & Gender roles destroys Marriages](https://www.youtube.com/watch?v=YQPc-6pfCHI) (2026-02-13); [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04)
+- **Mama Cathy** (IG @mama_cathy_onwioduokit), Founder, Family Renaissance International: [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04); [33 Years Married: Why Money & Gender roles destroys Marriages](https://www.youtube.com/watch?v=YQPc-6pfCHI) (2026-02-13)
 - **Marvin Walker** (IG @shark_island_gh), Real estate developer, Shark Island: [I moved to Ghana to build a Multimillion Dollar Real Estate Shark Island - MARVIN WALKER](https://www.youtube.com/watch?v=yQ8rtzQS3s8) (2024-08-02)
 - **Maya Gilliam** (IG @maatispagh), Founder, Ma'ati Spa: [Millionaire Exposes Why African Americans Become Millionaires in Ghana](https://www.youtube.com/watch?v=rlGR4AkAdTk) (2025-05-02)
 - **Meghan McCormick**, Founder, Oze: [Here’s how to save any business from failing -  Meghan McCormick](https://www.youtube.com/watch?v=Uc_fiOtV-jo) (2024-11-29)
@@ -173,7 +175,7 @@ The descriptions spell these two ways, or a nickname is used on screen.
 - **Prophet Prakash Pyne** (IG @prophetprakashpyne), Pastor: [If you can’t make it in GHANA, you can’t make it ANYWHERE!](https://www.youtube.com/watch?v=7Lc6qBzvYHo) (2025-02-21)
 - **Raphael Ayitey**, CEO, Coconut Grove Hotels: [How to Create Success (Even Without Starting a Business) in Ghana](https://www.youtube.com/watch?v=C-RI_psurnI) (2025-10-03)
 - **Redeemer "Scanty"** (IG @eiiscanty__), Content creator: [He Died at Birth, Lost His Dad at 10… Now He Inspires Millions | Scanty Explores or KSS?](https://www.youtube.com/watch?v=z-aXbG8nQ-0) (2025-04-11)
-- **Coach Richard Akita** (IG @akitarichard), Marriage & relationship coach: [Why Money Is Destroying Marriages and What to do Right](https://www.youtube.com/watch?v=3W7KQXOkFQw) (2025-02-14); [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04)
+- **Coach Richard Akita** (IG @akitarichard), Marriage & relationship coach: [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) (2026-12-04); [Why Money Is Destroying Marriages and What to do Right](https://www.youtube.com/watch?v=3W7KQXOkFQw) (2025-02-14)
 - **Richie Mensah** (IG @richiemensahgh), Founder, Lynx Entertainment: [Make Money in Ghana with these Mindset tricks](https://www.youtube.com/watch?v=lNBZj6eYAN4) (2025-09-05)
 - **Rush Asare**, Real estate developer: [From $5,000 to Millionaire: The Real Estate Secret Diasporans and Locals Must Know About Ghana](https://www.youtube.com/watch?v=Tquk95sEqaM) (2025-11-28); [Ghanaian American Moved Here to Build Homes - Rush Asare](https://www.youtube.com/watch?v=RWWzzIwyKFg) (2024-06-07)
 - **Sammy Adjei** (IG @_sammyadjei), Founder, GigMann Medicals: [How a 17-Year-Old Made Over GHS 1 Million During COVID and Never Went Broke Again](https://www.youtube.com/watch?v=mqEYHOuacS4) (2026-06-06)
@@ -196,6 +198,10 @@ The descriptions spell these two ways, or a nickname is used on screen.
 
 | Date | Episode | Guest (chip title) | Length |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Why People Who Grew Up POOR Destroy Their Own Success](https://www.youtube.com/watch?v=BsngDSGCgq0) | BigGodwin Martey (Runs Websoft Solutions (20 years)) | 1h32 |
+| 2026-12-04 | [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) | Coach Richard Akita (Marriage & relationship coach) @akitarichard<br>Mama Cathy (Founder, Family Renaissance International) @mama_cathy_onwioduokit | 1h23 |
+| 2026-11-27 | [The Man Who Left London to Build a Bank in Ghana… Then Nearly Lost Everything / Edward Effah](https://www.youtube.com/watch?v=hCQIYl3S8HE) | Edward Effah (Founder, Fidelity Bank) @fidelitybankgh | 1h15 |
+| 2026-11-20 | [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) | Seyram Aku Ofori-Atta Ndinya (Co-founder, Investment Friend) @investment_friend | 1h08 |
 | 2026-11-13 | [Why this Agric 'SECRET' Makes More Money Than Farming in Africa](https://www.youtube.com/watch?v=Fjg5b1858_o) | Dr. Daniel Fahene Acquaye (Founder, Agri-Impact Group) | 1h45 |
 | 2026-11-06 | [I Made MORE Money Selling BREAD Than Making MUSIC / Hammer's Success Story](https://www.youtube.com/watch?v=EOBCeBjjJuM) | Edward Nana Poku Osei (Music producer (Hammer of The Last Two)) | 58m |
 | 2026-10-30 | [From Farm Accountant to Building a $5 MILLION Gym Business / The Story of i-Fitness CEO](https://www.youtube.com/watch?v=Nv8v9XSn_Lo) | Folusho Ogunmola (Founder, i-Fitness) | 1h05 |
@@ -346,9 +352,6 @@ The descriptions spell these two ways, or a nickname is used on screen.
 | 2024-01-25 | [I Can't be With a Man Who Doesn't Work! Eunice Asiedu](https://www.youtube.com/watch?v=cP-UA41rVRo) | Eunice Asiedu (Entrepreneur) | 46m |
 | 2024-01-23 | [Moving to Ghana Expert: I Set Up a School in Ghana](https://www.youtube.com/watch?v=zmN67uDnhx0) | Ludwig Jr. (Entrepreneur & educator) | 58m |
 | 2024-01-18 | [The Afrobeats Music Expert: This One Thing is What Stops Artists from Making it in the Industry](https://www.youtube.com/watch?v=LPrLrao-Sb8) | Niisaul Mettle (CEO, Afrisounds) | 40m |
-| 2026-11-20 | [Investment Expert: Ghana's Stock Market Is BOOMING… But Your Money Could Get STUCK!](https://www.youtube.com/watch?v=qR-6X08KBuc) | Seyram Aku Ofori-Atta Ndinya (Co-founder, Investment Friend) @investment_friend | 1h08 |
-| 2026-11-27 | [The Man Who Left London to Build a Bank in Ghana… Then Nearly Lost Everything / Edward Effah](https://www.youtube.com/watch?v=hCQIYl3S8HE) | Edward Effah (Founder, Fidelity Bank) @fidelitybankgh | 1h15 |
-| 2026-12-04 | [38 Years of Marriage: Lessons on Money, Sex, and Commitment](https://www.youtube.com/watch?v=sZMFRc_u9wQ) | Coach Richard Akita (Marriage & relationship coach) @akitarichard<br>Mama Cathy (Founder, Family Renaissance International) @mama_cathy_onwioduokit | 1h23 |
 
 ## Solo videos and trailers (no guest)
 

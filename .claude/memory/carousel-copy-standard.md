@@ -21,6 +21,7 @@ Joseph, 2026-12-03: the team said our carousels "jump", read choppy ("pause paus
 6. **Order:** a broadly relatable line first, the sharper or more surprising ones in the middle, the strongest or most emotional last before the CTA.
 7. **CTA slide tied to the topic**, short, lowercase, often ending "…": save (useful lists: "save this for *payday*…"), send (emotional/relational: "send this to the friend who's still waiting *for capital*…"), comment keyword (engagement). A story can end on its lesson with no CTA.
 8. **Caption:** a hook line + one emoji, the takeaway in one sentence, then the same CTA. 40 to 60 words.
+8b. **Pain-point hook, screenshot slides** (Joseph, 2026-12-16, briefing the BigGodwin carousels): the cover hooks with a pain the reader already feels (wanting to give up, the urge to look big), not just a fact about the guest. Every slide carries something valuable on its own, a line people would screenshot, and the reader leaves with a clear takeaway. Keep text light: "attention is a currency", so long slides lose people.
 9. **Vary the angle across the week:** one guest's story, several guests on one theme, a general how-to/warning with no named guest, plus the fun formats (Quiz game, True or false, Do & Don't, chat). Mostly from the vaults; checked web facts allowed for general posts; never invented numbers.
 
 **Why:** the team's feedback; DOAC shows simple, single-takeaway, cohesive posts perform.
