@@ -141,7 +141,7 @@ function cover(ai, o) {
 }
 
 // ---------- Template 2: Conversation (two stacked video stills with subtitles) ----------
-// o: {top: {photo, focusX, focusY, scale, line}, bottom: {...}}
+// o: {top: {photo, focusX, focusY, scale, line, fade: 'strong'|'heavy'?}, bottom: {...}}
 function conversation(ai, o) {
     K.clear(ai);
     background(ai);
@@ -149,9 +149,11 @@ function conversation(ai, o) {
     const frames = [{ p: o.top, y: 0, textBottom: fh - 44, name: 'top' }, { p: o.bottom, y: fh + gap, textBottom: TEXT_BOTTOM + 10, name: 'bottom' }];
     for (const f of frames) {
         photo(ai, f.p, 0, f.y, W, fh, 'Photo ' + f.name);
-        const fadeTop = f.y + fh * (f.name === 'top' ? 0.5 : 0.38);
+        const heavy = f.p && f.p.fade === 'heavy';      // for blue words over light clothes
+        const strong = heavy || (f.p && f.p.fade === 'strong');   // darker fade where the line sits on white clothes or a bright wall
+        const fadeTop = f.y + fh * (f.name === 'top' ? (strong ? 0.4 : 0.5) : (strong ? 0.3 : 0.38));
         K.gradientRect(ai, 0, fadeTop, W, f.y + fh - fadeTop, [
-            { pos: 0, colour: C.charcoal, alpha: 0 }, { pos: 0.55, colour: C.charcoal, alpha: 0.38 }, { pos: 1, colour: C.charcoal, alpha: 0.68 }], 'down', { name: 'Frame fade ' + f.name });
+            { pos: 0, colour: C.charcoal, alpha: 0 }, { pos: 0.55, colour: C.charcoal, alpha: heavy ? 0.72 : strong ? 0.55 : 0.38 }, { pos: 1, colour: C.charcoal, alpha: heavy ? 0.92 : strong ? 0.88 : 0.68 }], 'down', { name: 'Frame fade ' + f.name });
         if (f.p && f.p.line) {
             const t = bottomText(ai, f.textBottom, runs(f.p.line), TYPE.subtitle, 'Subtitle ' + f.name, 120, 840);
             K.shadow(t.node, TEXT_SHADOW);
