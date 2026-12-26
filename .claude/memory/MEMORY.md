@@ -7,6 +7,8 @@
 - [Unbroken Studio](unbroken-studio.md) — Unbroken Podcast carousel + reel cover artifact, forked from KM studio; handle @the.unbroken_podcast; pillars updated to the confirmed 7 on 2026-11-13
 - [Konnected House Reports](kh-report-builder.md) — weekly/monthly staff report builder artifact; source in Report Builder/
 - [KH Letterhead](kh-letterhead.md) — Classic design is the house standard; template + build source in Letterhead/
+- [KMP Letterhead](kmp-letterhead.md) — Konnected Minds' own letterhead (26 Dec, awaiting approval), Google Docs-ready docx in Letterhead/KMP/
+- [Unbroken Letterhead](unbroken-letterhead.md) — Unbroken's own letterhead (26 Dec, awaiting approval), Google Docs-ready docx in Letterhead/Unbroken/
 - [KMP Guest Index](kmp-guest-index.md) — correct names, chip titles, links and descriptions for all 171 KM episodes; use for every guest name
 - [Exact YouTube titles](exact-youtube-titles.md) — watchlist slides name each episode by its exact YouTube title so people can search it
 - [Monday NEW EPISODE pill](monday-new-episode-pill.md) — KMP Monday carousel covers carry the pill NEW EPISODE (cover only)
